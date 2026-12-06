@@ -1,0 +1,59 @@
+name: Deploy Test Server
+
+# Builds the Linux server package (with the matching client inside) and hands it to the
+# test VPS. The VPS installs it as soon as nobody is online, or right away when started
+# by hand with "Install right away" ticked.
+
+on:
+  push:
+    branches: [ master ]
+  workflow_dispatch:
+    inputs:
+      apply_now:
+        description: Install right away, restarting the server even if people are online
+        type: boolean
+        default: false
+
+# A newer push cancels a deploy that's still building.
+concurrency:
+  group: deploy-test-server
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    # Forks have no deploy key; don't even try there.
+    if: github.repository == 'fallout14/wild-wanamingo-2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    env:
+      DEPLOY_HOST: srv1.wildwanamingo.com
+      # The VPS's SSH host key, so the upload can't be redirected to another machine.
+      # Update this if the VPS is ever rebuilt: ssh ww "cat /etc/ssh/ssh_host_ed25519_key.pub"
+      DEPLOY_HOST_KEY: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGelmQn43fywVocbrQn/KDyNdVyRRqYFR6gSEAW9OMeN
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Package server
+        run: dotnet run --project Content.Packaging server --platform linux-x64 --hybrid-acz
+
+      - name: Send build to the test server
+        env:
+          SSH_KEY: ${{ secrets.TEST_DEPLOY_SSH_KEY }}
+          MODE: ${{ inputs.apply_now && 'now' || 'staged' }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy
+          chmod 600 ~/.ssh/deploy
+          echo "$DEPLOY_HOST $DEPLOY_HOST_KEY" > ~/.ssh/known_hosts
+          # The deploy key can only run the VPS's receive gate: it reads the zip from stdin.
+          ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            "deploy@$DEPLOY_HOST" "$MODE $GITHUB_SHA" < release/SS14.Server_linux-x64.zip
