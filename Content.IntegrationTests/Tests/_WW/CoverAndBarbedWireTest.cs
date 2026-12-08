@@ -50,8 +50,7 @@ public sealed class CoverAndBarbedWireTest : GameTest
 
             // 2026-12-07: vans are too tall to shoot over, even from right behind them
             var van = entMan.SpawnEntity("F14WreckVan", map.GridCoords);
-            Assert.That(entMan.GetComponent<F14CoverComponent>(van).PassRange, Is.Zero);
-        });
+            Assert.That(entMan.GetComponent<F14CoverComponent>(van).PassRange, Is.Zero);        });
     }
 
     // A sandbag wall along row 0 (x 0..6), the shooter crouched behind its west end, firing at a shallow angle out over
