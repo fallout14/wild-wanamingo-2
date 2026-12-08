@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client._WW.Weapons.Scopes; // WW Change
 using Content.Client.Viewport;
 using Content.Shared.CCVar;
 using Robust.Client.UserInterface;
@@ -15,6 +16,7 @@ namespace Content.Client.UserInterface.Controls
     {
         [Dependency] private IConfigurationManager _cfg = default!;
         [Dependency] private ViewportManager _vpManager = default!;
+        [Dependency] private IEntityManager _entMan = default!; // WW Change
 
         public ScalingViewport Viewport { get; }
 
@@ -33,6 +35,16 @@ namespace Content.Client.UserInterface.Controls
 
             _cfg.OnValueChanged(CCVars.ViewportScalingFilterMode, _ => UpdateCfg(), true);
         }
+
+        // WW Change start - the mouse wheel zooms a held gun's variable scope
+        protected override void MouseWheel(GUIMouseWheelEventArgs args)
+        {
+            base.MouseWheel(args);
+
+            if (!args.Handled && _entMan.System<WWScopeViewSystem>().TryZoomWithWheel(args.Delta.Y))
+                args.Handle();
+        }
+        // WW Change end
 
         protected override void EnteredTree()
         {

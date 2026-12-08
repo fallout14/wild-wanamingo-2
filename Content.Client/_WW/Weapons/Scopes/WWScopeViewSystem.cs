@@ -4,6 +4,7 @@ using Content.Shared._WW.Weapons.Scopes;
 using Content.Shared.Camera;
 using Content.Shared.Hands;
 using Content.Shared.Weapons.Ranged.Components;
+using Robust.Client.Player;
 
 namespace Content.Client._WW.Weapons.Scopes;
 
@@ -15,9 +16,28 @@ public sealed partial class WWScopeViewSystem : EntitySystem
 {
     [Dependency] private EyeCursorOffsetSystem _eyeOffset = default!;
     [Dependency] private WWScopeSystem _scope = default!;
+    [Dependency] private IPlayerManager _player = default!;
 
     // Per-gun pan state (current/target position), so the view eases toward the cursor instead of jumping.
     private readonly Dictionary<EntityUid, EyeCursorOffsetComponent> _pan = new();
+
+    /// <summary>
+    /// The mouse wheel turned over the game view (MainViewport). With a variable-scoped gun in hand, wheel up zooms
+    /// in and wheel down zooms out; returns false otherwise so the wheel does what it did before.
+    /// </summary>
+    public bool TryZoomWithWheel(float delta)
+    {
+        if (delta == 0 ||
+            _player.LocalEntity is not { } user ||
+            !_scope.TryGetHeldScope(user, out var scope) ||
+            scope.Value.Comp.Magnifications.Count < 2)
+        {
+            return false;
+        }
+
+        RaiseNetworkEvent(new WWScopeZoomStepEvent(delta > 0 ? 1 : -1));
+        return true;
+    }
 
     public override void Initialize()
     {

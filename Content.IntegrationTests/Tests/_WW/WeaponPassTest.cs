@@ -167,6 +167,15 @@ public sealed class WeaponPassTest : GameTest
                 scopes.Cycle((variable, v), null);
                 Assert.That(v.Magnification, Is.EqualTo(4f));
 
+                // 2026-12-07: the mouse wheel zooms in and out, stopping at either end instead of wrapping.
+                scopes.Step((variable, v), null, 1);
+                scopes.Step((variable, v), null, 1);
+                Assert.That(v.Magnification, Is.EqualTo(6f));
+                scopes.Step((variable, v), null, -1);
+                scopes.Step((variable, v), null, -1);
+                scopes.Step((variable, v), null, -1);
+                Assert.That(v.Magnification, Is.EqualTo(2f));
+
                 // Every gun that can be scoped can be wielded (the view only follows the cursor while wielded).
                 foreach (var proto in server.ProtoMan.EnumeratePrototypes<EntityPrototype>())
                 {

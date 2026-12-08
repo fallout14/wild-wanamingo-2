@@ -20,6 +20,8 @@
         layer:
         - MidImpassable
         - LowImpassable
+        - BulletImpassable # WW Change - wrecks stop shots
+  - type: F14Cover # WW Change
   - type: Damageable
     damageModifierSet: Metallic
   - type: Injurable

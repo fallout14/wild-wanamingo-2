@@ -47,6 +47,18 @@ public sealed class GunHandlingTest : GameTest
         });
     }
 
+    // 2026-12-06: variable scopes step their zoom on numpad +
+    [Test]
+    public async Task ScopeZoomKeyIsBoundToNumpadAdd()
+    {
+        await Pair.Client.WaitAssertion(() =>
+        {
+            var input = Pair.Client.ResolveDependency<IInputManager>();
+            Assert.That(input.TryGetKeyBinding(ContentKeyFunctions.CycleScopeMagnification, out var bind), "no scope zoom key binding");
+            Assert.That(bind!.BaseKey, Is.EqualTo(Keyboard.Key.NumpadAdd));
+        });
+    }
+
     [Test]
     public async Task ShotgunFiresFirstLoadedShellFirst()
     {

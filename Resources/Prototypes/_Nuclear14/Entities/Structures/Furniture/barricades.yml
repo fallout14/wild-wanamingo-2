@@ -76,7 +76,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 100
+        damage: 500 # WW Change - sandbags soak up a lot of fire (was 100)
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -139,6 +139,8 @@
         - TableMask
         layer:
         - TableLayer
+        - BulletImpassable # WW Change - cover: catches bullets (F14Cover lets shooters right behind it fire out)
+  - type: F14Cover # WW Change
 
 - type: entity
   id: F14BarricadeTanktrapRusty

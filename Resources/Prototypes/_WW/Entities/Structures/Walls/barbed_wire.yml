@@ -47,6 +47,7 @@
   - type: StepTrigger
     intersectRatio: 0.2
     requiredTriggeredSpeed: 0
+  - type: F14StepTriggerAnyone # the step trigger needs something to agree to it, or it never fires
   - type: TriggerOnStepTrigger
   - type: DamageOnTrigger
     targetUser: true

@@ -56,7 +56,7 @@
   parent: F14WeaponScopeAttachment
   id: F14WeaponScopeVariable
   name: variable rifle scope
-  description: A variable-power rifle optic. Alt-click (or right-click the gun) to switch between 2x, 4x and 6x.
+  description: A variable-power rifle optic. Scroll the mouse wheel with the gun in hand to zoom between 2x, 4x and 6x (numpad + or right-clicking the gun also switches).
   components:
   - type: WWScope # WW Change - Wizden-style wield-to-look-ahead (was the Misfits scope toggle)
     magnifications: [ 2, 4, 6 ]

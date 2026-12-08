@@ -188,6 +188,10 @@ binds:
 - function: CycleFirearmAction
   type: State
   key: Space
+# WW Change - step the held gun's variable scope to its next magnification
+- function: CycleScopeMagnification
+  type: State
+  key: NumpadAdd
 - function: AltActivateItemInHand
   type: State
   key: Z

@@ -40,7 +40,8 @@
     jumpsuit: F14ClothingOfficerUniformNCRDesert
     outerClothing: F14NCRCommandArmor
     shoes: F14ClothingBootsCombatFilled
-    belt: F14ClothingBeltNCR
+    belt: F14ClothingBeltRevolver
+    gloves: F14ClothingHandsGlovesLeather
     eyes: ClothingEyesGlassesSunglasses
     pocket1: F14KitNCRBaseCommander
     pocket2: F14WalkieTalkieNCR # WW Change - leaders carry a walkie-talkie instead of an earpiece (batch 5)
@@ -50,6 +51,7 @@
     - F14IFAKMilitary
     - SyndicateWhistle
     - F14Binoculars
+    - F14ClothingMaskMS13Ncr
 
 - type: job
   id: F14NCRPlatoonLeader
@@ -83,9 +85,10 @@
     head: F14ClothingHeadHatNCRBeretOfficer
     back: F14ClothingBackpackNCR
     jumpsuit: F14ClothingOfficerUniformNCRDesert
-    outerClothing: F14ClothingOuterNCRDressJacket
+    outerClothing: F14NCROfficerArmor
     shoes: F14ClothingBootsCombatFilled
-    belt: F14ClothingBeltNCR
+    belt: F14ClothingBeltRevolver
+    gloves: F14ClothingHandsGlovesLeather
     eyes: ClothingEyesGlassesSunglasses
     pocket1: F14KitNCRPlatoonLeader
     pocket2: F14WalkieTalkieNCR # WW Change - leaders carry a walkie-talkie instead of an earpiece (batch 5)
@@ -93,6 +96,7 @@
   storage:
     back:
     - F14IFAKMilitary
+    - F14ClothingMaskMS13Ncr
 
 - type: job
   id: F14NCRDoctor
@@ -121,16 +125,20 @@
 - type: startingGear
   id: F14NCRDoctorGear
   equipment:
-    jumpsuit: F14ClothingUniformNCRDesert
-    outerClothing: F14ClothingOuterCoatFollowersArmored
+    head: F14ClothingHeadHatNCRBeretOfficer
+    jumpsuit: F14ClothingOfficerUniformNCRDesert
+    outerClothing: F14NCROfficerArmor
     back: F14ClothingBackpackNCR
     shoes: F14ClothingBootsLeatherFilled
+    mask: ClothingMaskSterile
+    gloves: F14ClothingHandsMS13Nitrile
     belt: F14ClothingBeltNCR
     id: F14IDNCRDogtagDoctorSenior
     pocket2: F14KitNCRDoctor
   storage:
     back:
     - F14IFAKMilitary
+    - F14ClothingMaskMS13Ncr
 
 - type: job
   id: F14NCRQuartermaster
@@ -163,10 +171,11 @@
   equipment:
     head: F14ClothingHeadHatNCRBeretOfficer
     back: F14ClothingBackpackNCR
-    jumpsuit: F14ClothingOfficerUniformNCRDesert
-    outerClothing: F14ClothingOuterNCRDressJacket
+    jumpsuit: F14ClothingUniformNCRUtilityShirt
+    outerClothing: F14NCROfficerArmor
     shoes: F14ClothingBootsCombatFilled
-    belt: F14ClothingBeltNCR
+    belt: F14ClothingBeltRevolver
+    gloves: F14ClothingHandsGlovesLeather
     eyes: ClothingEyesGlassesSunglasses
     pocket1: F14KitNCRQuartermaster
     pocket2: F14RadioHandheld # WW Change - MS13 sprite
@@ -174,6 +183,7 @@
   storage:
     back:
     - F14IFAKMilitary
+    - F14ClothingMaskMS13Ncr
 
 - type: job
   id: F14NCRSquadLeader
@@ -202,11 +212,12 @@
 - type: startingGear
   id: F14NCRSquadLeaderGear
   equipment:
+    head: F14ClothingHeadHatNCRHelmetMetalDesert
     back: F14ClothingBackpackNCR
-    hands: F14ClothingHandsGlovesCombat
-    jumpsuit: F14ClothingOfficerUniformNCRDesert
+    gloves: F14ClothingHandsGlovesLeather
+    jumpsuit: F14ClothingUniformMS13NcrFatiguesNco
     shoes: F14ClothingBootsCombatFilled
-    belt: F14ClothingBeltNCR
+    belt: F14ClothingBeltRevolver
     outerClothing: F14NCRHeavyCombatArmor
     pocket1: F14KitNCRSquadLeader
     pocket2: F14WalkieTalkieNCR # WW Change - leaders carry a walkie-talkie instead of an earpiece (batch 5)
@@ -214,6 +225,7 @@
   storage:
     back:
     - F14IFAKMilitary
+    - F14ClothingMaskMS13Ncr
 
 - type: job
   id: F14NCRWeaponSpecialist
@@ -242,17 +254,19 @@
 - type: startingGear
   id: F14NCRWeaponSpecialistGear
   equipment:
-    head: F14ClothingHeadHatNCRHelmetMetalDesert
+    head: F14ClothingHeadHatNCRSidecap
     back: F14ClothingBackpackNCR
     jumpsuit: F14ClothingUniformNCRDesert
-    outerClothing: F14NCRPouchedCombatArmor
+    # No armour or helmet on spawn: each specialist kit carries its own (the heavy trooper's is power armour).
     shoes: F14ClothingBootsLeatherFilled
     belt: F14ClothingBeltNCR
+    gloves: F14ClothingHandsGlovesLeather
     pocket1: F14KitSelectNCRWeaponSpecialist
     id: F14IDNCRDogtagWS
   storage:
     back:
     - F14IFAKMilitary
+    - F14ClothingMaskMS13Ncr
 
 - type: job
   id: F14NCRMedic
@@ -282,16 +296,20 @@
   id: F14NCRMedicGear
   equipment:
     jumpsuit: F14ClothingUniformNCRMedicVariant
-    outerClothing: F14ClothingOuterCoatFollowersArmored
+    outerClothing: F14ClothingOuterNCRPouchedVestDesert
     back: F14ClothingBackpackNCR
     shoes: F14ClothingBootsLeatherFilled
-    head: F14ClothingHeadHatNCRBeretMedic
-    belt: F14ClothingBeltNCR
+    head: F14ClothingHeadHatNCRHelmetMetalMedic
+    mask: ClothingMaskSterile
+    gloves: F14ClothingHandsMS13Nitrile
+    belt: F14ClothingBeltRevolver
     id: F14IDNCRDogtagDoctor
     pocket2: F14KitNCRFieldMedic
   storage:
     back:
     - F14IFAKMilitary
+    - F14ClothingHeadHatNCRSidecap
+    - F14ClothingMaskMS13Ncr
 
 - type: job
   id: F14NCRTrooper
@@ -319,15 +337,21 @@
 - type: startingGear
   id: F14NCRTrooperGear
   equipment:
-    head: F14ClothingHeadHatNCRSidecap
+    head: F14ClothingHeadHatNCRHelmetMetalDesert
     back: F14ClothingBackpackNCR
     jumpsuit: F14ClothingUniformNCRDesert
+    outerClothing: F14ClothingOuterNCRVestDesert
+    belt: F14ClothingBeltNCR
+    gloves: F14ClothingHandsGlovesNCR
     shoes: F14ClothingBootsLeatherFilled
     pocket1: F14KitNCRTrooper
+    pocket2: F14KnifeBayonet
     id: F14IDNCRDogtag
   storage:
     back:
     - F14IFAKMilitary
+    - F14ClothingHeadHatNCRSidecap
+    - F14ClothingMaskMS13Ncr
 
 # ---- from _WW/Roles/Jobs/Yuma/ncr.yml
 # Wild Wanamingo prototypes generated alongside ncr.yml (Yuma roster).
@@ -358,12 +382,17 @@
 - type: startingGear
   id: F14NCRGarrisonTrooperGear
   equipment:
-    head: F14ClothingHeadHatNCRSidecap
+    head: F14ClothingHeadHatNCRHelmetMetalDesert
     back: F14ClothingBackpackNCR
     jumpsuit: F14ClothingUniformNCRDesert
+    outerClothing: F14ClothingOuterNCRVestDesert
+    belt: F14ClothingBeltNCR
+    gloves: F14ClothingHandsGlovesNCR
     shoes: F14ClothingBootsLeatherFilled
     pocket1: F14KitSelectNCRGarrison
     id: F14IDNCRDogtag
   storage:
     back:
     - F14IFAKMilitary
+    - F14ClothingHeadHatNCRSidecap
+    - F14ClothingMaskMS13Ncr

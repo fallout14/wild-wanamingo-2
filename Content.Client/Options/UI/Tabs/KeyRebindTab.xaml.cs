@@ -186,6 +186,7 @@ namespace Content.Client.Options.UI.Tabs
             AddButton(ContentKeyFunctions.UseItemInHand);
             AddButton(ContentKeyFunctions.AltUseItemInHand);
             AddButton(ContentKeyFunctions.CycleFirearmAction); // WW Change
+            AddButton(ContentKeyFunctions.CycleScopeMagnification); // WW Change
             AddButton(ContentKeyFunctions.ActivateItemInWorld);
             AddButton(ContentKeyFunctions.AltActivateItemInWorld);
             AddButton(ContentKeyFunctions.Drop);

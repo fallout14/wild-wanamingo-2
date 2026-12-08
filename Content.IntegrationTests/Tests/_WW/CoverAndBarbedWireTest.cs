@@ -6,6 +6,7 @@ using Content.Shared._WW.Traps;
 using Content.Shared._WW.Weapons.Cover;
 using Content.Shared.Body.Components;
 using Content.Shared.Damage.Systems;
+using Content.Shared.StepTrigger.Systems;
 using Content.Shared.Trigger.Components.Triggers;
 using Content.Shared.Trigger.Systems;
 using Content.Shared.Weapons.Hitscan.Events;
@@ -36,7 +37,9 @@ public sealed class CoverAndBarbedWireTest : GameTest
         {
             // 2026-12-05: concrete barricades and barriers are cover too
             foreach (var id in new EntProtoId[] { Sandbags, MetalBarricade, "F14BarricadeConcreteBarrier",
-                         "F14DecorConcreteBarrier", "F14DecorConcreteBarrierDamaged", "F14DecorConcreteBarrierStriped" })
+                         "F14DecorConcreteBarrier", "F14DecorConcreteBarrierDamaged", "F14DecorConcreteBarrierStriped",
+                         // 2026-12-06: tank traps and car wrecks stop shots too
+                         "F14BarricadeTanktrap", "F14WreckCoupe", "F14WreckVan" })
             {
                 var ent = entMan.SpawnEntity(id, map.GridCoords);
                 Assert.That(entMan.HasComponent<F14CoverComponent>(ent), $"{id} should be cover");
@@ -44,6 +47,10 @@ public sealed class CoverAndBarbedWireTest : GameTest
                     .Any(f => (f.CollisionLayer & (int) Content.Shared.Physics.CollisionGroup.BulletImpassable) != 0);
                 Assert.That(catchesBullets, $"{id} needs a BulletImpassable fixture to stop projectiles");
             }
+
+            // 2026-12-07: vans are too tall to shoot over, even from right behind them
+            var van = entMan.SpawnEntity("F14WreckVan", map.GridCoords);
+            Assert.That(entMan.GetComponent<F14CoverComponent>(van).PassRange, Is.Zero);
         });
     }
 
@@ -217,6 +224,13 @@ public sealed class CoverAndBarbedWireTest : GameTest
             var victim = entMan.SpawnEntity("MobHuman", map.GridCoords);
             if (wireId == "F14BarbedWireFence")
                 Assert.That(entMan.GetComponent<TriggerOnCollideComponent>(wire).FixtureID, Is.EqualTo("fix1"));
+            else
+            {
+                // 2026-12-07: a step trigger only fires if something on the wire agrees to it; loose wire had nothing
+                var attempt = new StepTriggerAttemptEvent { Source = wire, Tripper = victim };
+                entMan.EventBus.RaiseLocalEvent(wire, ref attempt);
+                Assert.That(attempt.Continue && !attempt.Cancelled, "walking onto the wire should set it off");
+            }
 
             triggers.Trigger(wire, victim);
             Assert.That(entMan.GetComponent<BloodstreamComponent>(victim).BleedAmount, Is.GreaterThan(0f), "the wire should make you bleed");

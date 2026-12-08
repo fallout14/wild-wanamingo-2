@@ -8,6 +8,8 @@ using Content.Shared.Containers.ItemSlots;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.Hands;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Input;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Toggleable;
@@ -16,6 +18,8 @@ using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Wieldable;
 using Content.Shared.Wieldable.Components;
 using Robust.Shared.Containers;
+using Robust.Shared.Input.Binding;
+using Robust.Shared.Player;
 
 namespace Content.Shared._WW.Weapons.Scopes;
 
@@ -34,6 +38,7 @@ public sealed partial class WWScopeSystem : EntitySystem
     [Dependency] private SharedSpecialSystem _special = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private MovementSpeedModifierSystem _movement = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
 
     /// <summary>The scope toggle action (the gun provides it; for attached scopes the attachment system forwards it).</summary>
     public const string ScopeAction = "F14ActionToggleScope";
@@ -53,6 +58,39 @@ public sealed partial class WWScopeSystem : EntitySystem
         SubscribeLocalEvent<WWScopeComponent, ScopeCycleZoomLevelEvent>(OnCycleAction);
         SubscribeLocalEvent<WWScopeComponent, WWScopeDoAfterEvent>(OnDoAfter);
         SubscribeLocalEvent<WWScopeComponent, EntGotRemovedFromContainerMessage>(OnRemovedFromGun);
+        SubscribeNetworkEvent<WWScopeZoomStepEvent>(OnZoomStep);
+
+        // The zoom key (numpad + by default) steps the held gun's variable scope, like the verb does.
+        CommandBinds.Builder
+            .Bind(ContentKeyFunctions.CycleScopeMagnification,
+                InputCmdHandler.FromDelegate(OnCycleKey, handle: false, outsidePrediction: false))
+            .Register<WWScopeSystem>();
+    }
+
+    public override void Shutdown()
+    {
+        CommandBinds.Unregister<WWScopeSystem>();
+        base.Shutdown();
+    }
+
+    private void OnCycleKey(ICommonSession? session)
+    {
+        if (session?.AttachedEntity is { } user && TryGetHeldScope(user, out var scope))
+            Cycle(scope.Value, user);
+    }
+
+    // The mouse wheel over the game view (client: WWScopeViewSystem) zooms the held gun's variable scope in or out.
+    private void OnZoomStep(WWScopeZoomStepEvent ev, EntitySessionEventArgs args)
+    {
+        if (args.SenderSession.AttachedEntity is { } user && TryGetHeldScope(user, out var scope))
+            Step(scope.Value, user, Math.Sign(ev.Step));
+    }
+
+    /// <summary>The scope on the gun in the user's active hand, if any.</summary>
+    public bool TryGetHeldScope(EntityUid user, [NotNullWhen(true)] out Entity<WWScopeComponent>? scope)
+    {
+        scope = null;
+        return _hands.TryGetActiveItem(user, out var held) && TryGetScope(held.Value, out scope);
     }
 
     /// <summary>The scope a gun looks through: its own built-in one, or the one in its optic slot.</summary>
@@ -283,14 +321,34 @@ public sealed partial class WWScopeSystem : EntitySystem
         if (scope.Comp.Magnifications.Count < 2)
             return;
 
-        scope.Comp.Index = (scope.Comp.Index + 1) % scope.Comp.Magnifications.Count;
+        SetIndex(scope, user, (scope.Comp.Index + 1) % scope.Comp.Magnifications.Count, predicted: true);
+    }
+
+    /// <summary>
+    /// Zooms a variable scope one setting in (positive step) or out, stopping at its highest and lowest settings.
+    /// Not predicted: the mouse wheel sends it to the server.
+    /// </summary>
+    public void Step(Entity<WWScopeComponent> scope, EntityUid? user, int step)
+    {
+        var index = Math.Clamp(scope.Comp.Index + step, 0, scope.Comp.Magnifications.Count - 1);
+        if (index != scope.Comp.Index)
+            SetIndex(scope, user, index, predicted: false);
+    }
+
+    private void SetIndex(Entity<WWScopeComponent> scope, EntityUid? user, int index, bool predicted)
+    {
+        scope.Comp.Index = index;
         Dirty(scope);
 
-        if (user != null)
-        {
-            _popup.PopupClient(Loc.GetString("ww-scope-popup-set", ("mag", FormatMag(scope.Comp.Magnification))), scope, user.Value);
-            _eye.UpdatePvsScale(user.Value);
-        }
+        if (user == null)
+            return;
+
+        var msg = Loc.GetString("ww-scope-popup-set", ("mag", FormatMag(scope.Comp.Magnification)));
+        if (predicted)
+            _popup.PopupClient(msg, scope, user.Value);
+        else
+            _popup.PopupEntity(msg, scope, user.Value);
+        _eye.UpdatePvsScale(user.Value);
     }
 
     private void OnExamined(Entity<WWScopeComponent> ent, ref ExaminedEvent args)

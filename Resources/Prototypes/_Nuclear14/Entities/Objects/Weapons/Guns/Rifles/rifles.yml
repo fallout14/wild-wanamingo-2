@@ -459,6 +459,8 @@
         map: ["enum.GunVisualLayers.Mag"]
   - type: ChamberMagazineAmmoProvider
     autoEject: true
+    soundAutoEject: # WW Change - the Garand clip ping (was the default SMG empty alarm)
+      path: /Audio/Nuclear14/Weapons/Guns/Rifles/N14WeaponM1Garand/garand_ping.ogg
   - type: GunWieldBonus
     minAngle: -23
     maxAngle: -56

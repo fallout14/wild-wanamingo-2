@@ -5,3 +5,4 @@ ww-scope-examine-variable = A variable scope, set to [color=cyan]{$mag}[/color].
 ww-scope-popup-wield = Wield it first.
 ww-scope-popup-in = You look through the {$mag} scope.
 ww-scope-popup-out = You lower the scope.
+ui-options-function-cycle-scope-magnification = Adjust variable scope zoom

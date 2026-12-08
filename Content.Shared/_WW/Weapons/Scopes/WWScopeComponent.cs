@@ -8,7 +8,7 @@ namespace Content.Shared._WW.Weapons.Scopes;
 /// A rifle scope. Wield the gun and use the scope action: after a Perception-scaled do-after the view is unlocked and
 /// follows your cursor (Wizden's binocular/Hristov cursor offset). Higher magnification lets the view go further ahead.
 /// Put it on a scope item that fits a gun's optic slot, or on a gun with a built-in scope. With more than one
-/// magnification, a verb or the cycle action switches between them (variable scope).
+/// magnification, the mouse wheel zooms in and out, and a verb, the cycle action or the zoom key (numpad +) cycles.
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class WWScopeComponent : Component
@@ -57,3 +57,13 @@ public sealed partial class WWScopeComponent : Component
 
 [Serializable, NetSerializable]
 public sealed partial class WWScopeDoAfterEvent : SimpleDoAfterEvent;
+
+/// <summary>
+/// Client to server: the mouse wheel turned over the game view. Zooms the held gun's variable scope one setting in
+/// (positive) or out (negative).
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class WWScopeZoomStepEvent(int step) : EntityEventArgs
+{
+    public readonly int Step = step;
+}
