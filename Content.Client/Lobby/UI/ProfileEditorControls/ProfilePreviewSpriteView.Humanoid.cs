@@ -70,13 +70,14 @@ public sealed partial class ProfilePreviewSpriteView
         {
             DebugTools.Assert(job != null);
 
-            GiveDummyJobClothes(humanoid, job);
-
+            // WW Change - loadout picks first and the job's gear only into empty slots, as at spawn
             if (_prototypeManager.HasIndex<RoleLoadoutPrototype>(LoadoutSystem.GetJobPrototype(job.ID)))
             {
                 var loadout = humanoid.GetLoadoutOrDefault(LoadoutSystem.GetJobPrototype(job.ID), _playerManager.LocalSession, humanoid.Species, EntMan, _prototypeManager);
                 GiveDummyLoadout(loadout);
             }
+
+            GiveDummyJobClothes(humanoid, job);
         }
     }
 
@@ -174,10 +175,9 @@ public sealed partial class ProfilePreviewSpriteView
         {
             var itemType = ((IEquipmentLoadout) gear).GetGear(slot.Name);
 
-            if (inventorySys.TryUnequip(PreviewDummy, slot.Name, out var unequippedItem, silent: true, force: true, reparent: false))
-            {
-                EntMan.DeleteEntity(unequippedItem.Value);
-            }
+            // WW Change - a loadout pick in this slot stays (see LoadHumanoidEntity)
+            if (inventorySys.TryGetSlotEntity(PreviewDummy, slot.Name, out _))
+                continue;
 
             if (itemType != string.Empty)
             {

@@ -1,0 +1,6061 @@
+# Loadout sheet (fallout14-template's character-sheet loadouts, rebuilt on Wizden role loadouts).
+# GENERATED from the retired issue kits and job starting gear; see D:/GitHub/Reports/ww2-loadout-sheet.md.
+# Each sheet slot is a loadout group. Clothing groups are shared by a faction and optional: an empty slot keeps the
+# job's own starting gear. Weapon and supply groups are per job, with the job's old kit picks first as defaults.
+# GearRank effects lock gear to a rank on the faction's gear ladder, or to the jobs whose kits carried it.
+
+- type: gearLadder
+  id: F14GearNCR
+  jobs:
+    F14NCRTrooper: 1
+    F14NCRGarrisonTrooper: 1
+    F14NCRMedic: 2
+    F14NCRWeaponSpecialist: 2
+    F14NCRSquadLeader: 3
+    F14NCRDoctor: 3
+    F14NCRQuartermaster: 3
+    F14NCRPlatoonLeader: 4
+    F14NCRBaseCommander: 5
+
+- type: loadoutGroup
+  id: F14SheetNCRHead
+  name: loadout-group-sheet-head
+  sheetSlot: head
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRClothingHeadHatNCRHelmetMetalDesert
+  - F14SheetNCRClothingHeadHatNCRHelmetMetalMedic
+  - F14SheetNCRClothingHeadHatNCRSidecap
+  - F14SheetNCRClothingHeadHatNCRBeretOfficer
+  - F14SheetNCRClothingHeadHatDesertBoonie
+  - F14SheetNCRClothingHeadHatNCRBeretMedic
+  - F14SheetNCRClothingHeadHatNCRBeretQM
+  - F14SheetNCRClothingHeadHatNCRSlouch
+  - F14SheetNCRClothingHeadHatWinterBoonie
+  - F14SheetNCRClothingHeadHatWoodBoonie
+
+- type: loadout
+  id: F14SheetNCRClothingHeadHatNCRHelmetMetalDesert
+  equipment:
+    head: F14ClothingHeadHatNCRHelmetMetalDesert
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingHeadHatNCRHelmetMetalMedic
+  equipment:
+    head: F14ClothingHeadHatNCRHelmetMetalMedic
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 2
+
+- type: loadout
+  id: F14SheetNCRClothingHeadHatNCRSidecap
+  equipment:
+    head: F14ClothingHeadHatNCRSidecap
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 2
+
+- type: loadout
+  id: F14SheetNCRClothingHeadHatNCRBeretOfficer
+  equipment:
+    head: F14ClothingHeadHatNCRBeretOfficer
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 3
+
+- type: loadout
+  id: F14SheetNCRClothingHeadHatDesertBoonie
+  equipment:
+    head: F14ClothingHeadHatDesertBoonie
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingHeadHatNCRBeretMedic
+  equipment:
+    head: F14ClothingHeadHatNCRBeretMedic
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    jobs: [ F14NCRDoctor ]
+
+- type: loadout
+  id: F14SheetNCRClothingHeadHatNCRBeretQM
+  equipment:
+    head: F14ClothingHeadHatNCRBeretQM
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    jobs: [ F14NCRGarrisonTrooper, F14NCRMedic, F14NCRQuartermaster, F14NCRSquadLeader, F14NCRWeaponSpecialist ]
+
+- type: loadout
+  id: F14SheetNCRClothingHeadHatNCRSlouch
+  equipment:
+    head: F14ClothingHeadHatNCRSlouch
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingHeadHatWinterBoonie
+  equipment:
+    head: F14ClothingHeadHatWinterBoonie
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingHeadHatWoodBoonie
+  equipment:
+    head: F14ClothingHeadHatWoodBoonie
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadoutGroup
+  id: F14SheetNCREyes
+  name: loadout-group-sheet-eyes
+  sheetSlot: eyes
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRSS14ClothingEyesGlassesSunglasses
+  - F14SheetNCRSS14ClothingEyesEyepatch
+  - F14SheetNCRSS14ClothingEyesGlasses
+  - F14SheetNCRSS14ClothingEyesGlassesCheapSunglasses
+  - F14SheetNCRClothingEyesGlasses
+  - F14SheetNCRClothingEyesGlassesGoggles
+  - F14SheetNCRClothingEyesGlassesPilot
+  - F14SheetNCRClothingEyesGlassesWelding
+  - F14SheetNCRClothingEyesSunGlasses
+  - F14SheetNCRClothingEyesNCRGoggles
+
+- type: loadout
+  id: F14SheetNCRSS14ClothingEyesGlassesSunglasses
+  equipment:
+    eyes: ClothingEyesGlassesSunglasses
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 3
+
+- type: loadout
+  id: F14SheetNCRSS14ClothingEyesEyepatch
+  equipment:
+    eyes: ClothingEyesEyepatch
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRSS14ClothingEyesGlasses
+  equipment:
+    eyes: ClothingEyesGlasses
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRSS14ClothingEyesGlassesCheapSunglasses
+  equipment:
+    eyes: ClothingEyesGlassesCheapSunglasses
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingEyesGlasses
+  equipment:
+    eyes: F14ClothingEyesGlasses
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingEyesGlassesGoggles
+  equipment:
+    eyes: F14ClothingEyesGlassesGoggles
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingEyesGlassesPilot
+  equipment:
+    eyes: F14ClothingEyesGlassesPilot
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingEyesGlassesWelding
+  equipment:
+    eyes: F14ClothingEyesGlassesWelding
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingEyesSunGlasses
+  equipment:
+    eyes: F14ClothingEyesSunGlasses
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingEyesNCRGoggles
+  equipment:
+    eyes: F14ClothingEyesNCRGoggles
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 4
+    jobs: [ F14NCRBaseCommander, F14NCRDoctor, F14NCRGarrisonTrooper, F14NCRMedic, F14NCRPlatoonLeader, F14NCRSquadLeader, F14NCRTrooper, F14NCRWeaponSpecialist ]
+
+- type: loadoutGroup
+  id: F14SheetNCRMask
+  name: loadout-group-sheet-mask
+  sheetSlot: mask
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRSS14ClothingMaskSterile
+  - F14SheetNCRSS14ClothingMaskBandSkull
+  - F14SheetNCRSS14ClothingMaskGas
+  - F14SheetNCRSS14ClothingMaskNeckGaiter
+  - F14SheetNCRClothingMaskBlackBalaclava
+  - F14SheetNCRClothingMaskBrownBalaclava
+  - F14SheetNCRClothingMaskBrownMask
+  - F14SheetNCRClothingMaskGreenMask
+  - F14SheetNCRClothingMaskWhiteBalaclava
+
+- type: loadout
+  id: F14SheetNCRSS14ClothingMaskSterile
+  equipment:
+    mask: ClothingMaskSterile
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRSS14ClothingMaskBandSkull
+  equipment:
+    mask: ClothingMaskBandSkull
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRSS14ClothingMaskGas
+  equipment:
+    mask: ClothingMaskGas
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRSS14ClothingMaskNeckGaiter
+  equipment:
+    mask: ClothingMaskNeckGaiter
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingMaskBlackBalaclava
+  equipment:
+    mask: F14ClothingMaskBlackBalaclava
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingMaskBrownBalaclava
+  equipment:
+    mask: F14ClothingMaskBrownBalaclava
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    jobs: [ F14NCRBaseCommander, F14NCRDoctor, F14NCRGarrisonTrooper, F14NCRMedic, F14NCRPlatoonLeader, F14NCRSquadLeader, F14NCRTrooper, F14NCRWeaponSpecialist ]
+
+- type: loadout
+  id: F14SheetNCRClothingMaskBrownMask
+  equipment:
+    mask: F14ClothingMaskBrownMask
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingMaskGreenMask
+  equipment:
+    mask: F14ClothingMaskGreenMask
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingMaskWhiteBalaclava
+  equipment:
+    mask: F14ClothingMaskWhiteBalaclava
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadoutGroup
+  id: F14SheetNCRNeck
+  name: loadout-group-sheet-neck
+  sheetSlot: neck
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRClothingNeckCloakNCR
+  - F14SheetNCRClothingNeckCloakGhillie
+  - F14SheetNCRClothingNeckCloakNCRSnow
+  - F14SheetNCRClothingNeckCloakNCRWoods
+  - F14SheetNCRClothingNeckMantleNCR
+  - F14SheetNCRClothingNeckROmantleNCR
+
+- type: loadout
+  id: F14SheetNCRClothingNeckCloakNCR
+  equipment:
+    neck: F14ClothingNeckCloakNCR
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 2
+
+- type: loadout
+  id: F14SheetNCRClothingNeckCloakGhillie
+  equipment:
+    neck: F14ClothingNeckCloakGhillie
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    jobs: [ F14NCRBaseCommander, F14NCRDoctor, F14NCRGarrisonTrooper, F14NCRMedic, F14NCRPlatoonLeader, F14NCRSquadLeader, F14NCRTrooper, F14NCRWeaponSpecialist ]
+
+- type: loadout
+  id: F14SheetNCRClothingNeckCloakNCRSnow
+  equipment:
+    neck: F14ClothingNeckCloakNCRSnow
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingNeckCloakNCRWoods
+  equipment:
+    neck: F14ClothingNeckCloakNCRWoods
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    jobs: [ F14NCRBaseCommander, F14NCRDoctor, F14NCRGarrisonTrooper, F14NCRMedic, F14NCRPlatoonLeader, F14NCRSquadLeader, F14NCRTrooper, F14NCRWeaponSpecialist ]
+
+- type: loadout
+  id: F14SheetNCRClothingNeckMantleNCR
+  equipment:
+    neck: F14ClothingNeckMantleNCR
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    jobs: [ F14NCRBaseCommander, F14NCRPlatoonLeader, F14NCRSquadLeader, F14NCRWeaponSpecialist ]
+
+- type: loadout
+  id: F14SheetNCRClothingNeckROmantleNCR
+  equipment:
+    neck: F14ClothingNeckROmantleNCR
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    jobs: [ F14NCRQuartermaster ]
+
+- type: loadoutGroup
+  id: F14SheetNCRJumpsuit
+  name: loadout-group-sheet-jumpsuit
+  sheetSlot: jumpsuit
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRClothingUniformNCRDesert
+  - F14SheetNCRClothingUniformNCRMedicVariant
+  - F14SheetNCRClothingOfficerUniformNCRDesert
+  - F14SheetNCRClothingUniformMS13NcrFatiguesNco
+  - F14SheetNCRClothingUniformNCRUtilityShirt
+  - F14SheetNCRClothingOfficerUniformNCRSnow
+  - F14SheetNCRClothingUniformDesertPants
+  - F14SheetNCRClothingUniformDesertPantsFull
+  - F14SheetNCRClothingUniformNCRSnow
+  - F14SheetNCRClothingUniformNCRFatigueShirt
+  - F14SheetNCRClothingUniformNCRRecon
+  - F14SheetNCRClothingUniformNCRReconLongSleeve
+  - F14SheetNCRClothingUniformNCRFatiguePants
+  - F14SheetNCRClothingUniformNCRShorts
+
+- type: loadout
+  id: F14SheetNCRClothingUniformNCRDesert
+  equipment:
+    jumpsuit: F14ClothingUniformNCRDesert
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingUniformNCRMedicVariant
+  equipment:
+    jumpsuit: F14ClothingUniformNCRMedicVariant
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 2
+
+- type: loadout
+  id: F14SheetNCRClothingOfficerUniformNCRDesert
+  equipment:
+    jumpsuit: F14ClothingOfficerUniformNCRDesert
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 3
+
+- type: loadout
+  id: F14SheetNCRClothingUniformMS13NcrFatiguesNco
+  equipment:
+    jumpsuit: F14ClothingUniformMS13NcrFatiguesNco
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 3
+
+- type: loadout
+  id: F14SheetNCRClothingUniformNCRUtilityShirt
+  equipment:
+    jumpsuit: F14ClothingUniformNCRUtilityShirt
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 3
+
+- type: loadout
+  id: F14SheetNCRClothingOfficerUniformNCRSnow
+  equipment:
+    jumpsuit: F14ClothingOfficerUniformNCRSnow
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingUniformDesertPants
+  equipment:
+    jumpsuit: F14ClothingUniformDesertPants
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingUniformDesertPantsFull
+  equipment:
+    jumpsuit: F14ClothingUniformDesertPantsFull
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingUniformNCRSnow
+  equipment:
+    jumpsuit: F14ClothingUniformNCRSnow
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingUniformNCRFatigueShirt
+  equipment:
+    jumpsuit: F14ClothingUniformNCRFatigueShirt
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 2
+
+- type: loadout
+  id: F14SheetNCRClothingUniformNCRRecon
+  equipment:
+    jumpsuit: F14ClothingUniformNCRRecon
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 2
+
+- type: loadout
+  id: F14SheetNCRClothingUniformNCRReconLongSleeve
+  equipment:
+    jumpsuit: F14ClothingUniformNCRReconLongSleeve
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 2
+
+- type: loadout
+  id: F14SheetNCRClothingUniformNCRFatiguePants
+  equipment:
+    jumpsuit: F14ClothingUniformNCRFatiguePants
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 3
+
+- type: loadout
+  id: F14SheetNCRClothingUniformNCRShorts
+  equipment:
+    jumpsuit: F14ClothingUniformNCRShorts
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 4
+
+- type: loadoutGroup
+  id: F14SheetNCROuterClothing
+  name: loadout-group-sheet-outerclothing
+  sheetSlot: outerClothing
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRClothingOuterNCRVestDesert
+  - F14SheetNCRClothingOuterNCRPouchedVestDesert
+  - F14SheetNCRClothingOuterPowerArmorT45NCRSalvaged
+  - F14SheetNCRNCRPouchedCombatArmor
+  - F14SheetNCRNCRHeavyCombatArmor
+  - F14SheetNCRNCROfficerArmor
+  - F14SheetNCRNCRCommandArmor
+  - F14SheetNCRClothingOuterNCRCorrectional
+  - F14SheetNCRClothingOuterNCRDressJacket
+  - F14SheetNCRClothingOuterNCRDressJacketCO
+  - F14SheetNCRClothingOuterNCRQuartermaster
+  - F14SheetNCRClothingOuterNCRVestPaddedWebDesert
+  - F14SheetNCRClothingOuterNCRCombatVeteranArmorDesert
+  - F14SheetNCRClothingOuterNCRVeteranArmorDesert
+
+- type: loadout
+  id: F14SheetNCRClothingOuterNCRVestDesert
+  equipment:
+    outerClothing: F14ClothingOuterNCRVestDesert
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingOuterNCRPouchedVestDesert
+  equipment:
+    outerClothing: F14ClothingOuterNCRPouchedVestDesert
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 2
+
+- type: loadout
+  id: F14SheetNCRClothingOuterPowerArmorT45NCRSalvaged
+  equipment:
+    outerClothing: F14ClothingOuterPowerArmorT45NCRSalvaged
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    jobs: [ F14NCRWeaponSpecialist ]
+
+- type: loadout
+  id: F14SheetNCRNCRPouchedCombatArmor
+  equipment:
+    outerClothing: F14NCRPouchedCombatArmor
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 2
+
+- type: loadout
+  id: F14SheetNCRNCRHeavyCombatArmor
+  equipment:
+    outerClothing: F14NCRHeavyCombatArmor
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 3
+
+- type: loadout
+  id: F14SheetNCRNCROfficerArmor
+  equipment:
+    outerClothing: F14NCROfficerArmor
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 3
+
+- type: loadout
+  id: F14SheetNCRNCRCommandArmor
+  equipment:
+    outerClothing: F14NCRCommandArmor
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 5
+
+- type: loadout
+  id: F14SheetNCRClothingOuterNCRCorrectional
+  equipment:
+    outerClothing: F14ClothingOuterNCRCorrectional
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingOuterNCRDressJacket
+  equipment:
+    outerClothing: F14ClothingOuterNCRDressJacket
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingOuterNCRDressJacketCO
+  equipment:
+    outerClothing: F14ClothingOuterNCRDressJacketCO
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingOuterNCRQuartermaster
+  equipment:
+    outerClothing: F14ClothingOuterNCRQuartermaster
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingOuterNCRVestPaddedWebDesert
+  equipment:
+    outerClothing: F14ClothingOuterNCRVestPaddedWebDesert
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 2
+
+- type: loadout
+  id: F14SheetNCRClothingOuterNCRCombatVeteranArmorDesert
+  equipment:
+    outerClothing: F14ClothingOuterNCRCombatVeteranArmorDesert
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 3
+    jobs: [ F14NCRBaseCommander, F14NCRPlatoonLeader, F14NCRSquadLeader ]
+
+- type: loadout
+  id: F14SheetNCRClothingOuterNCRVeteranArmorDesert
+  equipment:
+    outerClothing: F14ClothingOuterNCRVeteranArmorDesert
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 3
+
+- type: loadoutGroup
+  id: F14SheetNCRGloves
+  name: loadout-group-sheet-gloves
+  sheetSlot: gloves
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRClothingHandsGlovesNCR
+  - F14SheetNCRClothingHandsMS13Nitrile
+  - F14SheetNCRClothingHandsGlovesLeather
+  - F14SheetNCRClothingHandsGlovesBlackLeather
+  - F14SheetNCRClothingHandsGlovesCloth
+  - F14SheetNCRClothingHandsGlovesCombat
+  - F14SheetNCRClothingHandsGlovesDriver
+  - F14SheetNCRClothingHandsGlovesPatrol
+  - F14SheetNCRClothingHandsMS13Fingerless
+
+- type: loadout
+  id: F14SheetNCRClothingHandsGlovesNCR
+  equipment:
+    gloves: F14ClothingHandsGlovesNCR
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingHandsMS13Nitrile
+  equipment:
+    gloves: F14ClothingHandsMS13Nitrile
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingHandsGlovesLeather
+  equipment:
+    gloves: F14ClothingHandsGlovesLeather
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 2
+
+- type: loadout
+  id: F14SheetNCRClothingHandsGlovesBlackLeather
+  equipment:
+    gloves: F14ClothingHandsGlovesBlackLeather
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingHandsGlovesCloth
+  equipment:
+    gloves: F14ClothingHandsGlovesCloth
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingHandsGlovesCombat
+  equipment:
+    gloves: F14ClothingHandsGlovesCombat
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingHandsGlovesDriver
+  equipment:
+    gloves: F14ClothingHandsGlovesDriver
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingHandsGlovesPatrol
+  equipment:
+    gloves: F14ClothingHandsGlovesPatrol
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingHandsMS13Fingerless
+  equipment:
+    gloves: F14ClothingHandsMS13Fingerless
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadoutGroup
+  id: F14SheetNCRBelt
+  name: loadout-group-sheet-belt
+  sheetSlot: belt
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRClothingBeltNCR
+  - F14SheetNCRClothingBeltRevolver
+  - F14SheetNCRClothingBeltMedicalFilled
+  - F14SheetNCRClothingBeltMilitary
+  - F14SheetNCRClothingBeltNCRBandolier
+  - F14SheetNCRClothingBeltNCRHarness
+  - F14SheetNCRClothingBeltNCRPouches
+
+- type: loadout
+  id: F14SheetNCRClothingBeltNCR
+  equipment:
+    belt: F14ClothingBeltNCR
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingBeltRevolver
+  equipment:
+    belt: F14ClothingBeltRevolver
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 2
+
+- type: loadout
+  id: F14SheetNCRClothingBeltMedicalFilled
+  equipment:
+    belt: F14ClothingBeltMedicalFilled
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 3
+
+- type: loadout
+  id: F14SheetNCRClothingBeltMilitary
+  equipment:
+    belt: F14ClothingBeltMilitary
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingBeltNCRBandolier
+  equipment:
+    belt: F14ClothingBeltNCRBandolier
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingBeltNCRHarness
+  equipment:
+    belt: F14ClothingBeltNCRHarness
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingBeltNCRPouches
+  equipment:
+    belt: F14ClothingBeltNCRPouches
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadoutGroup
+  id: F14SheetNCRShoes
+  name: loadout-group-sheet-shoes
+  sheetSlot: shoes
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRClothingBootsLeatherFilled
+  - F14SheetNCRClothingBootsCombatFilled
+
+- type: loadout
+  id: F14SheetNCRClothingBootsLeatherFilled
+  equipment:
+    shoes: F14ClothingBootsLeatherFilled
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingBootsCombatFilled
+  equipment:
+    shoes: F14ClothingBootsCombatFilled
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 3
+
+- type: loadoutGroup
+  id: F14SheetNCRBack
+  name: loadout-group-sheet-back
+  sheetSlot: back
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRClothingBackpackNCR
+  - F14SheetNCRClothingBackpackDuffel
+  - F14SheetNCRClothingBackpackDuffelMilitary
+  - F14SheetNCRClothingBackpackDuffelMilitaryMedical
+  - F14SheetNCRClothingBackpackExplorer
+  - F14SheetNCRClothingBackpackHiking
+  - F14SheetNCRClothingBackpackMilitary
+  - F14SheetNCRClothingBackpackRadioNCR
+  - F14SheetNCRClothingBackpackSatchelExplorer
+  - F14SheetNCRClothingBackpackSatchelMilitary
+  - F14SheetNCRClothingBackpackSatchelTrekker
+  - F14SheetNCRClothingBackpackTrekker
+  - F14SheetNCRMarchingSatchel
+  - F14SheetNCROldSatchel
+
+- type: loadout
+  id: F14SheetNCRClothingBackpackNCR
+  equipment:
+    back: F14ClothingBackpackNCR
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingBackpackDuffel
+  equipment:
+    back: F14ClothingBackpackDuffel
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingBackpackDuffelMilitary
+  equipment:
+    back: F14ClothingBackpackDuffelMilitary
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingBackpackDuffelMilitaryMedical
+  equipment:
+    back: F14ClothingBackpackDuffelMilitaryMedical
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingBackpackExplorer
+  equipment:
+    back: F14ClothingBackpackExplorer
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingBackpackHiking
+  equipment:
+    back: F14ClothingBackpackHiking
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingBackpackMilitary
+  equipment:
+    back: F14ClothingBackpackMilitary
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingBackpackRadioNCR
+  equipment:
+    back: F14ClothingBackpackRadioNCR
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    jobs: [ F14NCRSquadLeader ]
+
+- type: loadout
+  id: F14SheetNCRClothingBackpackSatchelExplorer
+  equipment:
+    back: F14ClothingBackpackSatchelExplorer
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingBackpackSatchelMilitary
+  equipment:
+    back: F14ClothingBackpackSatchelMilitary
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingBackpackSatchelTrekker
+  equipment:
+    back: F14ClothingBackpackSatchelTrekker
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingBackpackTrekker
+  equipment:
+    back: F14ClothingBackpackTrekker
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRMarchingSatchel
+  equipment:
+    back: F14MarchingSatchel
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCROldSatchel
+  equipment:
+    back: F14OldSatchel
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRKnifeBayonet
+  dummyEntity: F14KnifeBayonet
+  storage:
+    WWSidearm:
+    - F14KnifeBayonet
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRWeaponLMG
+  dummyEntity: F14WeaponLMG
+  storage:
+    WWPrimary:
+    - F14WeaponLMG
+    WWBag:
+    - F14LMGMagazine556Rifle
+    - F14LMGMagazine556Rifle
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    jobs: [ F14NCRWeaponSpecialist ]
+
+- type: loadout
+  id: F14SheetNCRWeaponMinigun
+  dummyEntity: F14WeaponMinigun
+  storage:
+    WWPrimary:
+    - F14WeaponMinigun
+    WWBag:
+    - F14MagazineMinigun5mm
+    - F14MagazineMinigun5mm
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    jobs: [ F14NCRWeaponSpecialist ]
+
+- type: loadout
+  id: F14SheetNCRWeaponPistol10mm
+  dummyEntity: F14WeaponPistol10mm
+  storage:
+    WWSidearm:
+    - F14WeaponPistol10mm
+    WWBag:
+    - F14MagazinePistol10mm
+    - F14MagazinePistol10mm
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 3
+
+- type: loadout
+  id: F14SheetNCRWeaponPistol12mm
+  dummyEntity: F14WeaponPistol12mm
+  storage:
+    WWSidearm:
+    - F14WeaponPistol12mm
+    WWBag:
+    - F14MagazinePistol12mm
+    - F14MagazinePistol12mm
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 5
+
+- type: loadout
+  id: F14SheetNCRWeaponPistol9mm
+  dummyEntity: F14WeaponPistol9mm
+  storage:
+    WWSidearm:
+    - F14WeaponPistol9mm
+    WWBag:
+    - F14MagazinePistol9mm
+    - F14MagazinePistol9mm
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRWeaponRifle10mmM1Carbine
+  dummyEntity: F14WeaponRifle10mmM1Carbine
+  storage:
+    WWPrimary:
+    - F14WeaponRifle10mmM1Carbine
+    WWBag:
+    - F14MagazinePistol10mm
+    - F14MagazinePistol10mm
+    - F14MagazinePistol10mm
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRWeaponRifle308Battle
+  dummyEntity: F14WeaponRifle308Battle
+  storage:
+    WWPrimary:
+    - F14WeaponRifle308Battle
+    WWBag:
+    - F14ClipMagazine308Rifle
+    - F14ClipMagazine308Rifle
+    - F14ClipMagazine308Rifle
+    - F14ClipMagazine308Rifle
+    - F14ClipMagazine308Rifle
+    - F14ClipMagazine308Rifle
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    jobs: [ F14NCRWeaponSpecialist ]
+
+- type: loadout
+  id: F14SheetNCRWeaponRifle556Marksman
+  dummyEntity: F14WeaponRifle556Marksman
+  storage:
+    WWPrimary:
+    - F14WeaponRifle556Marksman
+    WWBag:
+    - F14Magazine556Rifle
+    - F14Magazine556Rifle
+    - F14Magazine556Rifle
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 4
+
+- type: loadout
+  id: F14SheetNCRWeaponRifle556Service
+  dummyEntity: F14WeaponRifle556Service
+  storage:
+    WWPrimary:
+    - F14WeaponRifle556Service
+    WWBag:
+    - F14Magazine556Rifle
+    - F14Magazine556Rifle
+    - F14Magazine556Rifle
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRWeaponRifle5mmCarbine
+  dummyEntity: F14WeaponRifle5mmCarbine
+  storage:
+    WWPrimary:
+    - F14WeaponRifle5mmCarbine
+    WWBag:
+    - F14MagazineCarbine5mm
+    - F14MagazineCarbine5mm
+    - F14MagazineCarbine5mm
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 3
+
+- type: loadout
+  id: F14SheetNCRWeaponRifleGrenade
+  dummyEntity: F14WeaponRifleGrenade
+  storage:
+    WWPrimary:
+    - F14WeaponRifleGrenade
+    WWBag:
+    - F14Ammo40mmGrenadeFrag
+    - F14Ammo40mmGrenadeFrag
+    - F14Ammo40mmGrenadeFrag
+    - F14Ammo40mmGrenadeFrag
+    - F14Ammo40mmGrenadeFrag
+    - F14Ammo40mmGrenadeFrag
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    jobs: [ F14NCRWeaponSpecialist ]
+
+- type: loadout
+  id: F14SheetNCRWeaponSMG10mm
+  dummyEntity: F14WeaponSMG10mm
+  storage:
+    WWPrimary:
+    - F14WeaponSMG10mm
+    WWBag:
+    - F14MagazineSMG10mm
+    - F14MagazineSMG10mm
+    - F14MagazineSMG10mm
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    tier: 2
+
+- type: loadoutGroup
+  id: F14SheetNCRTrooperPrimary
+  name: loadout-group-sheet-primary
+  sheetSlot: Primary
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetNCRWeaponRifle556Service
+  - F14SheetNCRWeaponRifle10mmM1Carbine
+  - F14SheetNCRWeaponSMG10mm
+  - F14SheetNCRWeaponRifle5mmCarbine
+  - F14SheetNCRWeaponRifle556Marksman
+  - F14SheetNCRWeaponLMG
+  - F14SheetNCRWeaponMinigun
+  - F14SheetNCRWeaponRifle308Battle
+  - F14SheetNCRWeaponRifleGrenade
+
+- type: loadoutGroup
+  id: F14SheetNCRTrooperSidearm
+  name: loadout-group-sheet-sidearm
+  sheetSlot: Sidearm
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRWeaponPistol9mm
+  - F14SheetNCRWeaponPistol10mm
+  - F14SheetNCRWeaponPistol12mm
+
+- type: loadoutGroup
+  id: F14SheetNCRTrooperMelee
+  name: loadout-group-sheet-melee
+  sheetSlot: Melee
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRKnifeBayonet
+
+- type: loadoutGroup
+  id: F14SheetNCRTrooperSupplies
+  name: loadout-group-sheet-supplies
+  sheetSlot: Supplies
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetSuppliesNCRTrooper
+
+- type: loadout
+  id: F14SheetSuppliesNCRTrooper
+  name: loadout-sheet-supplies-n-c-r-trooper
+  storage:
+    WWBag:
+    - F14BoxCardboardMREBoxCFilled
+    - F14Stimpak
+    - F14RadXPill
+    - F14CleanGauze10
+    - F14Flare
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    jobs: [ F14NCRTrooper ]
+
+- type: loadoutGroup
+  id: F14SheetNCRGarrisonTrooperPrimary
+  name: loadout-group-sheet-primary
+  sheetSlot: Primary
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetNCRWeaponRifle10mmM1Carbine
+  - F14SheetNCRWeaponRifle556Service
+  - F14SheetNCRWeaponSMG10mm
+  - F14SheetNCRWeaponRifle5mmCarbine
+  - F14SheetNCRWeaponRifle556Marksman
+  - F14SheetNCRWeaponLMG
+  - F14SheetNCRWeaponMinigun
+  - F14SheetNCRWeaponRifle308Battle
+  - F14SheetNCRWeaponRifleGrenade
+
+- type: loadoutGroup
+  id: F14SheetNCRGarrisonTrooperSidearm
+  name: loadout-group-sheet-sidearm
+  sheetSlot: Sidearm
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetNCRWeaponPistol9mm
+  - F14SheetNCRWeaponPistol10mm
+  - F14SheetNCRWeaponPistol12mm
+
+- type: loadoutGroup
+  id: F14SheetNCRGarrisonTrooperMelee
+  name: loadout-group-sheet-melee
+  sheetSlot: Melee
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetNCRKnifeBayonet
+
+- type: loadoutGroup
+  id: F14SheetNCRGarrisonTrooperSupplies
+  name: loadout-group-sheet-supplies
+  sheetSlot: Supplies
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetSuppliesNCRGarrisonTechnician
+  - F14SheetSuppliesNCRGarrisonInfantry
+  - F14SheetSuppliesNCRGarrisonMedic
+
+- type: loadout
+  id: F14SheetSuppliesNCRGarrisonTechnician
+  name: loadout-sheet-supplies-n-c-r-garrison-technician
+  storage:
+    WWBag:
+    - F14BoxCardboardMREBoxCFilled
+    - F14Stimpak
+    - F14RadXPill
+    - F14CleanGauze10
+    - F14Flare
+    - F14ToolboxMechanical
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    jobs: [ F14NCRGarrisonTrooper ]
+
+- type: loadout
+  id: F14SheetSuppliesNCRGarrisonInfantry
+  name: loadout-sheet-supplies-n-c-r-garrison-infantry
+  storage:
+    WWBag:
+    - F14BoxCardboardMREBoxCFilled
+    - F14Stimpak
+    - F14RadXPill
+    - F14CleanGauze10
+    - F14Flare
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    jobs: [ F14NCRGarrisonTrooper ]
+
+- type: loadout
+  id: F14SheetSuppliesNCRGarrisonMedic
+  name: loadout-sheet-supplies-n-c-r-garrison-medic
+  storage:
+    WWBag:
+    - F14BoxCardboardMREBoxCFilled
+    - F14Stimpak
+    - F14RadXPill
+    - F14CleanGauze10
+    - F14Flare
+    - F14MedkitFilled
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    jobs: [ F14NCRGarrisonTrooper ]
+
+- type: loadoutGroup
+  id: F14SheetNCRMedicPrimary
+  name: loadout-group-sheet-primary
+  sheetSlot: Primary
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetNCRWeaponSMG10mm
+  - F14SheetNCRWeaponRifle10mmM1Carbine
+  - F14SheetNCRWeaponRifle556Service
+  - F14SheetNCRWeaponRifle5mmCarbine
+  - F14SheetNCRWeaponRifle556Marksman
+  - F14SheetNCRWeaponLMG
+  - F14SheetNCRWeaponMinigun
+  - F14SheetNCRWeaponRifle308Battle
+  - F14SheetNCRWeaponRifleGrenade
+
+- type: loadoutGroup
+  id: F14SheetNCRMedicSidearm
+  name: loadout-group-sheet-sidearm
+  sheetSlot: Sidearm
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetNCRWeaponPistol9mm
+  - F14SheetNCRWeaponPistol10mm
+  - F14SheetNCRWeaponPistol12mm
+
+- type: loadoutGroup
+  id: F14SheetNCRMedicMelee
+  name: loadout-group-sheet-melee
+  sheetSlot: Melee
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRKnifeBayonet
+
+- type: loadoutGroup
+  id: F14SheetNCRMedicSupplies
+  name: loadout-group-sheet-supplies
+  sheetSlot: Supplies
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetSuppliesNCRFieldMedic
+
+- type: loadout
+  id: F14SheetSuppliesNCRFieldMedic
+  name: loadout-sheet-supplies-n-c-r-field-medic
+  storage:
+    WWBag:
+    - F14SmellingSalts
+    - F14SmellingSalts
+    - F14IFAKMilitary
+    - F14BoxCardboardMREBoxCFilled
+    - F14Stimpak
+    - F14Stimpak
+    - F14RadAwayBloodbag
+    - F14CleanGauze10
+    - F14CleanGauze10
+    - Torch
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    jobs: [ F14NCRMedic ]
+
+- type: loadoutGroup
+  id: F14SheetNCRWeaponSpecialistPrimary
+  name: loadout-group-sheet-primary
+  sheetSlot: Primary
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetNCRWeaponRifle308Battle
+  - F14SheetNCRWeaponRifleGrenade
+  - F14SheetNCRWeaponLMG
+  - F14SheetNCRWeaponMinigun
+  - F14SheetNCRWeaponRifle10mmM1Carbine
+  - F14SheetNCRWeaponRifle556Service
+  - F14SheetNCRWeaponSMG10mm
+  - F14SheetNCRWeaponRifle5mmCarbine
+  - F14SheetNCRWeaponRifle556Marksman
+
+- type: loadoutGroup
+  id: F14SheetNCRWeaponSpecialistSidearm
+  name: loadout-group-sheet-sidearm
+  sheetSlot: Sidearm
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetNCRWeaponPistol9mm
+  - F14SheetNCRWeaponPistol10mm
+  - F14SheetNCRWeaponPistol12mm
+
+- type: loadoutGroup
+  id: F14SheetNCRWeaponSpecialistMelee
+  name: loadout-group-sheet-melee
+  sheetSlot: Melee
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRKnifeBayonet
+
+- type: loadoutGroup
+  id: F14SheetNCRWeaponSpecialistSupplies
+  name: loadout-group-sheet-supplies
+  sheetSlot: Supplies
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetSuppliesNCRWSMarksman
+  - F14SheetSuppliesNCRWSGrenadier
+
+- type: loadout
+  id: F14SheetSuppliesNCRWSMarksman
+  name: loadout-sheet-supplies-n-c-r-w-s-marksman
+  storage:
+    WWBag:
+    - F14BoxCardboardMREBoxCFilled
+    - F14Stimpak
+    - F14RadAwayBloodbag
+    - F14CleanGauze10
+    - F14Flare
+    - F14WeaponScope6x
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    jobs: [ F14NCRWeaponSpecialist ]
+
+- type: loadout
+  id: F14SheetSuppliesNCRWSGrenadier
+  name: loadout-sheet-supplies-n-c-r-w-s-grenadier
+  storage:
+    WWBag:
+    - F14BoxCardboardMREBoxCFilled
+    - F14Stimpak
+    - F14RadAwayBloodbag
+    - F14CleanGauze10
+    - F14Flare
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    jobs: [ F14NCRWeaponSpecialist ]
+
+- type: loadoutGroup
+  id: F14SheetNCRSquadLeaderPrimary
+  name: loadout-group-sheet-primary
+  sheetSlot: Primary
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetNCRWeaponRifle5mmCarbine
+  - F14SheetNCRWeaponRifle10mmM1Carbine
+  - F14SheetNCRWeaponRifle556Service
+  - F14SheetNCRWeaponSMG10mm
+  - F14SheetNCRWeaponRifle556Marksman
+  - F14SheetNCRWeaponLMG
+  - F14SheetNCRWeaponMinigun
+  - F14SheetNCRWeaponRifle308Battle
+  - F14SheetNCRWeaponRifleGrenade
+
+- type: loadoutGroup
+  id: F14SheetNCRSquadLeaderSidearm
+  name: loadout-group-sheet-sidearm
+  sheetSlot: Sidearm
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetNCRWeaponPistol10mm
+  - F14SheetNCRWeaponPistol9mm
+  - F14SheetNCRWeaponPistol12mm
+
+- type: loadoutGroup
+  id: F14SheetNCRSquadLeaderMelee
+  name: loadout-group-sheet-melee
+  sheetSlot: Melee
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRKnifeBayonet
+
+- type: loadoutGroup
+  id: F14SheetNCRSquadLeaderSupplies
+  name: loadout-group-sheet-supplies
+  sheetSlot: Supplies
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetSuppliesNCRSquadLeader
+
+- type: loadout
+  id: F14SheetSuppliesNCRSquadLeader
+  name: loadout-sheet-supplies-n-c-r-squad-leader
+  storage:
+    WWBag:
+    - F14BoxCardboardMREBoxCFilled
+    - F14Stimpak
+    - F14RadAwayBloodbag
+    - F14CleanGauze10
+    - F14Flare
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    jobs: [ F14NCRSquadLeader ]
+
+- type: loadoutGroup
+  id: F14SheetNCRDoctorPrimary
+  name: loadout-group-sheet-primary
+  sheetSlot: Primary
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRWeaponRifle10mmM1Carbine
+  - F14SheetNCRWeaponRifle556Service
+  - F14SheetNCRWeaponSMG10mm
+  - F14SheetNCRWeaponRifle5mmCarbine
+  - F14SheetNCRWeaponRifle556Marksman
+  - F14SheetNCRWeaponLMG
+  - F14SheetNCRWeaponMinigun
+  - F14SheetNCRWeaponRifle308Battle
+  - F14SheetNCRWeaponRifleGrenade
+
+- type: loadoutGroup
+  id: F14SheetNCRDoctorSidearm
+  name: loadout-group-sheet-sidearm
+  sheetSlot: Sidearm
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetNCRWeaponPistol10mm
+  - F14SheetNCRWeaponPistol9mm
+  - F14SheetNCRWeaponPistol12mm
+
+- type: loadoutGroup
+  id: F14SheetNCRDoctorMelee
+  name: loadout-group-sheet-melee
+  sheetSlot: Melee
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRKnifeBayonet
+
+- type: loadoutGroup
+  id: F14SheetNCRDoctorSupplies
+  name: loadout-group-sheet-supplies
+  sheetSlot: Supplies
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetSuppliesNCRDoctor
+
+- type: loadout
+  id: F14SheetSuppliesNCRDoctor
+  name: loadout-sheet-supplies-n-c-r-doctor
+  storage:
+    WWBag:
+    - DefibrillatorCompact
+    - F14HandheldHealthAnalyzer
+    - F14AFAKFilled
+    - F14Ointment10
+    - F14Antidote
+    - F14BoxCardboardMREBoxCFilled
+    - F14Stimpak
+    - F14Stimpak
+    - F14RadAwayBloodbag
+    - F14CleanGauze10
+    - F14CleanGauze10
+    - F14Flare
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    jobs: [ F14NCRDoctor ]
+
+- type: loadoutGroup
+  id: F14SheetNCRQuartermasterPrimary
+  name: loadout-group-sheet-primary
+  sheetSlot: Primary
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRWeaponRifle10mmM1Carbine
+  - F14SheetNCRWeaponRifle556Service
+  - F14SheetNCRWeaponSMG10mm
+  - F14SheetNCRWeaponRifle5mmCarbine
+  - F14SheetNCRWeaponRifle556Marksman
+  - F14SheetNCRWeaponLMG
+  - F14SheetNCRWeaponMinigun
+  - F14SheetNCRWeaponRifle308Battle
+  - F14SheetNCRWeaponRifleGrenade
+
+- type: loadoutGroup
+  id: F14SheetNCRQuartermasterSidearm
+  name: loadout-group-sheet-sidearm
+  sheetSlot: Sidearm
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetNCRWeaponPistol10mm
+  - F14SheetNCRWeaponPistol9mm
+  - F14SheetNCRWeaponPistol12mm
+
+- type: loadoutGroup
+  id: F14SheetNCRQuartermasterMelee
+  name: loadout-group-sheet-melee
+  sheetSlot: Melee
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRKnifeBayonet
+
+- type: loadoutGroup
+  id: F14SheetNCRQuartermasterSupplies
+  name: loadout-group-sheet-supplies
+  sheetSlot: Supplies
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetSuppliesNCRQuartermaster
+
+- type: loadout
+  id: F14SheetSuppliesNCRQuartermaster
+  name: loadout-sheet-supplies-n-c-r-quartermaster
+  storage:
+    WWBag:
+    - F14BoxCardboardMREBoxCFilled
+    - F14Stimpak
+    - F14SuperStimpak
+    - F14RadAwayBloodbag
+    - F14CleanGauze10
+    - F14CleanGauze10
+    - F14Flare
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    jobs: [ F14NCRQuartermaster ]
+
+- type: loadoutGroup
+  id: F14SheetNCRPlatoonLeaderPrimary
+  name: loadout-group-sheet-primary
+  sheetSlot: Primary
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetNCRWeaponRifle556Marksman
+  - F14SheetNCRWeaponRifle10mmM1Carbine
+  - F14SheetNCRWeaponRifle556Service
+  - F14SheetNCRWeaponSMG10mm
+  - F14SheetNCRWeaponRifle5mmCarbine
+  - F14SheetNCRWeaponLMG
+  - F14SheetNCRWeaponMinigun
+  - F14SheetNCRWeaponRifle308Battle
+  - F14SheetNCRWeaponRifleGrenade
+
+- type: loadoutGroup
+  id: F14SheetNCRPlatoonLeaderSidearm
+  name: loadout-group-sheet-sidearm
+  sheetSlot: Sidearm
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetNCRWeaponPistol9mm
+  - F14SheetNCRWeaponPistol10mm
+  - F14SheetNCRWeaponPistol12mm
+
+- type: loadoutGroup
+  id: F14SheetNCRPlatoonLeaderMelee
+  name: loadout-group-sheet-melee
+  sheetSlot: Melee
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRKnifeBayonet
+
+- type: loadoutGroup
+  id: F14SheetNCRPlatoonLeaderSupplies
+  name: loadout-group-sheet-supplies
+  sheetSlot: Supplies
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetSuppliesNCRPlatoonLeader
+
+- type: loadout
+  id: F14SheetSuppliesNCRPlatoonLeader
+  name: loadout-sheet-supplies-n-c-r-platoon-leader
+  storage:
+    WWBag:
+    - F14BoxCardboardMREBoxCFilled
+    - F14Stimpak
+    - F14SuperStimpak
+    - F14RadAwayBloodbag
+    - F14CleanGauze10
+    - F14CleanGauze10
+    - F14Flare
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    jobs: [ F14NCRPlatoonLeader ]
+
+- type: loadoutGroup
+  id: F14SheetNCRBaseCommanderPrimary
+  name: loadout-group-sheet-primary
+  sheetSlot: Primary
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRWeaponRifle10mmM1Carbine
+  - F14SheetNCRWeaponRifle556Service
+  - F14SheetNCRWeaponSMG10mm
+  - F14SheetNCRWeaponRifle5mmCarbine
+  - F14SheetNCRWeaponRifle556Marksman
+  - F14SheetNCRWeaponLMG
+  - F14SheetNCRWeaponMinigun
+  - F14SheetNCRWeaponRifle308Battle
+  - F14SheetNCRWeaponRifleGrenade
+
+- type: loadoutGroup
+  id: F14SheetNCRBaseCommanderSidearm
+  name: loadout-group-sheet-sidearm
+  sheetSlot: Sidearm
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetNCRWeaponPistol12mm
+  - F14SheetNCRWeaponPistol9mm
+  - F14SheetNCRWeaponPistol10mm
+
+- type: loadoutGroup
+  id: F14SheetNCRBaseCommanderMelee
+  name: loadout-group-sheet-melee
+  sheetSlot: Melee
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRKnifeBayonet
+
+- type: loadoutGroup
+  id: F14SheetNCRBaseCommanderSupplies
+  name: loadout-group-sheet-supplies
+  sheetSlot: Supplies
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetSuppliesNCRBaseCommander
+
+- type: loadout
+  id: F14SheetSuppliesNCRBaseCommander
+  name: loadout-sheet-supplies-n-c-r-base-commander
+  storage:
+    WWBag:
+    - F14RadioHandheld
+    - F14BoxCardboardMREBoxCFilled
+    - F14Stimpak
+    - F14SuperStimpak
+    - F14SuperStimpak
+    - F14RadAwayBloodbag
+    - F14CleanGauze10
+    - F14CleanGauze10
+    - F14Flare
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    jobs: [ F14NCRBaseCommander ]
+
+- type: gearLadder
+  id: F14GearNCRMP
+  jobs:
+    F14NCRMPEnlisted: 1
+    F14NCRMPNCO: 2
+    F14NCRMPAdministrativeOfficer: 3
+
+- type: loadoutGroup
+  id: F14SheetNCRMPHead
+  name: loadout-group-sheet-head
+  sheetSlot: head
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRMPClothingHeadHatNCRMPCap
+  - F14SheetNCRMPClothingHeadHatNCRBeretOfficer
+  - F14SheetNCRMPClothingHeadHatDesertBoonie
+  - F14SheetNCRMPClothingHeadHatNCRSlouch
+  - F14SheetNCRMPClothingHeadHatWinterBoonie
+  - F14SheetNCRMPClothingHeadHatWoodBoonie
+
+- type: loadout
+  id: F14SheetNCRMPClothingHeadHatNCRMPCap
+  equipment:
+    head: F14ClothingHeadHatNCRMPCap
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingHeadHatNCRBeretOfficer
+  equipment:
+    head: F14ClothingHeadHatNCRBeretOfficer
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+    tier: 3
+
+- type: loadout
+  id: F14SheetNCRMPClothingHeadHatDesertBoonie
+  equipment:
+    head: F14ClothingHeadHatDesertBoonie
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingHeadHatNCRSlouch
+  equipment:
+    head: F14ClothingHeadHatNCRSlouch
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingHeadHatWinterBoonie
+  equipment:
+    head: F14ClothingHeadHatWinterBoonie
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingHeadHatWoodBoonie
+  equipment:
+    head: F14ClothingHeadHatWoodBoonie
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadoutGroup
+  id: F14SheetNCRMPEyes
+  name: loadout-group-sheet-eyes
+  sheetSlot: eyes
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRMPSS14ClothingEyesGlassesSunglasses
+  - F14SheetNCRMPSS14ClothingEyesEyepatch
+  - F14SheetNCRMPSS14ClothingEyesGlasses
+  - F14SheetNCRMPSS14ClothingEyesGlassesCheapSunglasses
+  - F14SheetNCRMPClothingEyesGlasses
+  - F14SheetNCRMPClothingEyesGlassesGoggles
+  - F14SheetNCRMPClothingEyesGlassesPilot
+  - F14SheetNCRMPClothingEyesGlassesWelding
+  - F14SheetNCRMPClothingEyesSunGlasses
+  - F14SheetNCRMPClothingEyesNCRGoggles
+
+- type: loadout
+  id: F14SheetNCRMPSS14ClothingEyesGlassesSunglasses
+  equipment:
+    eyes: ClothingEyesGlassesSunglasses
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+    tier: 2
+
+- type: loadout
+  id: F14SheetNCRMPSS14ClothingEyesEyepatch
+  equipment:
+    eyes: ClothingEyesEyepatch
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPSS14ClothingEyesGlasses
+  equipment:
+    eyes: ClothingEyesGlasses
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPSS14ClothingEyesGlassesCheapSunglasses
+  equipment:
+    eyes: ClothingEyesGlassesCheapSunglasses
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingEyesGlasses
+  equipment:
+    eyes: F14ClothingEyesGlasses
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingEyesGlassesGoggles
+  equipment:
+    eyes: F14ClothingEyesGlassesGoggles
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingEyesGlassesPilot
+  equipment:
+    eyes: F14ClothingEyesGlassesPilot
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingEyesGlassesWelding
+  equipment:
+    eyes: F14ClothingEyesGlassesWelding
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingEyesSunGlasses
+  equipment:
+    eyes: F14ClothingEyesSunGlasses
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingEyesNCRGoggles
+  equipment:
+    eyes: F14ClothingEyesNCRGoggles
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+    tier: 3
+
+- type: loadoutGroup
+  id: F14SheetNCRMPMask
+  name: loadout-group-sheet-mask
+  sheetSlot: mask
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRMPSS14ClothingMaskBandSkull
+  - F14SheetNCRMPSS14ClothingMaskGas
+  - F14SheetNCRMPSS14ClothingMaskNeckGaiter
+  - F14SheetNCRMPClothingMaskBlackBalaclava
+  - F14SheetNCRMPClothingMaskBrownBalaclava
+  - F14SheetNCRMPClothingMaskBrownMask
+  - F14SheetNCRMPClothingMaskGreenMask
+  - F14SheetNCRMPClothingMaskWhiteBalaclava
+
+- type: loadout
+  id: F14SheetNCRMPSS14ClothingMaskBandSkull
+  equipment:
+    mask: ClothingMaskBandSkull
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPSS14ClothingMaskGas
+  equipment:
+    mask: ClothingMaskGas
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPSS14ClothingMaskNeckGaiter
+  equipment:
+    mask: ClothingMaskNeckGaiter
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingMaskBlackBalaclava
+  equipment:
+    mask: F14ClothingMaskBlackBalaclava
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingMaskBrownBalaclava
+  equipment:
+    mask: F14ClothingMaskBrownBalaclava
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingMaskBrownMask
+  equipment:
+    mask: F14ClothingMaskBrownMask
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingMaskGreenMask
+  equipment:
+    mask: F14ClothingMaskGreenMask
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingMaskWhiteBalaclava
+  equipment:
+    mask: F14ClothingMaskWhiteBalaclava
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadoutGroup
+  id: F14SheetNCRMPNeck
+  name: loadout-group-sheet-neck
+  sheetSlot: neck
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRMPClothingNeckCloakGhillie
+  - F14SheetNCRMPClothingNeckCloakNCR
+  - F14SheetNCRMPClothingNeckCloakNCRSnow
+  - F14SheetNCRMPClothingNeckCloakNCRWoods
+  - F14SheetNCRMPClothingNeckNCRMPCoat
+
+- type: loadout
+  id: F14SheetNCRMPClothingNeckCloakGhillie
+  equipment:
+    neck: F14ClothingNeckCloakGhillie
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingNeckCloakNCR
+  equipment:
+    neck: F14ClothingNeckCloakNCR
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingNeckCloakNCRSnow
+  equipment:
+    neck: F14ClothingNeckCloakNCRSnow
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingNeckCloakNCRWoods
+  equipment:
+    neck: F14ClothingNeckCloakNCRWoods
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingNeckNCRMPCoat
+  equipment:
+    neck: F14ClothingNeckNCRMPCoat
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+    tier: 3
+    jobs: [ F14NCRMPAdministrativeOfficer ]
+
+- type: loadoutGroup
+  id: F14SheetNCRMPJumpsuit
+  name: loadout-group-sheet-jumpsuit
+  sheetSlot: jumpsuit
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRMPClothingMPUniformNCRDesert
+  - F14SheetNCRMPClothingMPUniformNCRSnow
+  - F14SheetNCRMPClothingUniformDesertPants
+  - F14SheetNCRMPClothingUniformDesertPantsFull
+  - F14SheetNCRMPClothingUniformNCRFatigueShirt
+  - F14SheetNCRMPClothingUniformNCRRecon
+  - F14SheetNCRMPClothingUniformNCRReconLongSleeve
+  - F14SheetNCRMPClothingUniformNCRUtilityShirt
+  - F14SheetNCRMPClothingUniformNCRFatiguePants
+  - F14SheetNCRMPClothingUniformNCRShorts
+
+- type: loadout
+  id: F14SheetNCRMPClothingMPUniformNCRDesert
+  equipment:
+    jumpsuit: F14ClothingMPUniformNCRDesert
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingMPUniformNCRSnow
+  equipment:
+    jumpsuit: F14ClothingMPUniformNCRSnow
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingUniformDesertPants
+  equipment:
+    jumpsuit: F14ClothingUniformDesertPants
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingUniformDesertPantsFull
+  equipment:
+    jumpsuit: F14ClothingUniformDesertPantsFull
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingUniformNCRFatigueShirt
+  equipment:
+    jumpsuit: F14ClothingUniformNCRFatigueShirt
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+    tier: 2
+
+- type: loadout
+  id: F14SheetNCRMPClothingUniformNCRRecon
+  equipment:
+    jumpsuit: F14ClothingUniformNCRRecon
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+    tier: 2
+
+- type: loadout
+  id: F14SheetNCRMPClothingUniformNCRReconLongSleeve
+  equipment:
+    jumpsuit: F14ClothingUniformNCRReconLongSleeve
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+    tier: 2
+
+- type: loadout
+  id: F14SheetNCRMPClothingUniformNCRUtilityShirt
+  equipment:
+    jumpsuit: F14ClothingUniformNCRUtilityShirt
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+    tier: 2
+
+- type: loadout
+  id: F14SheetNCRMPClothingUniformNCRFatiguePants
+  equipment:
+    jumpsuit: F14ClothingUniformNCRFatiguePants
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+    tier: 3
+
+- type: loadout
+  id: F14SheetNCRMPClothingUniformNCRShorts
+  equipment:
+    jumpsuit: F14ClothingUniformNCRShorts
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+    tier: 3
+
+- type: loadoutGroup
+  id: F14SheetNCRMPOuterClothing
+  name: loadout-group-sheet-outerclothing
+  sheetSlot: outerClothing
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRMPNCRMPRecruitArmor
+  - F14SheetNCRMPNCRMPCombatArmor
+  - F14SheetNCRMPNCRMPLieutenantArmor
+
+- type: loadout
+  id: F14SheetNCRMPNCRMPRecruitArmor
+  equipment:
+    outerClothing: F14NCRMPRecruitArmor
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPNCRMPCombatArmor
+  equipment:
+    outerClothing: F14NCRMPCombatArmor
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+    tier: 2
+
+- type: loadout
+  id: F14SheetNCRMPNCRMPLieutenantArmor
+  equipment:
+    outerClothing: F14NCRMPLieutenantArmor
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+    tier: 3
+
+- type: loadoutGroup
+  id: F14SheetNCRMPGloves
+  name: loadout-group-sheet-gloves
+  sheetSlot: gloves
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRMPClothingHandsGlovesBlackLeather
+  - F14SheetNCRMPClothingHandsGlovesCloth
+  - F14SheetNCRMPClothingHandsGlovesCombat
+  - F14SheetNCRMPClothingHandsGlovesDriver
+  - F14SheetNCRMPClothingHandsGlovesLeather
+  - F14SheetNCRMPClothingHandsGlovesNCR
+  - F14SheetNCRMPClothingHandsGlovesPatrol
+  - F14SheetNCRMPClothingHandsMS13Fingerless
+
+- type: loadout
+  id: F14SheetNCRMPClothingHandsGlovesBlackLeather
+  equipment:
+    gloves: F14ClothingHandsGlovesBlackLeather
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingHandsGlovesCloth
+  equipment:
+    gloves: F14ClothingHandsGlovesCloth
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingHandsGlovesCombat
+  equipment:
+    gloves: F14ClothingHandsGlovesCombat
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingHandsGlovesDriver
+  equipment:
+    gloves: F14ClothingHandsGlovesDriver
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingHandsGlovesLeather
+  equipment:
+    gloves: F14ClothingHandsGlovesLeather
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingHandsGlovesNCR
+  equipment:
+    gloves: F14ClothingHandsGlovesNCR
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingHandsGlovesPatrol
+  equipment:
+    gloves: F14ClothingHandsGlovesPatrol
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingHandsMS13Fingerless
+  equipment:
+    gloves: F14ClothingHandsMS13Fingerless
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadoutGroup
+  id: F14SheetNCRMPBelt
+  name: loadout-group-sheet-belt
+  sheetSlot: belt
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRMPClothingBeltNCR
+  - F14SheetNCRMPClothingBeltMilitary
+  - F14SheetNCRMPClothingBeltNCRBandolier
+  - F14SheetNCRMPClothingBeltNCRHarness
+  - F14SheetNCRMPClothingBeltNCRPouches
+  - F14SheetNCRMPClothingBeltRevolver
+
+- type: loadout
+  id: F14SheetNCRMPClothingBeltNCR
+  equipment:
+    belt: F14ClothingBeltNCR
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingBeltMilitary
+  equipment:
+    belt: F14ClothingBeltMilitary
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingBeltNCRBandolier
+  equipment:
+    belt: F14ClothingBeltNCRBandolier
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingBeltNCRHarness
+  equipment:
+    belt: F14ClothingBeltNCRHarness
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingBeltNCRPouches
+  equipment:
+    belt: F14ClothingBeltNCRPouches
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingBeltRevolver
+  equipment:
+    belt: F14ClothingBeltRevolver
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadoutGroup
+  id: F14SheetNCRMPShoes
+  name: loadout-group-sheet-shoes
+  sheetSlot: shoes
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRMPClothingBootsCombatFilled
+
+- type: loadout
+  id: F14SheetNCRMPClothingBootsCombatFilled
+  equipment:
+    shoes: F14ClothingBootsCombatFilled
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadoutGroup
+  id: F14SheetNCRMPBack
+  name: loadout-group-sheet-back
+  sheetSlot: back
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRMPClothingBackpackNCR
+  - F14SheetNCRMPClothingBackpackDuffel
+  - F14SheetNCRMPClothingBackpackDuffelMilitary
+  - F14SheetNCRMPClothingBackpackDuffelMilitaryMedical
+  - F14SheetNCRMPClothingBackpackExplorer
+  - F14SheetNCRMPClothingBackpackHiking
+  - F14SheetNCRMPClothingBackpackMilitary
+  - F14SheetNCRMPClothingBackpackSatchelExplorer
+  - F14SheetNCRMPClothingBackpackSatchelMilitary
+  - F14SheetNCRMPClothingBackpackSatchelTrekker
+  - F14SheetNCRMPClothingBackpackTrekker
+  - F14SheetNCRMPMarchingSatchel
+  - F14SheetNCRMPOldSatchel
+
+- type: loadout
+  id: F14SheetNCRMPClothingBackpackNCR
+  equipment:
+    back: F14ClothingBackpackNCR
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingBackpackDuffel
+  equipment:
+    back: F14ClothingBackpackDuffel
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingBackpackDuffelMilitary
+  equipment:
+    back: F14ClothingBackpackDuffelMilitary
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingBackpackDuffelMilitaryMedical
+  equipment:
+    back: F14ClothingBackpackDuffelMilitaryMedical
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingBackpackExplorer
+  equipment:
+    back: F14ClothingBackpackExplorer
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingBackpackHiking
+  equipment:
+    back: F14ClothingBackpackHiking
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingBackpackMilitary
+  equipment:
+    back: F14ClothingBackpackMilitary
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingBackpackSatchelExplorer
+  equipment:
+    back: F14ClothingBackpackSatchelExplorer
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingBackpackSatchelMilitary
+  equipment:
+    back: F14ClothingBackpackSatchelMilitary
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingBackpackSatchelTrekker
+  equipment:
+    back: F14ClothingBackpackSatchelTrekker
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingBackpackTrekker
+  equipment:
+    back: F14ClothingBackpackTrekker
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPMarchingSatchel
+  equipment:
+    back: F14MarchingSatchel
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPOldSatchel
+  equipment:
+    back: F14OldSatchel
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPCollapsibleBaton
+  dummyEntity: F14CollapsibleBaton
+  storage:
+    WWSidearm:
+    - F14CollapsibleBaton
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+    tier: 2
+
+- type: loadout
+  id: F14SheetNCRMPPoliceBaton
+  dummyEntity: F14PoliceBaton
+  storage:
+    WWSidearm:
+    - F14PoliceBaton
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPWeaponPistol12mm
+  dummyEntity: F14WeaponPistol12mm
+  storage:
+    WWSidearm:
+    - F14WeaponPistol12mm
+    WWBag:
+    - F14MagazinePistol12mm
+    - F14MagazinePistol12mm
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+    tier: 3
+
+- type: loadout
+  id: F14SheetNCRMPWeaponPistol9mm
+  dummyEntity: F14WeaponPistol9mm
+  storage:
+    WWSidearm:
+    - F14WeaponPistol9mm
+    WWBag:
+    - F14MagazinePistol9mm
+    - F14MagazinePistol9mm
+    - F14MagazinePistol9mm
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPWeaponRifle556AC556F
+  dummyEntity: F14WeaponRifle556AC556F
+  storage:
+    WWPrimary:
+    - F14WeaponRifle556AC556F
+    WWBag:
+    - F14Magazine556Rifle
+    - F14Magazine556Rifle
+    - F14Magazine556Rifle
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+    tier: 3
+
+- type: loadout
+  id: F14SheetNCRMPWeaponRifle556Mini14
+  dummyEntity: F14WeaponRifle556Mini14
+  storage:
+    WWPrimary:
+    - F14WeaponRifle556Mini14
+    WWBag:
+    - F14Magazine556Rifle
+    - F14Magazine556Rifle
+    - F14Magazine556Rifle
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPWeaponSMG45GreaseGun
+  dummyEntity: F14WeaponSMG45GreaseGun
+  storage:
+    WWPrimary:
+    - F14WeaponSMG45GreaseGun
+    WWBag:
+    - F14Magazine45SubMachineGun
+    - F14Magazine45SubMachineGun
+    - F14Magazine45SubMachineGun
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPWeaponSMG45Reising
+  dummyEntity: F14WeaponSMG45Reising
+  storage:
+    WWPrimary:
+    - F14WeaponSMG45Reising
+    WWBag:
+    - F14Magazine45SubMachineGun20
+    - F14Magazine45SubMachineGun20
+    - F14Magazine45SubMachineGun20
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+    tier: 2
+
+- type: loadout
+  id: F14SheetNCRMPWeaponShotgun
+  dummyEntity: F14WeaponShotgun
+  storage:
+    WWPrimary:
+    - F14WeaponShotgun
+    WWBag:
+    - F14MagazineBox12gauge
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPWeaponShotgunRiot
+  dummyEntity: F14WeaponShotgunRiot
+  storage:
+    WWPrimary:
+    - F14WeaponShotgunRiot
+    WWBag:
+    - F14MagazineShotgun12
+    - F14MagazineShotgun12
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+    tier: 2
+
+- type: loadoutGroup
+  id: F14SheetNCRMPEnlistedPrimary
+  name: loadout-group-sheet-primary
+  sheetSlot: Primary
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetNCRMPWeaponRifle556Mini14
+  - F14SheetNCRMPWeaponShotgun
+  - F14SheetNCRMPWeaponSMG45GreaseGun
+  - F14SheetNCRMPWeaponSMG45Reising
+  - F14SheetNCRMPWeaponShotgunRiot
+  - F14SheetNCRMPWeaponRifle556AC556F
+
+- type: loadoutGroup
+  id: F14SheetNCRMPEnlistedSidearm
+  name: loadout-group-sheet-sidearm
+  sheetSlot: Sidearm
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetNCRMPWeaponPistol9mm
+  - F14SheetNCRMPWeaponPistol12mm
+
+- type: loadoutGroup
+  id: F14SheetNCRMPEnlistedMelee
+  name: loadout-group-sheet-melee
+  sheetSlot: Melee
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetNCRMPPoliceBaton
+  - F14SheetNCRMPCollapsibleBaton
+
+- type: loadoutGroup
+  id: F14SheetNCRMPEnlistedSupplies
+  name: loadout-group-sheet-supplies
+  sheetSlot: Supplies
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetSuppliesNCRMPEnlistedMini14
+
+- type: loadout
+  id: F14SheetSuppliesNCRMPEnlistedMini14
+  name: loadout-sheet-supplies-n-c-r-m-p-enlisted-mini14
+  storage:
+    WWBag:
+    - F14BoxCardboardMREBoxCFilled
+    - F14Stimpak
+    - F14CleanGauze10
+    - F14Flare
+    - Stunprod
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+    jobs: [ F14NCRMPEnlisted ]
+
+- type: loadoutGroup
+  id: F14SheetNCRMPNCOPrimary
+  name: loadout-group-sheet-primary
+  sheetSlot: Primary
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetNCRMPWeaponShotgunRiot
+  - F14SheetNCRMPWeaponSMG45Reising
+  - F14SheetNCRMPWeaponRifle556Mini14
+  - F14SheetNCRMPWeaponSMG45GreaseGun
+  - F14SheetNCRMPWeaponShotgun
+  - F14SheetNCRMPWeaponRifle556AC556F
+
+- type: loadoutGroup
+  id: F14SheetNCRMPNCOSidearm
+  name: loadout-group-sheet-sidearm
+  sheetSlot: Sidearm
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetNCRMPWeaponPistol9mm
+  - F14SheetNCRMPWeaponPistol12mm
+
+- type: loadoutGroup
+  id: F14SheetNCRMPNCOMelee
+  name: loadout-group-sheet-melee
+  sheetSlot: Melee
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetNCRMPCollapsibleBaton
+  - F14SheetNCRMPPoliceBaton
+
+- type: loadoutGroup
+  id: F14SheetNCRMPNCOSupplies
+  name: loadout-group-sheet-supplies
+  sheetSlot: Supplies
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetSuppliesNCRMPNCORiotShotgun
+
+- type: loadout
+  id: F14SheetSuppliesNCRMPNCORiotShotgun
+  name: loadout-sheet-supplies-n-c-r-m-p-n-c-o-riot-shotgun
+  storage:
+    WWBag:
+    - F14BoxCardboardMREBoxCFilled
+    - F14Stimpak
+    - F14CleanGauze10
+    - F14Flare
+    - Stunprod
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+    jobs: [ F14NCRMPNCO ]
+
+- type: loadoutGroup
+  id: F14SheetNCRMPAdministrativeOfficerPrimary
+  name: loadout-group-sheet-primary
+  sheetSlot: Primary
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetNCRMPWeaponRifle556AC556F
+  - F14SheetNCRMPWeaponRifle556Mini14
+  - F14SheetNCRMPWeaponSMG45GreaseGun
+  - F14SheetNCRMPWeaponShotgun
+  - F14SheetNCRMPWeaponSMG45Reising
+  - F14SheetNCRMPWeaponShotgunRiot
+
+- type: loadoutGroup
+  id: F14SheetNCRMPAdministrativeOfficerSidearm
+  name: loadout-group-sheet-sidearm
+  sheetSlot: Sidearm
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetNCRMPWeaponPistol12mm
+  - F14SheetNCRMPWeaponPistol9mm
+
+- type: loadoutGroup
+  id: F14SheetNCRMPAdministrativeOfficerMelee
+  name: loadout-group-sheet-melee
+  sheetSlot: Melee
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetNCRMPCollapsibleBaton
+  - F14SheetNCRMPPoliceBaton
+
+- type: loadoutGroup
+  id: F14SheetNCRMPAdministrativeOfficerSupplies
+  name: loadout-group-sheet-supplies
+  sheetSlot: Supplies
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetSuppliesNCRMPAdministrativeOfficer
+
+- type: loadout
+  id: F14SheetSuppliesNCRMPAdministrativeOfficer
+  name: loadout-sheet-supplies-n-c-r-m-p-administrative-officer
+  storage:
+    WWBag:
+    - F14BoxCardboardMREBoxCFilled
+    - F14Stimpak
+    - F14SuperStimpak
+    - F14CleanGauze10
+    - F14CleanGauze10
+    - F14Flare
+    - Stunprod
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+    jobs: [ F14NCRMPAdministrativeOfficer ]
+
+- type: gearLadder
+  id: F14GearRangers
+  jobs:
+    F14NCRRanger: 1
+    F14NCRVeteranRanger: 2
+
+- type: loadoutGroup
+  id: F14SheetRangersHead
+  name: loadout-group-sheet-head
+  sheetSlot: head
+  minLimit: 0
+  loadouts:
+  - F14SheetRangersClothingHeadHatNCRPatrolRangerCampaign
+  - F14SheetRangersClothingHeadHatRangerHelmetDesert
+  - F14SheetRangersClothingHeadHatArmyBeretRanger
+  - F14SheetRangersClothingHeadHatDesertBoonie
+  - F14SheetRangersClothingHeadHatNCRBeretRecon
+  - F14SheetRangersClothingHeadHatNCRSlouch
+  - F14SheetRangersClothingHeadHatRanger
+  - F14SheetRangersClothingHeadHatRangerB
+  - F14SheetRangersClothingHeadHatWinterBoonie
+  - F14SheetRangersClothingHeadHatWoodBoonie
+  - F14SheetRangersClothingHatSaltRunnerHelmet
+  - F14SheetRangersClothingHeadCanOpenerRangerHelmet
+  - F14SheetRangersClothingHeadDemoExpertRangerHelmet
+  - F14SheetRangersClothingHeadFourLeafRangerHelmet
+  - F14SheetRangersClothingHeadHardCaseRangerHelmet
+  - F14SheetRangersClothingHeadHatRangerHelmetFox
+  - F14SheetRangersClothingHeadHatRangerHelmetPrice
+  - F14SheetRangersClothingHeadHighlandRangerHelmet
+  - F14SheetRangersClothingHeadTheDevoutRangerHelmet
+
+- type: loadout
+  id: F14SheetRangersClothingHeadHatNCRPatrolRangerCampaign
+  equipment:
+    head: F14ClothingHeadHatNCRPatrolRangerCampaign
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingHeadHatRangerHelmetDesert
+  equipment:
+    head: F14ClothingHeadHatRangerHelmetDesert
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+
+- type: loadout
+  id: F14SheetRangersClothingHeadHatArmyBeretRanger
+  equipment:
+    head: F14ClothingHeadHatArmyBeretRanger
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingHeadHatDesertBoonie
+  equipment:
+    head: F14ClothingHeadHatDesertBoonie
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingHeadHatNCRBeretRecon
+  equipment:
+    head: F14ClothingHeadHatNCRBeretRecon
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingHeadHatNCRSlouch
+  equipment:
+    head: F14ClothingHeadHatNCRSlouch
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingHeadHatRanger
+  equipment:
+    head: F14ClothingHeadHatRanger
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingHeadHatRangerB
+  equipment:
+    head: F14ClothingHeadHatRangerB
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingHeadHatWinterBoonie
+  equipment:
+    head: F14ClothingHeadHatWinterBoonie
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingHeadHatWoodBoonie
+  equipment:
+    head: F14ClothingHeadHatWoodBoonie
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingHatSaltRunnerHelmet
+  equipment:
+    head: F14ClothingHatSaltRunnerHelmet
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+    jobs: [ F14NCRVeteranRanger ]
+
+- type: loadout
+  id: F14SheetRangersClothingHeadCanOpenerRangerHelmet
+  equipment:
+    head: F14ClothingHeadCanOpenerRangerHelmet
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+    jobs: [ F14NCRVeteranRanger ]
+
+- type: loadout
+  id: F14SheetRangersClothingHeadDemoExpertRangerHelmet
+  equipment:
+    head: F14ClothingHeadDemoExpertRangerHelmet
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+    jobs: [ F14NCRVeteranRanger ]
+
+- type: loadout
+  id: F14SheetRangersClothingHeadFourLeafRangerHelmet
+  equipment:
+    head: F14ClothingHeadFourLeafRangerHelmet
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+    jobs: [ F14NCRVeteranRanger ]
+
+- type: loadout
+  id: F14SheetRangersClothingHeadHardCaseRangerHelmet
+  equipment:
+    head: F14ClothingHeadHardCaseRangerHelmet
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+    jobs: [ F14NCRVeteranRanger ]
+
+- type: loadout
+  id: F14SheetRangersClothingHeadHatRangerHelmetFox
+  equipment:
+    head: F14ClothingHeadHatRangerHelmetFox
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+    jobs: [ F14NCRVeteranRanger ]
+
+- type: loadout
+  id: F14SheetRangersClothingHeadHatRangerHelmetPrice
+  equipment:
+    head: F14ClothingHeadHatRangerHelmetPrice
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+    jobs: [ F14NCRVeteranRanger ]
+
+- type: loadout
+  id: F14SheetRangersClothingHeadHighlandRangerHelmet
+  equipment:
+    head: F14ClothingHeadHighlandRangerHelmet
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+    jobs: [ F14NCRVeteranRanger ]
+
+- type: loadout
+  id: F14SheetRangersClothingHeadTheDevoutRangerHelmet
+  equipment:
+    head: F14ClothingHeadTheDevoutRangerHelmet
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+    jobs: [ F14NCRVeteranRanger ]
+
+- type: loadoutGroup
+  id: F14SheetRangersEyes
+  name: loadout-group-sheet-eyes
+  sheetSlot: eyes
+  minLimit: 0
+  loadouts:
+  - F14SheetRangersSS14ClothingEyesGlassesSunglasses
+  - F14SheetRangersSS14ClothingEyesEyepatch
+  - F14SheetRangersSS14ClothingEyesGlasses
+  - F14SheetRangersSS14ClothingEyesGlassesCheapSunglasses
+  - F14SheetRangersClothingEyesGlasses
+  - F14SheetRangersClothingEyesGlassesGoggles
+  - F14SheetRangersClothingEyesGlassesPilot
+  - F14SheetRangersClothingEyesGlassesWelding
+  - F14SheetRangersClothingEyesSunGlasses
+  - F14SheetRangersClothingEyesNCRGoggles
+
+- type: loadout
+  id: F14SheetRangersSS14ClothingEyesGlassesSunglasses
+  equipment:
+    eyes: ClothingEyesGlassesSunglasses
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersSS14ClothingEyesEyepatch
+  equipment:
+    eyes: ClothingEyesEyepatch
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersSS14ClothingEyesGlasses
+  equipment:
+    eyes: ClothingEyesGlasses
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersSS14ClothingEyesGlassesCheapSunglasses
+  equipment:
+    eyes: ClothingEyesGlassesCheapSunglasses
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingEyesGlasses
+  equipment:
+    eyes: F14ClothingEyesGlasses
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingEyesGlassesGoggles
+  equipment:
+    eyes: F14ClothingEyesGlassesGoggles
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingEyesGlassesPilot
+  equipment:
+    eyes: F14ClothingEyesGlassesPilot
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingEyesGlassesWelding
+  equipment:
+    eyes: F14ClothingEyesGlassesWelding
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingEyesSunGlasses
+  equipment:
+    eyes: F14ClothingEyesSunGlasses
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingEyesNCRGoggles
+  equipment:
+    eyes: F14ClothingEyesNCRGoggles
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+
+- type: loadoutGroup
+  id: F14SheetRangersMask
+  name: loadout-group-sheet-mask
+  sheetSlot: mask
+  minLimit: 0
+  loadouts:
+  - F14SheetRangersClothingMaskGasRiot
+  - F14SheetRangersSS14ClothingMaskBandSkull
+  - F14SheetRangersSS14ClothingMaskGas
+  - F14SheetRangersSS14ClothingMaskNeckGaiter
+  - F14SheetRangersClothingMaskBlackBalaclava
+  - F14SheetRangersClothingMaskBrownBalaclava
+  - F14SheetRangersClothingMaskBrownMask
+  - F14SheetRangersClothingMaskDesertMask
+  - F14SheetRangersClothingMaskGasRangerBroken
+  - F14SheetRangersClothingMaskGasRangerWeathered
+  - F14SheetRangersClothingMaskGreenMask
+  - F14SheetRangersClothingMaskWhiteBalaclava
+  - F14SheetRangersClothingHatSaltRunnerMask
+  - F14SheetRangersClothingHatTheDevoutMask
+  - F14SheetRangersClothingMaskGasRanger
+  - F14SheetRangersClothingMaskGasRangerDesert
+  - F14SheetRangersClothingMaskGasRangerElite
+  - F14SheetRangersClothingMaskGasRangerModif
+  - F14SheetRangersClothingMaskGasRangerPrice
+
+- type: loadout
+  id: F14SheetRangersClothingMaskGasRiot
+  equipment:
+    mask: F14ClothingMaskGasRiot
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+
+- type: loadout
+  id: F14SheetRangersSS14ClothingMaskBandSkull
+  equipment:
+    mask: ClothingMaskBandSkull
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersSS14ClothingMaskGas
+  equipment:
+    mask: ClothingMaskGas
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersSS14ClothingMaskNeckGaiter
+  equipment:
+    mask: ClothingMaskNeckGaiter
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingMaskBlackBalaclava
+  equipment:
+    mask: F14ClothingMaskBlackBalaclava
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingMaskBrownBalaclava
+  equipment:
+    mask: F14ClothingMaskBrownBalaclava
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingMaskBrownMask
+  equipment:
+    mask: F14ClothingMaskBrownMask
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingMaskDesertMask
+  equipment:
+    mask: F14ClothingMaskDesertMask
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    jobs: [ F14NCRVeteranRanger ]
+
+- type: loadout
+  id: F14SheetRangersClothingMaskGasRangerBroken
+  equipment:
+    mask: F14ClothingMaskGasRangerBroken
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingMaskGasRangerWeathered
+  equipment:
+    mask: F14ClothingMaskGasRangerWeathered
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingMaskGreenMask
+  equipment:
+    mask: F14ClothingMaskGreenMask
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingMaskWhiteBalaclava
+  equipment:
+    mask: F14ClothingMaskWhiteBalaclava
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingHatSaltRunnerMask
+  equipment:
+    mask: F14ClothingHatSaltRunnerMask
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+
+- type: loadout
+  id: F14SheetRangersClothingHatTheDevoutMask
+  equipment:
+    mask: F14ClothingHatTheDevoutMask
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+
+- type: loadout
+  id: F14SheetRangersClothingMaskGasRanger
+  equipment:
+    mask: F14ClothingMaskGasRanger
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+    jobs: [ F14NCRVeteranRanger ]
+
+- type: loadout
+  id: F14SheetRangersClothingMaskGasRangerDesert
+  equipment:
+    mask: F14ClothingMaskGasRangerDesert
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+    jobs: [ F14NCRVeteranRanger ]
+
+- type: loadout
+  id: F14SheetRangersClothingMaskGasRangerElite
+  equipment:
+    mask: F14ClothingMaskGasRangerElite
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+    jobs: [ F14NCRVeteranRanger ]
+
+- type: loadout
+  id: F14SheetRangersClothingMaskGasRangerModif
+  equipment:
+    mask: F14ClothingMaskGasRangerModif
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+    jobs: [ F14NCRVeteranRanger ]
+
+- type: loadout
+  id: F14SheetRangersClothingMaskGasRangerPrice
+  equipment:
+    mask: F14ClothingMaskGasRangerPrice
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+    jobs: [ F14NCRVeteranRanger ]
+
+- type: loadoutGroup
+  id: F14SheetRangersNeck
+  name: loadout-group-sheet-neck
+  sheetSlot: neck
+  minLimit: 0
+  loadouts:
+  - F14SheetRangersClothingNeckRangerDuster
+  - F14SheetRangersSS14ClothingNeckScarfStripedBrown
+  - F14SheetRangersClothingNeckBrownScarf
+  - F14SheetRangersClothingNeckCloakGhillie
+  - F14SheetRangersClothingNeckCloakLeather
+  - F14SheetRangersClothingNeckCloakNCR
+  - F14SheetRangersClothingNeckCloakNCRSnow
+  - F14SheetRangersClothingNeckCloakNCRWoods
+  - F14SheetRangersClothingNeckCloakRanger
+  - F14SheetRangersClothingNeckCloakRangerPoncho
+  - F14SheetRangersClothingNeckCloakWesternPoncho
+  - F14SheetRangersClothingNeckDesertMask
+  - F14SheetRangersClothingNeckMantleLeather
+  - F14SheetRangersClothingNeckOldMantle
+  - F14SheetRangersClothingNeckRedScarf
+  - F14SheetRangersClothingNeckShawl
+  - F14SheetRangersClothingNeckCaliforniaGirlDuster
+  - F14SheetRangersClothingNeckFourLeafDuster
+  - F14SheetRangersClothingNeckHighlandRangerDuster
+  - F14SheetRangersClothingNeckSaltRunnerDuster
+
+- type: loadout
+  id: F14SheetRangersClothingNeckRangerDuster
+  equipment:
+    neck: F14ClothingNeckRangerDuster
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+
+- type: loadout
+  id: F14SheetRangersSS14ClothingNeckScarfStripedBrown
+  equipment:
+    neck: ClothingNeckScarfStripedBrown
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingNeckBrownScarf
+  equipment:
+    neck: F14ClothingNeckBrownScarf
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingNeckCloakGhillie
+  equipment:
+    neck: F14ClothingNeckCloakGhillie
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingNeckCloakLeather
+  equipment:
+    neck: F14ClothingNeckCloakLeather
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingNeckCloakNCR
+  equipment:
+    neck: F14ClothingNeckCloakNCR
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingNeckCloakNCRSnow
+  equipment:
+    neck: F14ClothingNeckCloakNCRSnow
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingNeckCloakNCRWoods
+  equipment:
+    neck: F14ClothingNeckCloakNCRWoods
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingNeckCloakRanger
+  equipment:
+    neck: F14ClothingNeckCloakRanger
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    jobs: [ F14NCRRanger ]
+
+- type: loadout
+  id: F14SheetRangersClothingNeckCloakRangerPoncho
+  equipment:
+    neck: F14ClothingNeckCloakRangerPoncho
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingNeckCloakWesternPoncho
+  equipment:
+    neck: F14ClothingNeckCloakWesternPoncho
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingNeckDesertMask
+  equipment:
+    neck: F14ClothingNeckDesertMask
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingNeckMantleLeather
+  equipment:
+    neck: F14ClothingNeckMantleLeather
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingNeckOldMantle
+  equipment:
+    neck: F14ClothingNeckOldMantle
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingNeckRedScarf
+  equipment:
+    neck: F14ClothingNeckRedScarf
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingNeckShawl
+  equipment:
+    neck: F14ClothingNeckShawl
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingNeckCaliforniaGirlDuster
+  equipment:
+    neck: F14ClothingNeckCaliforniaGirlDuster
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+
+- type: loadout
+  id: F14SheetRangersClothingNeckFourLeafDuster
+  equipment:
+    neck: F14ClothingNeckFourLeafDuster
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+
+- type: loadout
+  id: F14SheetRangersClothingNeckHighlandRangerDuster
+  equipment:
+    neck: F14ClothingNeckHighlandRangerDuster
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+
+- type: loadout
+  id: F14SheetRangersClothingNeckSaltRunnerDuster
+  equipment:
+    neck: F14ClothingNeckSaltRunnerDuster
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+
+- type: loadoutGroup
+  id: F14SheetRangersJumpsuit
+  name: loadout-group-sheet-jumpsuit
+  sheetSlot: jumpsuit
+  minLimit: 0
+  loadouts:
+  - F14SheetRangersClothingUniformNCRPatrolRanger
+  - F14SheetRangersClothingUniformRangerVeteran
+  - F14SheetRangersClothingUniformDesertPants
+  - F14SheetRangersClothingUniformDesertPantsFull
+  - F14SheetRangersClothingUniformRangerBlue
+  - F14SheetRangersClothingUniformRangerModif
+  - F14SheetRangersClothingUniformRangerPatrol
+  - F14SheetRangersClothingUniformRangerV1
+  - F14SheetRangersClothingUniformRangerV2
+  - F14SheetRangersClothingUniformRangerV3
+  - F14SheetRangersClothingUniformRangerVeteranBlack
+  - F14SheetRangersClothingUniformRangerVeteranRed
+  - F14SheetRangersClothingUniformJumpsuitRangerRoman
+  - F14SheetRangersClothingUniformNCRFatiguePants
+  - F14SheetRangersClothingUniformNCRFatigueShirt
+  - F14SheetRangersClothingUniformNCRRecon
+  - F14SheetRangersClothingUniformNCRReconLongSleeve
+  - F14SheetRangersClothingUniformNCRShorts
+  - F14SheetRangersClothingUniformNCRUtilityShirt
+
+- type: loadout
+  id: F14SheetRangersClothingUniformNCRPatrolRanger
+  equipment:
+    jumpsuit: F14ClothingUniformNCRPatrolRanger
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingUniformRangerVeteran
+  equipment:
+    jumpsuit: F14ClothingUniformRangerVeteran
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+
+- type: loadout
+  id: F14SheetRangersClothingUniformDesertPants
+  equipment:
+    jumpsuit: F14ClothingUniformDesertPants
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingUniformDesertPantsFull
+  equipment:
+    jumpsuit: F14ClothingUniformDesertPantsFull
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingUniformRangerBlue
+  equipment:
+    jumpsuit: F14ClothingUniformRangerBlue
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingUniformRangerModif
+  equipment:
+    jumpsuit: F14ClothingUniformRangerModif
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingUniformRangerPatrol
+  equipment:
+    jumpsuit: F14ClothingUniformRangerPatrol
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingUniformRangerV1
+  equipment:
+    jumpsuit: F14ClothingUniformRangerV1
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingUniformRangerV2
+  equipment:
+    jumpsuit: F14ClothingUniformRangerV2
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingUniformRangerV3
+  equipment:
+    jumpsuit: F14ClothingUniformRangerV3
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingUniformRangerVeteranBlack
+  equipment:
+    jumpsuit: F14ClothingUniformRangerVeteranBlack
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingUniformRangerVeteranRed
+  equipment:
+    jumpsuit: F14ClothingUniformRangerVeteranRed
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingUniformJumpsuitRangerRoman
+  equipment:
+    jumpsuit: F14ClothingUniformJumpsuitRangerRoman
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+
+- type: loadout
+  id: F14SheetRangersClothingUniformNCRFatiguePants
+  equipment:
+    jumpsuit: F14ClothingUniformNCRFatiguePants
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+
+- type: loadout
+  id: F14SheetRangersClothingUniformNCRFatigueShirt
+  equipment:
+    jumpsuit: F14ClothingUniformNCRFatigueShirt
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+
+- type: loadout
+  id: F14SheetRangersClothingUniformNCRRecon
+  equipment:
+    jumpsuit: F14ClothingUniformNCRRecon
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+
+- type: loadout
+  id: F14SheetRangersClothingUniformNCRReconLongSleeve
+  equipment:
+    jumpsuit: F14ClothingUniformNCRReconLongSleeve
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+
+- type: loadout
+  id: F14SheetRangersClothingUniformNCRShorts
+  equipment:
+    jumpsuit: F14ClothingUniformNCRShorts
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+
+- type: loadout
+  id: F14SheetRangersClothingUniformNCRUtilityShirt
+  equipment:
+    jumpsuit: F14ClothingUniformNCRUtilityShirt
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+
+- type: loadoutGroup
+  id: F14SheetRangersOuterClothing
+  name: loadout-group-sheet-outerclothing
+  sheetSlot: outerClothing
+  minLimit: 0
+  loadouts:
+  - F14SheetRangersClothingOuterNCRPatrolRangerArmorVariant
+  - F14SheetRangersClothingOuterVetRangerRiotArmor
+  - F14SheetRangersClothingOuterNCRPouchedVestDesert
+  - F14SheetRangersClothingOuterRangerArmorOld
+  - F14SheetRangersClothingOuterRangerRedwood
+  - F14SheetRangersClothingOuterCaliforniaGirlVetRangerRiotArmor
+  - F14SheetRangersClothingOuterCanOpenerVetRangerRiotArmor
+  - F14SheetRangersClothingOuterDemoExpertVetRangerRiotArmor
+  - F14SheetRangersClothingOuterNCRVestPaddedWebDesert
+  - F14SheetRangersClothingOuterNCRVeteranArmorDesert
+  - F14SheetRangersClothingOuterRangerElite
+  - F14SheetRangersClothingOuterRangerFox
+  - F14SheetRangersClothingOuterRangerPrice
+  - F14SheetRangersClothingOuterRangerWeathered
+  - F14SheetRangersClothingOuterTheDevoutVetRangerRiotArmor
+
+- type: loadout
+  id: F14SheetRangersClothingOuterNCRPatrolRangerArmorVariant
+  equipment:
+    outerClothing: F14ClothingOuterNCRPatrolRangerArmorVariant
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingOuterVetRangerRiotArmor
+  equipment:
+    outerClothing: F14ClothingOuterVetRangerRiotArmor
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+
+- type: loadout
+  id: F14SheetRangersClothingOuterNCRPouchedVestDesert
+  equipment:
+    outerClothing: F14ClothingOuterNCRPouchedVestDesert
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingOuterRangerArmorOld
+  equipment:
+    outerClothing: F14ClothingOuterRangerArmorOld
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    jobs: [ F14NCRRanger ]
+
+- type: loadout
+  id: F14SheetRangersClothingOuterRangerRedwood
+  equipment:
+    outerClothing: F14ClothingOuterRangerRedwood
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    jobs: [ F14NCRRanger ]
+
+- type: loadout
+  id: F14SheetRangersClothingOuterCaliforniaGirlVetRangerRiotArmor
+  equipment:
+    outerClothing: F14ClothingOuterCaliforniaGirlVetRangerRiotArmor
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+    jobs: [ F14NCRVeteranRanger ]
+
+- type: loadout
+  id: F14SheetRangersClothingOuterCanOpenerVetRangerRiotArmor
+  equipment:
+    outerClothing: F14ClothingOuterCanOpenerVetRangerRiotArmor
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+    jobs: [ F14NCRVeteranRanger ]
+
+- type: loadout
+  id: F14SheetRangersClothingOuterDemoExpertVetRangerRiotArmor
+  equipment:
+    outerClothing: F14ClothingOuterDemoExpertVetRangerRiotArmor
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+    jobs: [ F14NCRVeteranRanger ]
+
+- type: loadout
+  id: F14SheetRangersClothingOuterNCRVestPaddedWebDesert
+  equipment:
+    outerClothing: F14ClothingOuterNCRVestPaddedWebDesert
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+
+- type: loadout
+  id: F14SheetRangersClothingOuterNCRVeteranArmorDesert
+  equipment:
+    outerClothing: F14ClothingOuterNCRVeteranArmorDesert
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+
+- type: loadout
+  id: F14SheetRangersClothingOuterRangerElite
+  equipment:
+    outerClothing: F14ClothingOuterRangerElite
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+    jobs: [ F14NCRVeteranRanger ]
+
+- type: loadout
+  id: F14SheetRangersClothingOuterRangerFox
+  equipment:
+    outerClothing: F14ClothingOuterRangerFox
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+    jobs: [ F14NCRVeteranRanger ]
+
+- type: loadout
+  id: F14SheetRangersClothingOuterRangerPrice
+  equipment:
+    outerClothing: F14ClothingOuterRangerPrice
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+    jobs: [ F14NCRVeteranRanger ]
+
+- type: loadout
+  id: F14SheetRangersClothingOuterRangerWeathered
+  equipment:
+    outerClothing: F14ClothingOuterRangerWeathered
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+    jobs: [ F14NCRVeteranRanger ]
+
+- type: loadout
+  id: F14SheetRangersClothingOuterTheDevoutVetRangerRiotArmor
+  equipment:
+    outerClothing: F14ClothingOuterTheDevoutVetRangerRiotArmor
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+    jobs: [ F14NCRVeteranRanger ]
+
+- type: loadoutGroup
+  id: F14SheetRangersGloves
+  name: loadout-group-sheet-gloves
+  sheetSlot: gloves
+  minLimit: 0
+  loadouts:
+  - F14SheetRangersClothingHandsGlovesBlackLeather
+  - F14SheetRangersClothingHandsGlovesCombat
+  - F14SheetRangersClothingHandsGlovesCloth
+  - F14SheetRangersClothingHandsGlovesDriver
+  - F14SheetRangersClothingHandsGlovesLeather
+  - F14SheetRangersClothingHandsGlovesNCR
+  - F14SheetRangersClothingHandsGlovesPatrol
+  - F14SheetRangersClothingHandsMS13Fingerless
+
+- type: loadout
+  id: F14SheetRangersClothingHandsGlovesBlackLeather
+  equipment:
+    gloves: F14ClothingHandsGlovesBlackLeather
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingHandsGlovesCombat
+  equipment:
+    gloves: F14ClothingHandsGlovesCombat
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+
+- type: loadout
+  id: F14SheetRangersClothingHandsGlovesCloth
+  equipment:
+    gloves: F14ClothingHandsGlovesCloth
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingHandsGlovesDriver
+  equipment:
+    gloves: F14ClothingHandsGlovesDriver
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingHandsGlovesLeather
+  equipment:
+    gloves: F14ClothingHandsGlovesLeather
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingHandsGlovesNCR
+  equipment:
+    gloves: F14ClothingHandsGlovesNCR
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingHandsGlovesPatrol
+  equipment:
+    gloves: F14ClothingHandsGlovesPatrol
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingHandsMS13Fingerless
+  equipment:
+    gloves: F14ClothingHandsMS13Fingerless
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadoutGroup
+  id: F14SheetRangersBelt
+  name: loadout-group-sheet-belt
+  sheetSlot: belt
+  minLimit: 0
+  loadouts:
+  - F14SheetRangersClothingBeltNCR
+  - F14SheetRangersClothingBeltRevolverdesertfilled
+  - F14SheetRangersClothingBeltRevolvervetfilled
+  - F14SheetRangersClothingBeltMilitary
+  - F14SheetRangersClothingBeltNCRBandolier
+  - F14SheetRangersClothingBeltNCRHarness
+  - F14SheetRangersClothingBeltNCRPouches
+  - F14SheetRangersClothingBeltRevolver
+
+- type: loadout
+  id: F14SheetRangersClothingBeltNCR
+  equipment:
+    belt: F14ClothingBeltNCR
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingBeltRevolverdesertfilled
+  equipment:
+    belt: F14ClothingBeltRevolverdesertfilled
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingBeltRevolvervetfilled
+  equipment:
+    belt: F14ClothingBeltRevolvervetfilled
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+
+- type: loadout
+  id: F14SheetRangersClothingBeltMilitary
+  equipment:
+    belt: F14ClothingBeltMilitary
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingBeltNCRBandolier
+  equipment:
+    belt: F14ClothingBeltNCRBandolier
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingBeltNCRHarness
+  equipment:
+    belt: F14ClothingBeltNCRHarness
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingBeltNCRPouches
+  equipment:
+    belt: F14ClothingBeltNCRPouches
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingBeltRevolver
+  equipment:
+    belt: F14ClothingBeltRevolver
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadoutGroup
+  id: F14SheetRangersShoes
+  name: loadout-group-sheet-shoes
+  sheetSlot: shoes
+  minLimit: 0
+  loadouts:
+  - F14SheetRangersClothingBootsLeather
+  - F14SheetRangersClothingBootsCombatFilled
+
+- type: loadout
+  id: F14SheetRangersClothingBootsLeather
+  equipment:
+    shoes: F14ClothingBootsLeather
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingBootsCombatFilled
+  equipment:
+    shoes: F14ClothingBootsCombatFilled
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+
+- type: loadoutGroup
+  id: F14SheetRangersBack
+  name: loadout-group-sheet-back
+  sheetSlot: back
+  minLimit: 0
+  loadouts:
+  - F14SheetRangersClothingBackpackMilitary
+  - F14SheetRangersClothingBackpackDuffel
+  - F14SheetRangersClothingBackpackDuffelMilitary
+  - F14SheetRangersClothingBackpackDuffelMilitaryMedical
+  - F14SheetRangersClothingBackpackExplorer
+  - F14SheetRangersClothingBackpackHiking
+  - F14SheetRangersClothingBackpackSatchelExplorer
+  - F14SheetRangersClothingBackpackSatchelMilitary
+  - F14SheetRangersClothingBackpackSatchelTrekker
+  - F14SheetRangersClothingBackpackTrekker
+  - F14SheetRangersMarchingSatchel
+  - F14SheetRangersOldSatchel
+
+- type: loadout
+  id: F14SheetRangersClothingBackpackMilitary
+  equipment:
+    back: F14ClothingBackpackMilitary
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingBackpackDuffel
+  equipment:
+    back: F14ClothingBackpackDuffel
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingBackpackDuffelMilitary
+  equipment:
+    back: F14ClothingBackpackDuffelMilitary
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingBackpackDuffelMilitaryMedical
+  equipment:
+    back: F14ClothingBackpackDuffelMilitaryMedical
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingBackpackExplorer
+  equipment:
+    back: F14ClothingBackpackExplorer
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingBackpackHiking
+  equipment:
+    back: F14ClothingBackpackHiking
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingBackpackSatchelExplorer
+  equipment:
+    back: F14ClothingBackpackSatchelExplorer
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingBackpackSatchelMilitary
+  equipment:
+    back: F14ClothingBackpackSatchelMilitary
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingBackpackSatchelTrekker
+  equipment:
+    back: F14ClothingBackpackSatchelTrekker
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersClothingBackpackTrekker
+  equipment:
+    back: F14ClothingBackpackTrekker
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersMarchingSatchel
+  equipment:
+    back: F14MarchingSatchel
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersOldSatchel
+  equipment:
+    back: F14OldSatchel
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersCombatKnife
+  dummyEntity: F14CombatKnife
+  storage:
+    WWSidearm:
+    - F14CombatKnife
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersWeaponLauncherGrenade
+  dummyEntity: F14WeaponLauncherGrenade
+  storage:
+    WWPrimary:
+    - F14WeaponLauncherGrenade
+    WWBag:
+    - F14Ammo40mmGrenadeFrag
+    - F14Ammo40mmGrenadeFrag
+    - F14Ammo40mmGrenadeFrag
+    - F14Ammo40mmGrenadeFrag
+    - F14Ammo40mmGrenadeFrag
+    - F14Ammo40mmGrenadeFrag
+    - F14Ammo40mmGrenadeFrag
+    - F14Ammo40mmGrenadeFrag
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    jobs: [ F14NCRVeteranRanger ]
+
+- type: loadout
+  id: F14SheetRangersWeaponRifle556Marksman
+  dummyEntity: F14WeaponRifle556Marksman
+  storage:
+    WWPrimary:
+    - F14WeaponRifle556Marksman
+    WWBag:
+    - F14Magazine556Rifle
+    - F14Magazine556Rifle
+    - F14Magazine556Rifle
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    tier: 2
+
+- type: loadout
+  id: F14SheetRangersWeaponRifle5mmCarbine
+  dummyEntity: F14WeaponRifle5mmCarbine
+  storage:
+    WWPrimary:
+    - F14WeaponRifle5mmCarbine
+    WWBag:
+    - F14MagazineCarbine5mm
+    - F14MagazineCarbine5mm
+    - F14MagazineCarbine5mm
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+
+- type: loadout
+  id: F14SheetRangersWeaponSniper50AntiMateriel
+  dummyEntity: F14WeaponSniper50AntiMateriel
+  storage:
+    WWPrimary:
+    - F14WeaponSniper50AntiMateriel
+    WWBag:
+    - F14Magazine50AMR
+    - F14Magazine50AMR
+    - F14Magazine50AMR
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    jobs: [ F14NCRVeteranRanger ]
+
+- type: loadoutGroup
+  id: F14SheetNCRRangerPrimary
+  name: loadout-group-sheet-primary
+  sheetSlot: Primary
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetRangersWeaponRifle5mmCarbine
+  - F14SheetRangersWeaponRifle556Marksman
+  - F14SheetRangersWeaponLauncherGrenade
+  - F14SheetRangersWeaponSniper50AntiMateriel
+
+- type: loadoutGroup
+  id: F14SheetNCRRangerMelee
+  name: loadout-group-sheet-melee
+  sheetSlot: Melee
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetRangersCombatKnife
+
+- type: loadoutGroup
+  id: F14SheetNCRRangerSupplies
+  name: loadout-group-sheet-supplies
+  sheetSlot: Supplies
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetSuppliesRangerPatrol
+
+- type: loadout
+  id: F14SheetSuppliesRangerPatrol
+  name: loadout-sheet-supplies-ranger-patrol
+  storage:
+    WWBag:
+    - F14Stimpak
+    - F14BoxCardboardMREBoxKFilled
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    jobs: [ F14NCRRanger ]
+
+- type: loadoutGroup
+  id: F14SheetNCRVeteranRangerPrimary
+  name: loadout-group-sheet-primary
+  sheetSlot: Primary
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetRangersWeaponLauncherGrenade
+  - F14SheetRangersWeaponSniper50AntiMateriel
+  - F14SheetRangersWeaponRifle556Marksman
+  - F14SheetRangersWeaponRifle5mmCarbine
+
+- type: loadoutGroup
+  id: F14SheetNCRVeteranRangerMelee
+  name: loadout-group-sheet-melee
+  sheetSlot: Melee
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetRangersCombatKnife
+
+- type: loadoutGroup
+  id: F14SheetNCRVeteranRangerSupplies
+  name: loadout-group-sheet-supplies
+  sheetSlot: Supplies
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetSuppliesRangerVeteranDemolitions
+  - F14SheetSuppliesRangerVeteranAssault
+
+- type: loadout
+  id: F14SheetSuppliesRangerVeteranDemolitions
+  name: loadout-sheet-supplies-ranger-veteran-demolitions
+  storage:
+    WWBag:
+    - F14Stimpak
+    - F14Stimpak
+    - F14BoxCardboardMREBoxKFilled
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    jobs: [ F14NCRVeteranRanger ]
+
+- type: loadout
+  id: F14SheetSuppliesRangerVeteranAssault
+  name: loadout-sheet-supplies-ranger-veteran-assault
+  storage:
+    WWBag:
+    - F14Stimpak
+    - F14Stimpak
+    - F14BoxCardboardMREBoxKFilled
+    - F14GrenadeFragDefensive
+    - F14GrenadeFragDefensive
+    - F14GrenadeFragDefensive
+    - F14GrenadeFragDefensive
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearRangers
+    jobs: [ F14NCRVeteranRanger ]
+
+- type: gearLadder
+  id: F14GearLegion
+  jobs:
+    F14CaesarLegionRecruitLegionary: 1
+    F14CaesarLegionAuxilia: 1
+    F14CaesarLegionPrimeLegionary: 2
+    F14CaesarLegionExplorer: 2
+    F14CaesarLegionHoundmaster: 2
+    F14CaesarLegionForgemaster: 2
+    F14CaesarLegionVeteranLegionary: 3
+    F14CaesarLegionDecanus: 4
+    F14CaesarLegionVexillarius: 4
+    F14CaesarLegionCenturion: 5
+
+- type: loadoutGroup
+  id: F14SheetLegionHead
+  name: loadout-group-sheet-head
+  sheetSlot: head
+  minLimit: 0
+  loadouts:
+  - F14SheetLegionClothingHeadHatTribalOutcastHood
+  - F14SheetLegionClothingHeadHatDeanRecruitHelmet
+  - F14SheetLegionClothingHeadHatLightBaseballHelmet
+  - F14SheetLegionClothingHeadHatBaseballHelmet
+  - F14SheetLegionClothingHeadHatLegionHood
+
+- type: loadout
+  id: F14SheetLegionClothingHeadHatTribalOutcastHood
+  equipment:
+    head: F14ClothingHeadHatTribalOutcastHood
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+
+- type: loadout
+  id: F14SheetLegionClothingHeadHatDeanRecruitHelmet
+  equipment:
+    head: F14ClothingHeadHatDeanRecruitHelmet
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 2
+
+- type: loadout
+  id: F14SheetLegionClothingHeadHatLightBaseballHelmet
+  equipment:
+    head: F14ClothingHeadHatLightBaseballHelmet
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 2
+
+- type: loadout
+  id: F14SheetLegionClothingHeadHatBaseballHelmet
+  equipment:
+    head: F14ClothingHeadHatBaseballHelmet
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 3
+
+- type: loadout
+  id: F14SheetLegionClothingHeadHatLegionHood
+  equipment:
+    head: F14ClothingHeadHatLegionHood
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 4
+
+- type: loadoutGroup
+  id: F14SheetLegionEyes
+  name: loadout-group-sheet-eyes
+  sheetSlot: eyes
+  minLimit: 0
+  loadouts:
+  - F14SheetLegionClothingEyesGlassesWelding
+  - F14SheetLegionClothingEyesNightVisionGoggles
+
+- type: loadout
+  id: F14SheetLegionClothingEyesGlassesWelding
+  equipment:
+    eyes: F14ClothingEyesGlassesWelding
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+
+- type: loadout
+  id: F14SheetLegionClothingEyesNightVisionGoggles
+  equipment:
+    eyes: F14ClothingEyesNightVisionGoggles
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 2
+
+- type: loadoutGroup
+  id: F14SheetLegionMask
+  name: loadout-group-sheet-mask
+  sheetSlot: mask
+  minLimit: 0
+  loadouts:
+  - F14SheetLegionClothingMaskBrownMask
+
+- type: loadout
+  id: F14SheetLegionClothingMaskBrownMask
+  equipment:
+    mask: F14ClothingMaskBrownMask
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+
+- type: loadoutGroup
+  id: F14SheetLegionNeck
+  name: loadout-group-sheet-neck
+  sheetSlot: neck
+  minLimit: 0
+  loadouts:
+  - F14SheetLegionClothingNeckCloakLegionBlack
+  - F14SheetLegionClothingNeckCoyoteCloak
+  - F14SheetLegionClothingNeckRedScarf
+  - F14SheetLegionClothingNeckCloakLegionWhite
+
+- type: loadout
+  id: F14SheetLegionClothingNeckCloakLegionBlack
+  equipment:
+    neck: F14ClothingNeckCloakLegionBlack
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 2
+
+- type: loadout
+  id: F14SheetLegionClothingNeckCoyoteCloak
+  equipment:
+    neck: F14ClothingNeckCoyoteCloak
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 2
+
+- type: loadout
+  id: F14SheetLegionClothingNeckRedScarf
+  equipment:
+    neck: F14ClothingNeckRedScarf
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 2
+
+- type: loadout
+  id: F14SheetLegionClothingNeckCloakLegionWhite
+  equipment:
+    neck: F14ClothingNeckCloakLegionWhite
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 4
+
+- type: loadoutGroup
+  id: F14SheetLegionJumpsuit
+  name: loadout-group-sheet-jumpsuit
+  sheetSlot: jumpsuit
+  minLimit: 0
+  loadouts:
+  - F14SheetLegionClothingUniformJumpsuitLegionnaire
+
+- type: loadout
+  id: F14SheetLegionClothingUniformJumpsuitLegionnaire
+  equipment:
+    jumpsuit: F14ClothingUniformJumpsuitLegionnaire
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+
+- type: loadoutGroup
+  id: F14SheetLegionOuterClothing
+  name: loadout-group-sheet-outerclothing
+  sheetSlot: outerClothing
+  minLimit: 0
+  loadouts:
+  - F14SheetLegionClothingOuterLegionnaireRecruitArmor
+  - F14SheetLegionClothingLegionReconArmor
+  - F14SheetLegionClothingOuterDeanLegionnairePrimeArmor
+  - F14SheetLegionClothingOuterLegionnaireBaseArmor
+  - F14SheetLegionClothingOuterLegionnaireExplorerArmor
+  - F14SheetLegionClothingOuterLegionnaireVeteranArmor
+  - F14SheetLegionClothingOuterLegionnaireVexillariusArmor
+
+- type: loadout
+  id: F14SheetLegionClothingOuterLegionnaireRecruitArmor
+  equipment:
+    outerClothing: F14ClothingOuterLegionnaireRecruitArmor
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+
+- type: loadout
+  id: F14SheetLegionClothingLegionReconArmor
+  equipment:
+    outerClothing: F14ClothingLegionReconArmor
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 2
+
+- type: loadout
+  id: F14SheetLegionClothingOuterDeanLegionnairePrimeArmor
+  equipment:
+    outerClothing: F14ClothingOuterDeanLegionnairePrimeArmor
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 2
+
+- type: loadout
+  id: F14SheetLegionClothingOuterLegionnaireBaseArmor
+  equipment:
+    outerClothing: F14ClothingOuterLegionnaireBaseArmor
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 2
+
+- type: loadout
+  id: F14SheetLegionClothingOuterLegionnaireExplorerArmor
+  equipment:
+    outerClothing: F14ClothingOuterLegionnaireExplorerArmor
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 2
+
+- type: loadout
+  id: F14SheetLegionClothingOuterLegionnaireVeteranArmor
+  equipment:
+    outerClothing: F14ClothingOuterLegionnaireVeteranArmor
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 3
+
+- type: loadout
+  id: F14SheetLegionClothingOuterLegionnaireVexillariusArmor
+  equipment:
+    outerClothing: F14ClothingOuterLegionnaireVexillariusArmor
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 4
+
+- type: loadoutGroup
+  id: F14SheetLegionGloves
+  name: loadout-group-sheet-gloves
+  sheetSlot: gloves
+  minLimit: 0
+  loadouts:
+  - F14SheetLegionClothingHandsGlovesTribal
+  - F14SheetLegionClothingHandsPowerFistGoliath
+  - F14SheetLegionClothingHandsGlovesCenturion
+
+- type: loadout
+  id: F14SheetLegionClothingHandsGlovesTribal
+  equipment:
+    gloves: F14ClothingHandsGlovesTribal
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+
+- type: loadout
+  id: F14SheetLegionClothingHandsPowerFistGoliath
+  equipment:
+    gloves: F14ClothingHandsPowerFistGoliath
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    jobs: [ F14CaesarLegionVeteranLegionary ]
+
+- type: loadout
+  id: F14SheetLegionClothingHandsGlovesCenturion
+  equipment:
+    gloves: F14ClothingHandsGlovesCenturion
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 5
+
+- type: loadoutGroup
+  id: F14SheetLegionBelt
+  name: loadout-group-sheet-belt
+  sheetSlot: belt
+  minLimit: 0
+  loadouts:
+  - F14SheetLegionClothingBeltQuiverSpear
+  - F14SheetLegionClothingBeltRope
+
+- type: loadout
+  id: F14SheetLegionClothingBeltQuiverSpear
+  equipment:
+    belt: F14ClothingBeltQuiverSpear
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+
+- type: loadout
+  id: F14SheetLegionClothingBeltRope
+  equipment:
+    belt: F14ClothingBeltRope
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 2
+
+- type: loadoutGroup
+  id: F14SheetLegionShoes
+  name: loadout-group-sheet-shoes
+  sheetSlot: shoes
+  minLimit: 0
+  loadouts:
+  - F14SheetLegionClothingShoesKaligi
+  - F14SheetLegionClothingBootsCombatFilled
+  - F14SheetLegionClothingBootsBlack
+  - F14SheetLegionClothingBootsCenturion
+
+- type: loadout
+  id: F14SheetLegionClothingShoesKaligi
+  equipment:
+    shoes: F14ClothingShoesKaligi
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+
+- type: loadout
+  id: F14SheetLegionClothingBootsCombatFilled
+  equipment:
+    shoes: F14ClothingBootsCombatFilled
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 2
+
+- type: loadout
+  id: F14SheetLegionClothingBootsBlack
+  equipment:
+    shoes: F14ClothingBootsBlack
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 3
+
+- type: loadout
+  id: F14SheetLegionClothingBootsCenturion
+  equipment:
+    shoes: F14ClothingBootsCenturion
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 5
+
+- type: loadoutGroup
+  id: F14SheetLegionBack
+  name: loadout-group-sheet-back
+  sheetSlot: back
+  minLimit: 0
+  loadouts:
+  - F14SheetLegionClothingBackpackMilitary
+
+- type: loadout
+  id: F14SheetLegionClothingBackpackMilitary
+  equipment:
+    back: F14ClothingBackpackMilitary
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+
+- type: loadout
+  id: F14SheetLegionFireAxe
+  dummyEntity: F14FireAxe
+  storage:
+    WWPrimary:
+    - F14FireAxe
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 2
+
+- type: loadout
+  id: F14SheetLegionMachete
+  dummyEntity: F14Machete
+  storage:
+    WWSidearm:
+    - F14Machete
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+
+- type: loadout
+  id: F14SheetLegionMacheteGladius
+  dummyEntity: F14MacheteGladius
+  storage:
+    WWSidearm:
+    - F14MacheteGladius
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 2
+
+- type: loadout
+  id: F14SheetLegionSuperSledgeHammer
+  dummyEntity: F14SuperSledgeHammer
+  storage:
+    WWPrimary:
+    - F14SuperSledgeHammer
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    jobs: [ F14CaesarLegionCenturion ]
+
+- type: loadout
+  id: F14SheetLegionWeaponLMG
+  dummyEntity: F14WeaponLMG
+  storage:
+    WWPrimary:
+    - F14WeaponLMG
+    WWBag:
+    - F14LMGMagazine556Rifle
+    - F14LMGMagazine556Rifle
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    jobs: [ F14CaesarLegionDecanus ]
+
+- type: loadout
+  id: F14SheetLegionWeaponLauncherGrenade
+  dummyEntity: F14WeaponLauncherGrenade
+  storage:
+    WWPrimary:
+    - F14WeaponLauncherGrenade
+    WWBag:
+    - F14Ammo40mmGrenadeFrag
+    - F14Ammo40mmGrenadeFrag
+    - F14Ammo40mmGrenadeFrag
+    - F14Ammo40mmGrenadeFrag
+    - F14Ammo40mmGrenadeFrag
+    - F14Ammo40mmGrenadeFrag
+    - F14Ammo40mmGrenadeFrag
+    - F14Ammo40mmGrenadeFrag
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    jobs: [ F14CaesarLegionCenturion ]
+
+- type: loadout
+  id: F14SheetLegionWeaponPistol10mm
+  dummyEntity: F14WeaponPistol10mm
+  storage:
+    WWSidearm:
+    - F14WeaponPistol10mm
+    WWBag:
+    - F14MagazinePistol10mm
+    - F14MagazinePistol10mm
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 2
+
+- type: loadout
+  id: F14SheetLegionWeaponPistol12mm
+  dummyEntity: F14WeaponPistol12mm
+  storage:
+    WWSidearm:
+    - F14WeaponPistol12mm
+    WWBag:
+    - F14MagazinePistol12mm
+    - F14MagazinePistol12mm
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 3
+
+- type: loadout
+  id: F14SheetLegionWeaponRevolver44Magnum
+  dummyEntity: F14WeaponRevolver44Magnum
+  storage:
+    WWSidearm:
+    - F14WeaponRevolver44Magnum
+    WWBag:
+    - F14SpeedLoader44
+    - F14SpeedLoader44
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 2
+
+- type: loadout
+  id: F14SheetLegionWeaponRifle308SniperRifle
+  dummyEntity: F14WeaponRifle308SniperRifle
+  storage:
+    WWPrimary:
+    - F14WeaponRifle308SniperRifle
+    WWBag:
+    - F14MagazineOver308RifleSniper
+    - F14MagazineOver308RifleSniper
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    jobs: [ F14CaesarLegionVexillarius ]
+
+- type: loadout
+  id: F14SheetLegionWeaponRifle556Marksman
+  dummyEntity: F14WeaponRifle556Marksman
+  storage:
+    WWPrimary:
+    - F14WeaponRifle556Marksman
+    WWBag:
+    - F14Magazine556Rifle
+    - F14Magazine556Rifle
+    - F14Magazine556Rifle
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 4
+
+- type: loadout
+  id: F14SheetLegionWeaponSMG10mm
+  dummyEntity: F14WeaponSMG10mm
+  storage:
+    WWPrimary:
+    - F14WeaponSMG10mm
+    WWBag:
+    - F14MagazineSMG10mm
+    - F14MagazineSMG10mm
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 2
+
+- type: loadout
+  id: F14SheetLegionWeaponSMG12mm
+  dummyEntity: F14WeaponSMG12mm
+  storage:
+    WWPrimary:
+    - F14WeaponSMG12mm
+    WWBag:
+    - F14MagazineSMG12mm
+    - F14MagazineSMG12mm
+    - F14MagazineSMG12mm
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 4
+
+- type: loadout
+  id: F14SheetLegionWeaponSMG45GreaseGun
+  dummyEntity: F14WeaponSMG45GreaseGun
+  storage:
+    WWPrimary:
+    - F14WeaponSMG45GreaseGun
+    WWBag:
+    - F14Magazine45SubMachineGun
+    - F14Magazine45SubMachineGun
+    - F14Magazine45SubMachineGun
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 2
+
+- type: loadout
+  id: F14SheetLegionWeaponSMG45Thompson
+  dummyEntity: F14WeaponSMG45Thompson
+  storage:
+    WWPrimary:
+    - F14WeaponSMG45Thompson
+    WWBag:
+    - F14Magazine45SubMachineGun
+    - F14Magazine45SubMachineGun
+    - F14Magazine45SubMachineGun
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 3
+
+- type: loadout
+  id: F14SheetLegionWeaponSniper4570BrushGun
+  dummyEntity: F14WeaponSniper4570BrushGun
+  storage:
+    WWPrimary:
+    - F14WeaponSniper4570BrushGun
+    WWBag:
+    - F14SpeedLoader4570Tube
+    - F14SpeedLoader4570Tube
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 3
+
+- type: loadout
+  id: F14SheetLegionWeaponSniper50AntiMateriel
+  dummyEntity: F14WeaponSniper50AntiMateriel
+  storage:
+    WWPrimary:
+    - F14WeaponSniper50AntiMateriel
+    WWBag:
+    - F14Magazine50AMR
+    - F14Magazine50AMR
+    - F14Magazine50AMR
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    jobs: [ F14CaesarLegionCenturion ]
+
+- type: loadout
+  id: F14SheetLegionWeaponSniperCowboyRepeater
+  dummyEntity: F14WeaponSniperCowboyRepeater
+  storage:
+    WWPrimary:
+    - F14WeaponSniperCowboyRepeater
+    WWBag:
+    - F14AmmoBox357
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 2
+
+- type: loadout
+  id: F14SheetLegionWeaponSniperHunting
+  dummyEntity: F14WeaponSniperHunting
+  storage:
+    WWPrimary:
+    - F14WeaponSniperHunting
+    WWBag:
+    - F14MagazineBox308
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    tier: 2
+
+- type: loadout
+  id: F14SheetLegionWeaponThermospear
+  dummyEntity: F14WeaponThermospear
+  storage:
+    WWPrimary:
+    - F14WeaponThermospear
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    jobs: [ F14CaesarLegionCenturion ]
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionRecruitLegionaryPrimary
+  name: loadout-group-sheet-primary
+  sheetSlot: Primary
+  minLimit: 0
+  loadouts:
+  - F14SheetLegionFireAxe
+  - F14SheetLegionWeaponSMG10mm
+  - F14SheetLegionWeaponSMG45GreaseGun
+  - F14SheetLegionWeaponSniperCowboyRepeater
+  - F14SheetLegionWeaponSniperHunting
+  - F14SheetLegionWeaponSMG45Thompson
+  - F14SheetLegionWeaponSniper4570BrushGun
+  - F14SheetLegionWeaponRifle556Marksman
+  - F14SheetLegionWeaponSMG12mm
+  - F14SheetLegionWeaponLMG
+  - F14SheetLegionWeaponRifle308SniperRifle
+  - F14SheetLegionSuperSledgeHammer
+  - F14SheetLegionWeaponLauncherGrenade
+  - F14SheetLegionWeaponSniper50AntiMateriel
+  - F14SheetLegionWeaponThermospear
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionRecruitLegionarySidearm
+  name: loadout-group-sheet-sidearm
+  sheetSlot: Sidearm
+  minLimit: 0
+  loadouts:
+  - F14SheetLegionWeaponPistol10mm
+  - F14SheetLegionWeaponRevolver44Magnum
+  - F14SheetLegionWeaponPistol12mm
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionRecruitLegionaryMelee
+  name: loadout-group-sheet-melee
+  sheetSlot: Melee
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetLegionMachete
+  - F14SheetLegionMacheteGladius
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionRecruitLegionarySupplies
+  name: loadout-group-sheet-supplies
+  sheetSlot: Supplies
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetSuppliesLegionRecruit
+
+- type: loadout
+  id: F14SheetSuppliesLegionRecruit
+  name: loadout-sheet-supplies-legion-recruit
+  storage:
+    WWBag:
+    - F14HealingPoultice
+    - F14HealingPoultice
+    - F14FoodTinK
+    - F14FoodTinK
+    - F14JunkCeramicFlask
+    - F14BaseThrowingSpear
+    - F14BaseThrowingSpear
+    - F14BaseThrowingSpear
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    jobs: [ F14CaesarLegionRecruitLegionary ]
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionAuxiliaPrimary
+  name: loadout-group-sheet-primary
+  sheetSlot: Primary
+  minLimit: 0
+  loadouts:
+  - F14SheetLegionFireAxe
+  - F14SheetLegionWeaponSMG10mm
+  - F14SheetLegionWeaponSMG45GreaseGun
+  - F14SheetLegionWeaponSniperCowboyRepeater
+  - F14SheetLegionWeaponSniperHunting
+  - F14SheetLegionWeaponSMG45Thompson
+  - F14SheetLegionWeaponSniper4570BrushGun
+  - F14SheetLegionWeaponRifle556Marksman
+  - F14SheetLegionWeaponSMG12mm
+  - F14SheetLegionWeaponLMG
+  - F14SheetLegionWeaponRifle308SniperRifle
+  - F14SheetLegionSuperSledgeHammer
+  - F14SheetLegionWeaponLauncherGrenade
+  - F14SheetLegionWeaponSniper50AntiMateriel
+  - F14SheetLegionWeaponThermospear
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionAuxiliaSidearm
+  name: loadout-group-sheet-sidearm
+  sheetSlot: Sidearm
+  minLimit: 0
+  loadouts:
+  - F14SheetLegionWeaponPistol10mm
+  - F14SheetLegionWeaponRevolver44Magnum
+  - F14SheetLegionWeaponPistol12mm
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionAuxiliaMelee
+  name: loadout-group-sheet-melee
+  sheetSlot: Melee
+  minLimit: 0
+  loadouts:
+  - F14SheetLegionMachete
+  - F14SheetLegionMacheteGladius
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionPrimeLegionaryPrimary
+  name: loadout-group-sheet-primary
+  sheetSlot: Primary
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetLegionFireAxe
+  - F14SheetLegionWeaponSMG45GreaseGun
+  - F14SheetLegionWeaponSniperCowboyRepeater
+  - F14SheetLegionWeaponSMG10mm
+  - F14SheetLegionWeaponSniperHunting
+  - F14SheetLegionWeaponSMG45Thompson
+  - F14SheetLegionWeaponSniper4570BrushGun
+  - F14SheetLegionWeaponRifle556Marksman
+  - F14SheetLegionWeaponSMG12mm
+  - F14SheetLegionWeaponLMG
+  - F14SheetLegionWeaponRifle308SniperRifle
+  - F14SheetLegionSuperSledgeHammer
+  - F14SheetLegionWeaponLauncherGrenade
+  - F14SheetLegionWeaponSniper50AntiMateriel
+  - F14SheetLegionWeaponThermospear
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionPrimeLegionarySidearm
+  name: loadout-group-sheet-sidearm
+  sheetSlot: Sidearm
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetLegionWeaponPistol10mm
+  - F14SheetLegionWeaponRevolver44Magnum
+  - F14SheetLegionWeaponPistol12mm
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionPrimeLegionaryMelee
+  name: loadout-group-sheet-melee
+  sheetSlot: Melee
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetLegionMachete
+  - F14SheetLegionMacheteGladius
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionPrimeLegionarySupplies
+  name: loadout-group-sheet-supplies
+  sheetSlot: Supplies
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetSuppliesLegionPrimeAxe
+
+- type: loadout
+  id: F14SheetSuppliesLegionPrimeAxe
+  name: loadout-sheet-supplies-legion-prime-axe
+  storage:
+    WWBag:
+    - F14HealingPoultice
+    - F14HealingPoultice
+    - F14FoodTinK
+    - F14FoodTinK
+    - F14JunkCeramicFlask
+    - F14BaseThrowingSpear
+    - F14BaseThrowingSpear
+    - F14BaseThrowingSpear
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    jobs: [ F14CaesarLegionPrimeLegionary ]
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionExplorerPrimary
+  name: loadout-group-sheet-primary
+  sheetSlot: Primary
+  minLimit: 0
+  maxLimit: 2
+  defaultSelected: 2
+  loadouts:
+  - F14SheetLegionWeaponSniperHunting
+  - F14SheetLegionWeaponSMG10mm
+  - F14SheetLegionFireAxe
+  - F14SheetLegionWeaponSMG45GreaseGun
+  - F14SheetLegionWeaponSniperCowboyRepeater
+  - F14SheetLegionWeaponSMG45Thompson
+  - F14SheetLegionWeaponSniper4570BrushGun
+  - F14SheetLegionWeaponRifle556Marksman
+  - F14SheetLegionWeaponSMG12mm
+  - F14SheetLegionWeaponLMG
+  - F14SheetLegionWeaponRifle308SniperRifle
+  - F14SheetLegionSuperSledgeHammer
+  - F14SheetLegionWeaponLauncherGrenade
+  - F14SheetLegionWeaponSniper50AntiMateriel
+  - F14SheetLegionWeaponThermospear
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionExplorerSidearm
+  name: loadout-group-sheet-sidearm
+  sheetSlot: Sidearm
+  minLimit: 0
+  loadouts:
+  - F14SheetLegionWeaponPistol10mm
+  - F14SheetLegionWeaponRevolver44Magnum
+  - F14SheetLegionWeaponPistol12mm
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionExplorerMelee
+  name: loadout-group-sheet-melee
+  sheetSlot: Melee
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetLegionMacheteGladius
+  - F14SheetLegionMachete
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionExplorerSupplies
+  name: loadout-group-sheet-supplies
+  sheetSlot: Supplies
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetSuppliesLegionExplorer
+
+- type: loadout
+  id: F14SheetSuppliesLegionExplorer
+  name: loadout-sheet-supplies-legion-explorer
+  storage:
+    WWBag:
+    - F14HealingPoultice
+    - F14HealingPoultice
+    - F14FoodTinK
+    - F14FoodTinK
+    - F14JunkCeramicFlask
+    - F14BaseThrowingSpear
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    jobs: [ F14CaesarLegionExplorer ]
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionHoundmasterPrimary
+  name: loadout-group-sheet-primary
+  sheetSlot: Primary
+  minLimit: 0
+  loadouts:
+  - F14SheetLegionFireAxe
+  - F14SheetLegionWeaponSMG10mm
+  - F14SheetLegionWeaponSMG45GreaseGun
+  - F14SheetLegionWeaponSniperCowboyRepeater
+  - F14SheetLegionWeaponSniperHunting
+  - F14SheetLegionWeaponSMG45Thompson
+  - F14SheetLegionWeaponSniper4570BrushGun
+  - F14SheetLegionWeaponRifle556Marksman
+  - F14SheetLegionWeaponSMG12mm
+  - F14SheetLegionWeaponLMG
+  - F14SheetLegionWeaponRifle308SniperRifle
+  - F14SheetLegionSuperSledgeHammer
+  - F14SheetLegionWeaponLauncherGrenade
+  - F14SheetLegionWeaponSniper50AntiMateriel
+  - F14SheetLegionWeaponThermospear
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionHoundmasterSidearm
+  name: loadout-group-sheet-sidearm
+  sheetSlot: Sidearm
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetLegionWeaponRevolver44Magnum
+  - F14SheetLegionWeaponPistol10mm
+  - F14SheetLegionWeaponPistol12mm
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionHoundmasterMelee
+  name: loadout-group-sheet-melee
+  sheetSlot: Melee
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetLegionMacheteGladius
+  - F14SheetLegionMachete
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionHoundmasterSupplies
+  name: loadout-group-sheet-supplies
+  sheetSlot: Supplies
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetSuppliesLegionHoundmaster
+
+- type: loadout
+  id: F14SheetSuppliesLegionHoundmaster
+  name: loadout-sheet-supplies-legion-houndmaster
+  storage:
+    WWBag:
+    - F14HealingPoultice
+    - F14HealingPoultice
+    - F14FoodTinK
+    - F14FoodTinK
+    - F14JunkCeramicFlask
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    jobs: [ F14CaesarLegionHoundmaster ]
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionForgemasterPrimary
+  name: loadout-group-sheet-primary
+  sheetSlot: Primary
+  minLimit: 0
+  loadouts:
+  - F14SheetLegionFireAxe
+  - F14SheetLegionWeaponSMG10mm
+  - F14SheetLegionWeaponSMG45GreaseGun
+  - F14SheetLegionWeaponSniperCowboyRepeater
+  - F14SheetLegionWeaponSniperHunting
+  - F14SheetLegionWeaponSMG45Thompson
+  - F14SheetLegionWeaponSniper4570BrushGun
+  - F14SheetLegionWeaponRifle556Marksman
+  - F14SheetLegionWeaponSMG12mm
+  - F14SheetLegionWeaponLMG
+  - F14SheetLegionWeaponRifle308SniperRifle
+  - F14SheetLegionSuperSledgeHammer
+  - F14SheetLegionWeaponLauncherGrenade
+  - F14SheetLegionWeaponSniper50AntiMateriel
+  - F14SheetLegionWeaponThermospear
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionForgemasterSidearm
+  name: loadout-group-sheet-sidearm
+  sheetSlot: Sidearm
+  minLimit: 0
+  loadouts:
+  - F14SheetLegionWeaponPistol10mm
+  - F14SheetLegionWeaponRevolver44Magnum
+  - F14SheetLegionWeaponPistol12mm
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionForgemasterMelee
+  name: loadout-group-sheet-melee
+  sheetSlot: Melee
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetLegionMacheteGladius
+  - F14SheetLegionMachete
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionForgemasterSupplies
+  name: loadout-group-sheet-supplies
+  sheetSlot: Supplies
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetSuppliesLegionForgemaster
+
+- type: loadout
+  id: F14SheetSuppliesLegionForgemaster
+  name: loadout-sheet-supplies-legion-forgemaster
+  storage:
+    WWBag:
+    - F14HealingPoultice
+    - F14HealingPoultice
+    - F14FoodTinK
+    - F14FoodTinK
+    - F14JunkCeramicFlask
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    jobs: [ F14CaesarLegionForgemaster ]
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionVeteranLegionaryPrimary
+  name: loadout-group-sheet-primary
+  sheetSlot: Primary
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetLegionWeaponSMG45Thompson
+  - F14SheetLegionWeaponSniper4570BrushGun
+  - F14SheetLegionFireAxe
+  - F14SheetLegionWeaponSMG10mm
+  - F14SheetLegionWeaponSMG45GreaseGun
+  - F14SheetLegionWeaponSniperCowboyRepeater
+  - F14SheetLegionWeaponSniperHunting
+  - F14SheetLegionWeaponRifle556Marksman
+  - F14SheetLegionWeaponSMG12mm
+  - F14SheetLegionWeaponLMG
+  - F14SheetLegionWeaponRifle308SniperRifle
+  - F14SheetLegionSuperSledgeHammer
+  - F14SheetLegionWeaponLauncherGrenade
+  - F14SheetLegionWeaponSniper50AntiMateriel
+  - F14SheetLegionWeaponThermospear
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionVeteranLegionarySidearm
+  name: loadout-group-sheet-sidearm
+  sheetSlot: Sidearm
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetLegionWeaponPistol12mm
+  - F14SheetLegionWeaponPistol10mm
+  - F14SheetLegionWeaponRevolver44Magnum
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionVeteranLegionaryMelee
+  name: loadout-group-sheet-melee
+  sheetSlot: Melee
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetLegionMachete
+  - F14SheetLegionMacheteGladius
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionVeteranLegionarySupplies
+  name: loadout-group-sheet-supplies
+  sheetSlot: Supplies
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetSuppliesLegionVeteranFist
+
+- type: loadout
+  id: F14SheetSuppliesLegionVeteranFist
+  name: loadout-sheet-supplies-legion-veteran-fist
+  storage:
+    WWBag:
+    - F14HealingPoultice
+    - F14HealingPoultice
+    - F14FoodTinK
+    - F14FoodTinK
+    - F14JunkCeramicFlask
+    - F14BaseThrowingSpear
+    - F14BaseThrowingSpear
+    - F14BaseThrowingSpear
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    jobs: [ F14CaesarLegionVeteranLegionary ]
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionDecanusPrimary
+  name: loadout-group-sheet-primary
+  sheetSlot: Primary
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetLegionWeaponLMG
+  - F14SheetLegionWeaponRifle556Marksman
+  - F14SheetLegionWeaponSMG12mm
+  - F14SheetLegionFireAxe
+  - F14SheetLegionWeaponSMG10mm
+  - F14SheetLegionWeaponSMG45GreaseGun
+  - F14SheetLegionWeaponSniperCowboyRepeater
+  - F14SheetLegionWeaponSniperHunting
+  - F14SheetLegionWeaponSMG45Thompson
+  - F14SheetLegionWeaponSniper4570BrushGun
+  - F14SheetLegionWeaponRifle308SniperRifle
+  - F14SheetLegionSuperSledgeHammer
+  - F14SheetLegionWeaponLauncherGrenade
+  - F14SheetLegionWeaponSniper50AntiMateriel
+  - F14SheetLegionWeaponThermospear
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionDecanusSidearm
+  name: loadout-group-sheet-sidearm
+  sheetSlot: Sidearm
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetLegionWeaponPistol12mm
+  - F14SheetLegionWeaponPistol10mm
+  - F14SheetLegionWeaponRevolver44Magnum
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionDecanusMelee
+  name: loadout-group-sheet-melee
+  sheetSlot: Melee
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetLegionMachete
+  - F14SheetLegionMacheteGladius
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionDecanusSupplies
+  name: loadout-group-sheet-supplies
+  sheetSlot: Supplies
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetSuppliesLegionDecanusLMG
+
+- type: loadout
+  id: F14SheetSuppliesLegionDecanusLMG
+  name: loadout-sheet-supplies-legion-decanus-l-m-g
+  storage:
+    WWBag:
+    - F14HealingPoultice
+    - F14HealingPoultice
+    - F14FoodTinK
+    - F14FoodTinK
+    - F14JunkCeramicFlask
+    - F14BaseThrowingSpear
+    - F14BaseThrowingSpear
+    - F14BaseThrowingSpear
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    jobs: [ F14CaesarLegionDecanus ]
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionVexillariusPrimary
+  name: loadout-group-sheet-primary
+  sheetSlot: Primary
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetLegionWeaponRifle308SniperRifle
+  - F14SheetLegionWeaponSMG12mm
+  - F14SheetLegionFireAxe
+  - F14SheetLegionWeaponSMG10mm
+  - F14SheetLegionWeaponSMG45GreaseGun
+  - F14SheetLegionWeaponSniperCowboyRepeater
+  - F14SheetLegionWeaponSniperHunting
+  - F14SheetLegionWeaponSMG45Thompson
+  - F14SheetLegionWeaponSniper4570BrushGun
+  - F14SheetLegionWeaponRifle556Marksman
+  - F14SheetLegionWeaponLMG
+  - F14SheetLegionSuperSledgeHammer
+  - F14SheetLegionWeaponLauncherGrenade
+  - F14SheetLegionWeaponSniper50AntiMateriel
+  - F14SheetLegionWeaponThermospear
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionVexillariusSidearm
+  name: loadout-group-sheet-sidearm
+  sheetSlot: Sidearm
+  minLimit: 0
+  loadouts:
+  - F14SheetLegionWeaponPistol10mm
+  - F14SheetLegionWeaponRevolver44Magnum
+  - F14SheetLegionWeaponPistol12mm
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionVexillariusMelee
+  name: loadout-group-sheet-melee
+  sheetSlot: Melee
+  minLimit: 0
+  loadouts:
+  - F14SheetLegionMachete
+  - F14SheetLegionMacheteGladius
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionVexillariusSupplies
+  name: loadout-group-sheet-supplies
+  sheetSlot: Supplies
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetSuppliesLegionVexillariusSniper
+
+- type: loadout
+  id: F14SheetSuppliesLegionVexillariusSniper
+  name: loadout-sheet-supplies-legion-vexillarius-sniper
+  storage:
+    WWBag:
+    - F14HealingPoultice
+    - F14HealingPoultice
+    - F14FoodTinK
+    - F14FoodTinK
+    - F14JunkCeramicFlask
+    - F14Ripper
+    - F14Dynamite
+    - F14Dynamite
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    jobs: [ F14CaesarLegionVexillarius ]
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionCenturionPrimary
+  name: loadout-group-sheet-primary
+  sheetSlot: Primary
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetLegionSuperSledgeHammer
+  - F14SheetLegionWeaponThermospear
+  - F14SheetLegionWeaponSniper50AntiMateriel
+  - F14SheetLegionWeaponLauncherGrenade
+  - F14SheetLegionFireAxe
+  - F14SheetLegionWeaponSMG10mm
+  - F14SheetLegionWeaponSMG45GreaseGun
+  - F14SheetLegionWeaponSniperCowboyRepeater
+  - F14SheetLegionWeaponSniperHunting
+  - F14SheetLegionWeaponSMG45Thompson
+  - F14SheetLegionWeaponSniper4570BrushGun
+  - F14SheetLegionWeaponRifle556Marksman
+  - F14SheetLegionWeaponSMG12mm
+  - F14SheetLegionWeaponLMG
+  - F14SheetLegionWeaponRifle308SniperRifle
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionCenturionSidearm
+  name: loadout-group-sheet-sidearm
+  sheetSlot: Sidearm
+  minLimit: 0
+  loadouts:
+  - F14SheetLegionWeaponPistol10mm
+  - F14SheetLegionWeaponRevolver44Magnum
+  - F14SheetLegionWeaponPistol12mm
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionCenturionMelee
+  name: loadout-group-sheet-melee
+  sheetSlot: Melee
+  minLimit: 0
+  loadouts:
+  - F14SheetLegionMachete
+  - F14SheetLegionMacheteGladius
+
+- type: loadoutGroup
+  id: F14SheetCaesarLegionCenturionSupplies
+  name: loadout-group-sheet-supplies
+  sheetSlot: Supplies
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetSuppliesLegionCenturionSledge
+
+- type: loadout
+  id: F14SheetSuppliesLegionCenturionSledge
+  name: loadout-sheet-supplies-legion-centurion-sledge
+  storage:
+    WWBag:
+    - F14HealingPoultice
+    - F14HealingPoultice
+    - F14FoodTinK
+    - F14FoodTinK
+    - F14JunkCeramicFlask
+    - F14Ripper
+    - F14Dynamite
+    - F14Dynamite
+    - F14Dynamite
+    - F14Dynamite
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearLegion
+    jobs: [ F14CaesarLegionCenturion ]
+
+- type: roleLoadout
+  id: JobF14NCRTrooper
+  groups:
+  - F14SheetNCRTrooperPrimary
+  - F14SheetNCRTrooperSidearm
+  - F14SheetNCRTrooperMelee
+  - F14SheetNCRTrooperSupplies
+  - F14SheetNCRHead
+  - F14SheetNCREyes
+  - F14SheetNCRMask
+  - F14SheetNCRNeck
+  - F14SheetNCRJumpsuit
+  - F14SheetNCROuterClothing
+  - F14SheetNCRGloves
+  - F14SheetNCRBelt
+  - F14SheetNCRShoes
+  - F14SheetNCRBack
+
+- type: roleLoadout
+  id: JobF14NCRGarrisonTrooper
+  groups:
+  - F14SheetNCRGarrisonTrooperPrimary
+  - F14SheetNCRGarrisonTrooperSidearm
+  - F14SheetNCRGarrisonTrooperMelee
+  - F14SheetNCRGarrisonTrooperSupplies
+  - F14SheetNCRHead
+  - F14SheetNCREyes
+  - F14SheetNCRMask
+  - F14SheetNCRNeck
+  - F14SheetNCRJumpsuit
+  - F14SheetNCROuterClothing
+  - F14SheetNCRGloves
+  - F14SheetNCRBelt
+  - F14SheetNCRShoes
+  - F14SheetNCRBack
+
+- type: roleLoadout
+  id: JobF14NCRMedic
+  groups:
+  - F14SheetNCRMedicPrimary
+  - F14SheetNCRMedicSidearm
+  - F14SheetNCRMedicMelee
+  - F14SheetNCRMedicSupplies
+  - F14SheetNCRHead
+  - F14SheetNCREyes
+  - F14SheetNCRMask
+  - F14SheetNCRNeck
+  - F14SheetNCRJumpsuit
+  - F14SheetNCROuterClothing
+  - F14SheetNCRGloves
+  - F14SheetNCRBelt
+  - F14SheetNCRShoes
+  - F14SheetNCRBack
+
+- type: roleLoadout
+  id: JobF14NCRWeaponSpecialist
+  groups:
+  - F14SheetNCRWeaponSpecialistPrimary
+  - F14SheetNCRWeaponSpecialistSidearm
+  - F14SheetNCRWeaponSpecialistMelee
+  - F14SheetNCRWeaponSpecialistSupplies
+  - F14SheetNCRHead
+  - F14SheetNCREyes
+  - F14SheetNCRMask
+  - F14SheetNCRNeck
+  - F14SheetNCRJumpsuit
+  - F14SheetNCROuterClothing
+  - F14SheetNCRGloves
+  - F14SheetNCRBelt
+  - F14SheetNCRShoes
+  - F14SheetNCRBack
+
+- type: roleLoadout
+  id: JobF14NCRSquadLeader
+  groups:
+  - F14SheetNCRSquadLeaderPrimary
+  - F14SheetNCRSquadLeaderSidearm
+  - F14SheetNCRSquadLeaderMelee
+  - F14SheetNCRSquadLeaderSupplies
+  - F14SheetNCRHead
+  - F14SheetNCREyes
+  - F14SheetNCRMask
+  - F14SheetNCRNeck
+  - F14SheetNCRJumpsuit
+  - F14SheetNCROuterClothing
+  - F14SheetNCRGloves
+  - F14SheetNCRBelt
+  - F14SheetNCRShoes
+  - F14SheetNCRBack
+
+- type: roleLoadout
+  id: JobF14NCRDoctor
+  groups:
+  - F14SheetNCRDoctorPrimary
+  - F14SheetNCRDoctorSidearm
+  - F14SheetNCRDoctorMelee
+  - F14SheetNCRDoctorSupplies
+  - F14SheetNCRHead
+  - F14SheetNCREyes
+  - F14SheetNCRMask
+  - F14SheetNCRNeck
+  - F14SheetNCRJumpsuit
+  - F14SheetNCROuterClothing
+  - F14SheetNCRGloves
+  - F14SheetNCRBelt
+  - F14SheetNCRShoes
+  - F14SheetNCRBack
+
+- type: roleLoadout
+  id: JobF14NCRQuartermaster
+  groups:
+  - F14SheetNCRQuartermasterPrimary
+  - F14SheetNCRQuartermasterSidearm
+  - F14SheetNCRQuartermasterMelee
+  - F14SheetNCRQuartermasterSupplies
+  - F14SheetNCRHead
+  - F14SheetNCREyes
+  - F14SheetNCRMask
+  - F14SheetNCRNeck
+  - F14SheetNCRJumpsuit
+  - F14SheetNCROuterClothing
+  - F14SheetNCRGloves
+  - F14SheetNCRBelt
+  - F14SheetNCRShoes
+  - F14SheetNCRBack
+
+- type: roleLoadout
+  id: JobF14NCRPlatoonLeader
+  groups:
+  - F14SheetNCRPlatoonLeaderPrimary
+  - F14SheetNCRPlatoonLeaderSidearm
+  - F14SheetNCRPlatoonLeaderMelee
+  - F14SheetNCRPlatoonLeaderSupplies
+  - F14SheetNCRHead
+  - F14SheetNCREyes
+  - F14SheetNCRMask
+  - F14SheetNCRNeck
+  - F14SheetNCRJumpsuit
+  - F14SheetNCROuterClothing
+  - F14SheetNCRGloves
+  - F14SheetNCRBelt
+  - F14SheetNCRShoes
+  - F14SheetNCRBack
+
+- type: roleLoadout
+  id: JobF14NCRBaseCommander
+  groups:
+  - F14SheetNCRBaseCommanderPrimary
+  - F14SheetNCRBaseCommanderSidearm
+  - F14SheetNCRBaseCommanderMelee
+  - F14SheetNCRBaseCommanderSupplies
+  - F14SheetNCRHead
+  - F14SheetNCREyes
+  - F14SheetNCRMask
+  - F14SheetNCRNeck
+  - F14SheetNCRJumpsuit
+  - F14SheetNCROuterClothing
+  - F14SheetNCRGloves
+  - F14SheetNCRBelt
+  - F14SheetNCRShoes
+  - F14SheetNCRBack
+
+- type: roleLoadout
+  id: JobF14NCRMPEnlisted
+  groups:
+  - F14SheetNCRMPEnlistedPrimary
+  - F14SheetNCRMPEnlistedSidearm
+  - F14SheetNCRMPEnlistedMelee
+  - F14SheetNCRMPEnlistedSupplies
+  - F14SheetNCRMPHead
+  - F14SheetNCRMPEyes
+  - F14SheetNCRMPMask
+  - F14SheetNCRMPNeck
+  - F14SheetNCRMPJumpsuit
+  - F14SheetNCRMPOuterClothing
+  - F14SheetNCRMPGloves
+  - F14SheetNCRMPBelt
+  - F14SheetNCRMPShoes
+  - F14SheetNCRMPBack
+
+- type: roleLoadout
+  id: JobF14NCRMPNCO
+  groups:
+  - F14SheetNCRMPNCOPrimary
+  - F14SheetNCRMPNCOSidearm
+  - F14SheetNCRMPNCOMelee
+  - F14SheetNCRMPNCOSupplies
+  - F14SheetNCRMPHead
+  - F14SheetNCRMPEyes
+  - F14SheetNCRMPMask
+  - F14SheetNCRMPNeck
+  - F14SheetNCRMPJumpsuit
+  - F14SheetNCRMPOuterClothing
+  - F14SheetNCRMPGloves
+  - F14SheetNCRMPBelt
+  - F14SheetNCRMPShoes
+  - F14SheetNCRMPBack
+
+- type: roleLoadout
+  id: JobF14NCRMPAdministrativeOfficer
+  groups:
+  - F14SheetNCRMPAdministrativeOfficerPrimary
+  - F14SheetNCRMPAdministrativeOfficerSidearm
+  - F14SheetNCRMPAdministrativeOfficerMelee
+  - F14SheetNCRMPAdministrativeOfficerSupplies
+  - F14SheetNCRMPHead
+  - F14SheetNCRMPEyes
+  - F14SheetNCRMPMask
+  - F14SheetNCRMPNeck
+  - F14SheetNCRMPJumpsuit
+  - F14SheetNCRMPOuterClothing
+  - F14SheetNCRMPGloves
+  - F14SheetNCRMPBelt
+  - F14SheetNCRMPShoes
+  - F14SheetNCRMPBack
+
+- type: roleLoadout
+  id: JobF14NCRRanger
+  groups:
+  - F14SheetNCRRangerPrimary
+  - F14SheetNCRRangerMelee
+  - F14SheetNCRRangerSupplies
+  - F14SheetRangersHead
+  - F14SheetRangersEyes
+  - F14SheetRangersMask
+  - F14SheetRangersNeck
+  - F14SheetRangersJumpsuit
+  - F14SheetRangersOuterClothing
+  - F14SheetRangersGloves
+  - F14SheetRangersBelt
+  - F14SheetRangersShoes
+  - F14SheetRangersBack
+
+- type: roleLoadout
+  id: JobF14NCRVeteranRanger
+  groups:
+  - F14SheetNCRVeteranRangerPrimary
+  - F14SheetNCRVeteranRangerMelee
+  - F14SheetNCRVeteranRangerSupplies
+  - F14SheetRangersHead
+  - F14SheetRangersEyes
+  - F14SheetRangersMask
+  - F14SheetRangersNeck
+  - F14SheetRangersJumpsuit
+  - F14SheetRangersOuterClothing
+  - F14SheetRangersGloves
+  - F14SheetRangersBelt
+  - F14SheetRangersShoes
+  - F14SheetRangersBack
+
+- type: roleLoadout
+  id: JobF14CaesarLegionRecruitLegionary
+  groups:
+  - F14SheetCaesarLegionRecruitLegionaryPrimary
+  - F14SheetCaesarLegionRecruitLegionarySidearm
+  - F14SheetCaesarLegionRecruitLegionaryMelee
+  - F14SheetCaesarLegionRecruitLegionarySupplies
+  - F14SheetLegionHead
+  - F14SheetLegionEyes
+  - F14SheetLegionMask
+  - F14SheetLegionNeck
+  - F14SheetLegionJumpsuit
+  - F14SheetLegionOuterClothing
+  - F14SheetLegionGloves
+  - F14SheetLegionBelt
+  - F14SheetLegionShoes
+  - F14SheetLegionBack
+
+- type: roleLoadout
+  id: JobF14CaesarLegionAuxilia
+  groups:
+  - F14SheetCaesarLegionAuxiliaPrimary
+  - F14SheetCaesarLegionAuxiliaSidearm
+  - F14SheetCaesarLegionAuxiliaMelee
+  - F14SheetLegionHead
+  - F14SheetLegionEyes
+  - F14SheetLegionMask
+  - F14SheetLegionNeck
+  - F14SheetLegionJumpsuit
+  - F14SheetLegionOuterClothing
+  - F14SheetLegionGloves
+  - F14SheetLegionBelt
+  - F14SheetLegionShoes
+  - F14SheetLegionBack
+
+- type: roleLoadout
+  id: JobF14CaesarLegionPrimeLegionary
+  groups:
+  - F14SheetCaesarLegionPrimeLegionaryPrimary
+  - F14SheetCaesarLegionPrimeLegionarySidearm
+  - F14SheetCaesarLegionPrimeLegionaryMelee
+  - F14SheetCaesarLegionPrimeLegionarySupplies
+  - F14SheetLegionHead
+  - F14SheetLegionEyes
+  - F14SheetLegionMask
+  - F14SheetLegionNeck
+  - F14SheetLegionJumpsuit
+  - F14SheetLegionOuterClothing
+  - F14SheetLegionGloves
+  - F14SheetLegionBelt
+  - F14SheetLegionShoes
+  - F14SheetLegionBack
+
+- type: roleLoadout
+  id: JobF14CaesarLegionExplorer
+  groups:
+  - F14SheetCaesarLegionExplorerPrimary
+  - F14SheetCaesarLegionExplorerSidearm
+  - F14SheetCaesarLegionExplorerMelee
+  - F14SheetCaesarLegionExplorerSupplies
+  - F14SheetLegionHead
+  - F14SheetLegionEyes
+  - F14SheetLegionMask
+  - F14SheetLegionNeck
+  - F14SheetLegionJumpsuit
+  - F14SheetLegionOuterClothing
+  - F14SheetLegionGloves
+  - F14SheetLegionBelt
+  - F14SheetLegionShoes
+  - F14SheetLegionBack
+
+- type: roleLoadout
+  id: JobF14CaesarLegionHoundmaster
+  groups:
+  - F14SheetCaesarLegionHoundmasterPrimary
+  - F14SheetCaesarLegionHoundmasterSidearm
+  - F14SheetCaesarLegionHoundmasterMelee
+  - F14SheetCaesarLegionHoundmasterSupplies
+  - F14SheetLegionHead
+  - F14SheetLegionEyes
+  - F14SheetLegionMask
+  - F14SheetLegionNeck
+  - F14SheetLegionJumpsuit
+  - F14SheetLegionOuterClothing
+  - F14SheetLegionGloves
+  - F14SheetLegionBelt
+  - F14SheetLegionShoes
+  - F14SheetLegionBack
+
+- type: roleLoadout
+  id: JobF14CaesarLegionForgemaster
+  groups:
+  - F14SheetCaesarLegionForgemasterPrimary
+  - F14SheetCaesarLegionForgemasterSidearm
+  - F14SheetCaesarLegionForgemasterMelee
+  - F14SheetCaesarLegionForgemasterSupplies
+  - F14SheetLegionHead
+  - F14SheetLegionEyes
+  - F14SheetLegionMask
+  - F14SheetLegionNeck
+  - F14SheetLegionJumpsuit
+  - F14SheetLegionOuterClothing
+  - F14SheetLegionGloves
+  - F14SheetLegionBelt
+  - F14SheetLegionShoes
+  - F14SheetLegionBack
+
+- type: roleLoadout
+  id: JobF14CaesarLegionVeteranLegionary
+  groups:
+  - F14SheetCaesarLegionVeteranLegionaryPrimary
+  - F14SheetCaesarLegionVeteranLegionarySidearm
+  - F14SheetCaesarLegionVeteranLegionaryMelee
+  - F14SheetCaesarLegionVeteranLegionarySupplies
+  - F14SheetLegionHead
+  - F14SheetLegionEyes
+  - F14SheetLegionMask
+  - F14SheetLegionNeck
+  - F14SheetLegionJumpsuit
+  - F14SheetLegionOuterClothing
+  - F14SheetLegionGloves
+  - F14SheetLegionBelt
+  - F14SheetLegionShoes
+  - F14SheetLegionBack
+
+- type: roleLoadout
+  id: JobF14CaesarLegionDecanus
+  groups:
+  - F14SheetCaesarLegionDecanusPrimary
+  - F14SheetCaesarLegionDecanusSidearm
+  - F14SheetCaesarLegionDecanusMelee
+  - F14SheetCaesarLegionDecanusSupplies
+  - F14SheetLegionHead
+  - F14SheetLegionEyes
+  - F14SheetLegionMask
+  - F14SheetLegionNeck
+  - F14SheetLegionJumpsuit
+  - F14SheetLegionOuterClothing
+  - F14SheetLegionGloves
+  - F14SheetLegionBelt
+  - F14SheetLegionShoes
+  - F14SheetLegionBack
+
+- type: roleLoadout
+  id: JobF14CaesarLegionVexillarius
+  groups:
+  - F14SheetCaesarLegionVexillariusPrimary
+  - F14SheetCaesarLegionVexillariusSidearm
+  - F14SheetCaesarLegionVexillariusMelee
+  - F14SheetCaesarLegionVexillariusSupplies
+  - F14SheetLegionHead
+  - F14SheetLegionEyes
+  - F14SheetLegionMask
+  - F14SheetLegionNeck
+  - F14SheetLegionJumpsuit
+  - F14SheetLegionOuterClothing
+  - F14SheetLegionGloves
+  - F14SheetLegionBelt
+  - F14SheetLegionShoes
+  - F14SheetLegionBack
+
+- type: roleLoadout
+  id: JobF14CaesarLegionCenturion
+  groups:
+  - F14SheetCaesarLegionCenturionPrimary
+  - F14SheetCaesarLegionCenturionSidearm
+  - F14SheetCaesarLegionCenturionMelee
+  - F14SheetCaesarLegionCenturionSupplies
+  - F14SheetLegionHead
+  - F14SheetLegionEyes
+  - F14SheetLegionMask
+  - F14SheetLegionNeck
+  - F14SheetLegionJumpsuit
+  - F14SheetLegionOuterClothing
+  - F14SheetLegionGloves
+  - F14SheetLegionBelt
+  - F14SheetLegionShoes
+  - F14SheetLegionBack

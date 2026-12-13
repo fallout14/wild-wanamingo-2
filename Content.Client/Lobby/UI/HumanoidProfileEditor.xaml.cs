@@ -427,6 +427,7 @@ namespace Content.Client.Lobby.UI
 
             _loadoutWindow?.Dispose();
             _loadoutWindow = null;
+            CloseLoadoutSheet(); // WW Change - loadout sheet
         }
 
         protected override void EnteredTree()

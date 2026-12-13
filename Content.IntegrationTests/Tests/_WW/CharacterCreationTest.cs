@@ -121,34 +121,33 @@ public sealed class CharacterCreationTest : GameTest
     }
 
     [Test]
-    public void TalentTreeRules()
+    public void PerksArePickedIndividually()
     {
         var protos = Pair.Server.ProtoMan;
         var profile = new HumanoidCharacterProfile();
 
-        // Needs the prerequisite.
-        var noPrereq = profile.WithTraitPreference("F14PerkScrounger", protos);
-        Assert.That(noPrereq.TraitPreferences, Does.Not.Contain(new ProtoId<TraitPrototype>("F14PerkScrounger")));
+        // Any perk can be taken on its own: no prerequisite chain.
+        var fortune = profile.WithTraitPreference("F14PerkFortunesFavor", protos);
+        Assert.That(fortune.TraitPreferences, Does.Contain(new ProtoId<TraitPrototype>("F14PerkFortunesFavor")));
 
-        // Swift Learner (2) + Scrounger (3) + Educated (4) = 9 of 10 points.
-        var chain = profile
-            .WithTraitPreference("F14PerkSwiftLearner", protos)
-            .WithTraitPreference("F14PerkScrounger", protos)
-            .WithTraitPreference("F14PerkEducated", protos);
-        Assert.That(chain.TraitPreferences, Has.Count.EqualTo(3));
-        Assert.That(TraitTree.SpentPoints(chain.TraitPreferences, protos), Is.EqualTo(9));
+        // Fortune's Favor (8) + Swift Learner (2) = all 10 points.
+        var full = fortune.WithTraitPreference("F14PerkSwiftLearner", protos);
+        Assert.That(full.TraitPreferences, Has.Count.EqualTo(2));
+        Assert.That(TraitTree.SpentPoints(full.TraitPreferences, protos), Is.EqualTo(10));
 
-        // Junker Finder (3) doesn't fit.
-        var over = chain.WithTraitPreference("F14PerkJunkerFinder", protos);
+        // Junker Finder (3) doesn't fit the pool.
+        var over = full.WithTraitPreference("F14PerkJunkerFinder", protos);
         Assert.That(over.TraitPreferences, Does.Not.Contain(new ProtoId<TraitPrototype>("F14PerkJunkerFinder")));
 
-        // Dropping the root drops the whole branch.
-        var dropped = chain.WithoutTraitPreference("F14PerkSwiftLearner", protos);
-        Assert.That(dropped.TraitPreferences, Is.Empty);
+        // Dropping one perk leaves the other.
+        var dropped = full.WithoutTraitPreference("F14PerkFortunesFavor", protos);
+        Assert.That(dropped.TraitPreferences, Is.EquivalentTo(new ProtoId<TraitPrototype>[] { "F14PerkSwiftLearner" }));
 
-        // Validation prunes orphans (e.g. an imported profile).
-        var pruned = TraitTree.Prune(new ProtoId<TraitPrototype>[] { "F14PerkEducated", "F14PerkSwiftLearner" }, protos);
-        Assert.That(pruned, Is.EquivalentTo(new ProtoId<TraitPrototype>[] { "F14PerkSwiftLearner" }));
+        // No perk has a prerequisite any more.
+        foreach (var trait in protos.EnumeratePrototypes<TraitPrototype>())
+        {
+            Assert.That(trait.Prerequisite, Is.Null, $"{trait.ID} still needs {trait.Prerequisite}");
+        }
     }
 
     [Test]

@@ -1,0 +1,14 @@
+# Ported from Corvax content carried by Nuclear 14 / Misfits (https://github.com/Misfit-Sanctuary/nuclear-14) via
+# wild-wanamingo: Resources/Prototypes/Corvax/Entities/Clothing/Neck/mantles.yml. Only the NCR MP coat, an MP loadout
+# option. Sprite folder renamed to ASCII (wild-wanamingo's had a Cyrillic letter: NCRMPСoatNect.rsi).
+
+- type: entity
+  parent: ClothingNeckBase
+  id: F14ClothingNeckNCRMPCoat
+  name: NCR military police coat
+  description: A long coat worn over the shoulders by the officers of the NCR Military Police.
+  components:
+  - type: Sprite
+    sprite: Corvax/Clothing/Neck/NCRMPCoatNeck.rsi
+  - type: Clothing
+    sprite: Corvax/Clothing/Neck/NCRMPCoatNeck.rsi

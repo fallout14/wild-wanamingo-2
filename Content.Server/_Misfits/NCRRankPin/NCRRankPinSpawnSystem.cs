@@ -9,6 +9,9 @@ using Content.Server._WW.Roles; // WW Change - faction ranks
 using Content.Server.Chat.Managers; // WW Change - faction ranks
 using Content.Shared.Inventory; // WW Change - faction ranks
 using Content.Shared.Roles;
+using Content.Server._Misfits.Clothing.Pins; // WW Change - pins on the uniform
+using Content.Shared._Misfits.Clothing.Pins; // WW Change - pins on the uniform
+using Content.Shared.Clothing.Components; // WW Change - pins on the uniform
 using Robust.Shared.Prototypes;
 
 namespace Content.Server._Misfits.NCRRankPin;
@@ -21,6 +24,7 @@ public sealed partial class NCRRankPinSpawnSystem : EntitySystem
     [Dependency] private FactionRankSystem _factionRank = default!; // WW Change - faction ranks
     [Dependency] private InventorySystem _inventory = default!; // WW Change - faction ranks
     [Dependency] private IChatManager _chat = default!; // WW Change - faction ranks
+    [Dependency] private ClothingPinSystem _pins = default!; // WW Change - pins on the uniform
 
     public override void Initialize() =>
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
@@ -74,12 +78,41 @@ public sealed partial class NCRRankPinSpawnSystem : EntitySystem
             return;
 
         var pin = Spawn(progression.Thresholds[index].Entity, Transform(args.Mob).Coordinates);
-        if (!_inventory.TryEquip(args.Mob, pin, "neck", silent: true)
-            && !_hands.TryPickupAnyHand(args.Mob, pin, checkActionBlocker: false))
-        {
+        if (!PlaceRankPin(args.Mob, pin)) // WW Change - the uniform first, so the neck stays free for cloaks
             QueueDel(pin);
-        }
         // WW Change end
+    }
+
+    // WW Change - pins on the uniform
+    /// <summary>
+    /// Puts a rank pin on: the uniform, else the armour, else the neck, else a hand. False if none had room.
+    /// </summary>
+    public bool PlaceRankPin(EntityUid mob, EntityUid pin)
+    {
+        return TryPinToClothing(mob, pin)
+            || _inventory.TryEquip(mob, pin, "neck", silent: true)
+            || _hands.TryPickupAnyHand(mob, pin, checkActionBlocker: false);
+    }
+
+    /// <summary>
+    /// Pins the rank pin to the mob's uniform, or its armour when the uniform won't take it.
+    /// </summary>
+    private bool TryPinToClothing(EntityUid mob, EntityUid pin)
+    {
+        if (!TryComp<ClothingPinComponent>(pin, out var pinComp))
+            return false;
+
+        foreach (var slot in new[] { "jumpsuit", "outerClothing" })
+        {
+            if (_inventory.TryGetSlotEntity(mob, slot, out var worn)
+                && TryComp<ClothingComponent>(worn, out var clothing)
+                && _pins.TryAttachPin(pin, pinComp, (worn.Value, clothing), mob, quiet: true))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private int GetTrackerSeconds(Dictionary<string, TimeSpan> times, NCRRankPinProgressionPrototype proto)

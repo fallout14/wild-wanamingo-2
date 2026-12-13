@@ -144,7 +144,9 @@ public sealed partial class StationSpawningSystem : EntitySystem
             foreach (var slot in slotDefinitions)
             {
                 var equipmentStr = startingGear.GetGear(slot.Name);
-                if (!string.IsNullOrEmpty(equipmentStr))
+                // WW Change - loadout picks are equipped before the job's gear; a slot a pick already filled keeps
+                // it (a forced equip into a full slot fails and would leave the job's item on the floor)
+                if (!string.IsNullOrEmpty(equipmentStr) && !_inventory.TryGetSlotEntity(entity, slot.Name, out _))
                 {
                     var equipmentEntity = Spawn(equipmentStr, xform.Coordinates);
                     _inventory.TryEquip(entity, equipmentEntity, slot.Name, silent: true, force: true);

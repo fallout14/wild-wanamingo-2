@@ -210,3 +210,103 @@
         Heat: 0.70 #made entirely of leather, so it should offer better heat prot. also gives legion an actual option for heat armor
   - type: ExplosionResistance
     damageCoefficient: 0.80
+
+# WW (2026-12-13): NCR and Ranger loadout armour from wild-wanamingo (Resources/Prototypes/Corvax/Entities/Clothing/
+# OuterClothing/armor.yml), for the loadout sheet. Names added; wild-wanamingo left them to the parent's.
+
+- type: entity
+  parent: F14ClothingOuterNCRVestDesert
+  id: F14ClothingOuterNCRVestPaddedWebDesert
+  name: NCR padded web vest
+  components:
+  - type: Sprite
+    sprite: Nuclear14/Clothing/OuterClothing/Armor/falloutNCRwebvest.rsi
+  - type: Clothing
+    sprite: Nuclear14/Clothing/OuterClothing/Armor/falloutNCRwebvest.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.825
+        Slash: 0.825
+        Piercing: 0.775
+        Heat: 0.775
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: Storage
+    grid:
+    - 0,0,2,1
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+        ents: []
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+
+- type: entity
+  parent: F14ClothingOuterNCRVestDesert
+  id: F14ClothingOuterNCRVeteranArmorDesert
+  name: NCR veteran armor
+  components:
+  - type: Sprite
+    sprite: Nuclear14/Clothing/OuterClothing/Armor/falloutNCRplatevest.rsi
+  - type: Clothing
+    sprite: Nuclear14/Clothing/OuterClothing/Armor/falloutNCRplatevest.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.8
+        Slash: 0.8
+        Piercing: 0.75
+        Heat: 0.75
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+
+- type: entity
+  parent: F14ClothingOuterNCRCombatArmor
+  id: F14ClothingOuterNCRCombatVeteranArmorDesert
+  name: NCR combat veteran armor
+  components:
+  - type: Sprite
+    sprite: Nuclear14/Clothing/OuterClothing/Armor/falloutcombatNCRmk2.rsi
+  - type: Clothing
+    sprite: Nuclear14/Clothing/OuterClothing/Armor/falloutcombatNCRmk2.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.725
+        Slash: 0.725
+        Piercing: 0.675
+        Heat: 0.675
+
+- type: entity
+  parent: F14ClothingOuterNCRCombatArmor
+  id: F14ClothingOuterRangerRedwood
+  name: ranger patrol armor set "Redwood"
+  description: A modified version of patrol combat armor with a dark brown leather jacket worn over it. Used by NCR rangers patrolling dense regions and mountain passes of California. The set provides good protection without restricting movement.
+  components:
+  - type: Sprite
+    sprite: Corvax/Clothing/OuterClothing/Armor/RangerJacketArmor.rsi
+  - type: Clothing
+    sprite: Corvax/Clothing/OuterClothing/Armor/RangerJacketArmor.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.7
+        Piercing: 0.7
+        Heat: 0.7
+    priceMultiplier: 0.6
+  - type: ExplosionResistance
+    damageCoefficient: 0.7
+
+- type: entity
+  parent: F14ClothingOuterNCRCombatArmor
+  id: F14ClothingOuterRangerArmorOld
+  name: old ranger combat armor
+  components:
+  - type: Sprite
+    sprite: Corvax/Clothing/OuterClothing/Armor/RangerStandartArmor.rsi
+  - type: Clothing
+    sprite: Corvax/Clothing/OuterClothing/Armor/RangerStandartArmor.rsi

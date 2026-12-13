@@ -1,0 +1,14 @@
+# Ported from Misfits (https://github.com/Misfit-Sanctuary/nuclear-14) via wild-wanamingo:
+# Resources/Prototypes/Entities/Clothing/Neck/mantles.yml (Misfits' copy of a Space Station 14 file). Only the old wrap,
+# a Ranger loadout option.
+
+- type: entity
+  parent: ClothingNeckBase
+  id: F14ClothingNeckOldMantle
+  name: old wrap
+  description: A tattered fabric wrap, faded over the years. Smells faintly of cigars.
+  components:
+  - type: Sprite
+    sprite: Clothing/Neck/mantles/oldmantle.rsi
+  - type: Clothing
+    sprite: Clothing/Neck/mantles/oldmantle.rsi

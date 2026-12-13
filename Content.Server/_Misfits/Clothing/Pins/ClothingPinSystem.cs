@@ -71,14 +71,17 @@ public sealed partial class ClothingPinSystem : EntitySystem
         }
     }
 
-    public bool TryAttachPin(EntityUid pinUid, ClothingPinComponent pin, Entity<ClothingComponent> clothingEnt, EntityUid user)
+    // WW: quiet skips the popups, for pins put on at spawn
+    public bool TryAttachPin(EntityUid pinUid, ClothingPinComponent pin, Entity<ClothingComponent> clothingEnt, EntityUid user,
+        bool quiet = false)
     {
         if (!TryComp<ClothingComponent>(pinUid, out _))
             return false;
 
         if ((clothingEnt.Comp.Slots & PinSlots) == SlotFlags.NONE)
         {
-            _popup.PopupEntity(Loc.GetString("clothing-pin-attach-fail-slot"), user, user, PopupType.SmallCaution);
+            if (!quiet)
+                _popup.PopupEntity(Loc.GetString("clothing-pin-attach-fail-slot"), user, user, PopupType.SmallCaution);
             return false;
         }
 
@@ -87,7 +90,8 @@ public sealed partial class ClothingPinSystem : EntitySystem
 
         if (!holder.AllowedCategories.Contains(pin.Category))
         {
-            _popup.PopupEntity(Loc.GetString("clothing-pin-attach-fail-category"), user, user, PopupType.SmallCaution);
+            if (!quiet)
+                _popup.PopupEntity(Loc.GetString("clothing-pin-attach-fail-category"), user, user, PopupType.SmallCaution);
             return false;
         }
 
@@ -103,7 +107,8 @@ public sealed partial class ClothingPinSystem : EntitySystem
 
         if (sameCategory >= pin.Limit)
         {
-            _popup.PopupEntity(Loc.GetString("clothing-pin-attach-fail-limit"), user, user, PopupType.SmallCaution);
+            if (!quiet)
+                _popup.PopupEntity(Loc.GetString("clothing-pin-attach-fail-limit"), user, user, PopupType.SmallCaution);
             return false;
         }
 
@@ -111,6 +116,9 @@ public sealed partial class ClothingPinSystem : EntitySystem
             return false;
 
         _item.VisualsChanged(clothingEnt.Owner);
+        if (quiet)
+            return true;
+
         _popup.PopupEntity(Loc.GetString("clothing-pin-attached",
             ("pin", Name(pinUid)),
             ("clothing", Name(clothingEnt.Owner))), user, user);

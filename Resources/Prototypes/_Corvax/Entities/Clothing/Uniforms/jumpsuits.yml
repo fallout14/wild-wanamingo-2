@@ -20,3 +20,17 @@
     sprite: Nuclear14/Clothing/Uniforms/FalloutSuits/NCRmp.rsi
   - type: Clothing
     sprite: Nuclear14/Clothing/Uniforms/FalloutSuits/NCRmp.rsi
+
+# WW (2026-12-13): Ranger loadout uniform from wild-wanamingo (Resources/Prototypes/Corvax/Entities/Clothing/Uniforms/
+# jumpsuits.yml), for the loadout sheet.
+
+- type: entity
+  parent: F14ClothingUniformBase
+  id: F14ClothingUniformJumpsuitRangerRoman
+  name: Tunic of Fire
+  description: A set of clothes consisting of a tunic that once belonged to a legionary, and a white cloth on top, richly decorated with the remains of fabric from the legionary clothing and several gold aureles of legionaries, on the belt is visible a richly decorated harness made of gold
+  components:
+  - type: Sprite
+    sprite: Corvax/Clothing/Uniforms/Jumpsuit/rangeroman.rsi
+  - type: Clothing
+    sprite: Corvax/Clothing/Uniforms/Jumpsuit/rangeroman.rsi

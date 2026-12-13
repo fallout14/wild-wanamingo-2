@@ -47,12 +47,18 @@ public sealed partial class HumanoidProfileEditor
     public void RefreshLoadouts()
     {
         _loadoutWindow?.Dispose();
+        CloseLoadoutSheet(); // WW Change - loadout sheet
     }
 
     private void OpenLoadout(JobPrototype? jobProto, RoleLoadout roleLoadout, RoleLoadoutPrototype roleLoadoutProto)
     {
         _loadoutWindow?.Dispose();
         _loadoutWindow = null;
+
+        // WW Change - a role whose groups are sheet slots opens fallout14-template's loadout sheet instead
+        if (TryOpenLoadoutSheet(jobProto, roleLoadout, roleLoadoutProto))
+            return;
+
         var collection = IoCManager.Instance;
 
         if (collection == null || _playerManager.LocalSession == null || Profile == null)

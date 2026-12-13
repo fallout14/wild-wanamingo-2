@@ -2,6 +2,7 @@
 // Content.Server/_Misfits/FactionRoster/FactionRosterSystem.cs. One rank ladder per faction; the oath, recruit offer
 // window, specialties and multiple tracks are left out.
 using System.Linq;
+using Content.Server._Misfits.NCRRankPin;
 using Content.Server._Misfits.RankTitle;
 using Content.Server.Administration.Logs;
 using Content.Server.Database;
@@ -13,8 +14,6 @@ using Content.Shared._WW.Roles;
 using Content.Shared.Actions;
 using Content.Shared.Database;
 using Content.Shared.GameTicking;
-using Content.Shared.Hands.EntitySystems;
-using Content.Shared.Inventory;
 using Content.Shared.Mind;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Roles;
@@ -44,14 +43,13 @@ public sealed partial class FactionRosterSystem : EntitySystem
     [Dependency] private JobWhitelistManager _whitelist = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private FactionRankSystem _factionRank = default!;
-    [Dependency] private SharedHandsSystem _hands = default!;
-    [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SharedJobSystem _job = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private RankTitleSystem _rankTitle = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private NCRRankPinSpawnSystem _rankPins = default!;
 
     private readonly Dictionary<string, Dictionary<NetUserId, RosterRecord>> _cache = new();
     private readonly HashSet<string> _loading = new();
@@ -372,13 +370,11 @@ public sealed partial class FactionRosterSystem : EntitySystem
         _factionRank.SetOverride(target, progression.ID, next, isCap: !promote, viewerName);
 
         var mob = body!.Value;
-        QueueDel(pin);
+        // The old pin goes now, not queued, so the new one can take its place on the uniform.
+        Del(pin);
         var newPin = Spawn(next, Transform(mob).Coordinates);
-        if (!_inventory.TryEquip(mob, newPin, "neck", silent: true, force: true)
-            && !_hands.TryPickupAnyHand(mob, newPin, checkActionBlocker: false))
-        {
+        if (!_rankPins.PlaceRankPin(mob, newPin))
             _transform.DropNextTo(newPin, mob);
-        }
 
         var title = Comp<RankTitleComponent>(newPin).RankTitle;
         _adminLog.Add(LogType.Action, LogImpact.Medium,

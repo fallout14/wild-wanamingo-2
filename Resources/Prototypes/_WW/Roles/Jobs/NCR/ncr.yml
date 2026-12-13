@@ -39,7 +39,7 @@
 
 - type: startingGear
   id: F14NCRBaseCommanderGear
-  # WW Change - the issue kit is picked on the Loadout tab (_WW/Loadouts/yuma_issue_kits.yml)
+  # WW Change - weapons and supplies are picked on the loadout sheet (_WW/Loadouts/loadout_sheet.yml)
   equipment:
     head: F14ClothingHeadHatNCRBeretOfficer
     back: F14ClothingBackpackNCR
@@ -91,7 +91,7 @@
 
 - type: startingGear
   id: F14NCRPlatoonLeaderGear
-  # WW Change - the issue kit is picked on the Loadout tab (_WW/Loadouts/yuma_issue_kits.yml)
+  # WW Change - weapons and supplies are picked on the loadout sheet (_WW/Loadouts/loadout_sheet.yml)
   equipment:
     head: F14ClothingHeadHatNCRBeretOfficer
     back: F14ClothingBackpackNCR
@@ -134,7 +134,7 @@
 
 - type: startingGear
   id: F14NCRDoctorGear
-  # WW Change - the issue kit is picked on the Loadout tab (_WW/Loadouts/yuma_issue_kits.yml)
+  # WW Change - weapons and supplies are picked on the loadout sheet (_WW/Loadouts/loadout_sheet.yml)
   equipment:
     head: F14ClothingHeadHatNCRBeretOfficer
     jumpsuit: F14ClothingOfficerUniformNCRDesert
@@ -178,7 +178,7 @@
 
 - type: startingGear
   id: F14NCRQuartermasterGear
-  # WW Change - the issue kit is picked on the Loadout tab (_WW/Loadouts/yuma_issue_kits.yml)
+  # WW Change - weapons and supplies are picked on the loadout sheet (_WW/Loadouts/loadout_sheet.yml)
   equipment:
     head: F14ClothingHeadHatNCRBeretOfficer
     back: F14ClothingBackpackNCR
@@ -221,7 +221,7 @@
 
 - type: startingGear
   id: F14NCRSquadLeaderGear
-  # WW Change - the issue kit is picked on the Loadout tab (_WW/Loadouts/yuma_issue_kits.yml)
+  # WW Change - weapons and supplies are picked on the loadout sheet (_WW/Loadouts/loadout_sheet.yml)
   equipment:
     head: F14ClothingHeadHatNCRHelmetMetalDesert
     back: F14ClothingBackpackNCR
@@ -263,12 +263,13 @@
 
 - type: startingGear
   id: F14NCRWeaponSpecialistGear
-  # WW Change - the issue kit is picked on the Loadout tab (_WW/Loadouts/yuma_issue_kits.yml)
+  # WW Change - weapons and supplies are picked on the loadout sheet (_WW/Loadouts/loadout_sheet.yml)
   equipment:
-    head: F14ClothingHeadHatNCRSidecap
+    # The specialist vest and helmet by default; the heavy trooper picks the salvaged T-45 on the loadout sheet.
+    head: F14ClothingHeadHatNCRHelmetMetalDesert
+    outerClothing: F14NCRPouchedCombatArmor
     back: F14ClothingBackpackNCR
     jumpsuit: F14ClothingUniformNCRDesert
-    # No armour or helmet on spawn: each specialist kit carries its own (the heavy trooper's is power armour).
     shoes: F14ClothingBootsLeatherFilled
     belt: F14ClothingBeltNCR
     gloves: F14ClothingHandsGlovesLeather
@@ -304,7 +305,7 @@
 
 - type: startingGear
   id: F14NCRMedicGear
-  # WW Change - the issue kit is picked on the Loadout tab (_WW/Loadouts/yuma_issue_kits.yml)
+  # WW Change - weapons and supplies are picked on the loadout sheet (_WW/Loadouts/loadout_sheet.yml)
   equipment:
     jumpsuit: F14ClothingUniformNCRMedicVariant
     outerClothing: F14ClothingOuterNCRPouchedVestDesert
@@ -346,7 +347,7 @@
 
 - type: startingGear
   id: F14NCRTrooperGear
-  # WW Change - the issue kit is picked on the Loadout tab (_WW/Loadouts/yuma_issue_kits.yml)
+  # WW Change - weapons and supplies are picked on the loadout sheet (_WW/Loadouts/loadout_sheet.yml)
   equipment:
     head: F14ClothingHeadHatNCRHelmetMetalDesert
     back: F14ClothingBackpackNCR
@@ -391,7 +392,7 @@
 
 - type: startingGear
   id: F14NCRGarrisonTrooperGear
-  # WW Change - the issue kit is picked on the Loadout tab (_WW/Loadouts/yuma_issue_kits.yml)
+  # WW Change - weapons and supplies are picked on the loadout sheet (_WW/Loadouts/loadout_sheet.yml)
   equipment:
     head: F14ClothingHeadHatNCRHelmetMetalDesert
     back: F14ClothingBackpackNCR

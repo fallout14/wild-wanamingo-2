@@ -6,8 +6,8 @@ using Robust.Shared.Prototypes;
 namespace Content.Client.Lobby.UI;
 
 // WW Change: the Traits tab is Misfits' talent tree (Content.Client/_Misfits/Lobby/TalentTreeView.cs). Every trait is a
-// node in its category's column, picks draw on one point pool (TraitTree.PointBudget) and a node needs its
-// prerequisite. Wizden's per-category caps (speech traits) still apply.
+// node in its category's column and picks draw on one point pool (TraitTree.PointBudget). Perks have no
+// prerequisites (picked individually, as in fallout14-template). Wizden's per-category caps still apply.
 public sealed partial class HumanoidProfileEditor
 {
     private bool _talentTreeHooked;

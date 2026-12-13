@@ -51,6 +51,14 @@ public sealed partial class LoadoutGroupPrototype : IPrototype, IInheritingProto
     [DataField]
     public bool Hidden;
 
+    // WW Change - fallout14-template's character-sheet loadouts
+    /// <summary>
+    /// The loadout sheet tile this group fills: an inventory slot name, or Primary, Sidearm, Melee or Supplies.
+    /// A role loadout with any such group opens as a sheet instead of the tabbed window.
+    /// </summary>
+    [DataField]
+    public string? SheetSlot;
+
     [AlwaysPushInheritance]
     [DataField(required: true)]
     public List<ProtoId<LoadoutPrototype>> Loadouts = new();

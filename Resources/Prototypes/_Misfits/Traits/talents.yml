@@ -1,12 +1,11 @@
 # Ported from Misfits (https://github.com/Misfit-Sanctuary/nuclear-14): Resources/Prototypes/_Misfits/Traits/talents.yml
-# Changed for Wild Wanamingo: Wizden trait format (cost = points spent from the shared pool, prerequisite + tier for the
-# talent tree, see Content.Shared/_WW/Traits/TraitTree.cs); F14 IDs. Effects: Content.Shared/_WW/Talents/TalentPerkSystem.cs.
+# Changed for Wild Wanamingo: Wizden trait format (cost = points spent from the shared pool, see
+# Content.Shared/_WW/Traits/TraitTree.cs); F14 IDs. Every perk is picked on its own, as in fallout14-template: no
+# prerequisite chain or tiers. Effects: Content.Shared/_WW/Talents/TalentPerkSystem.cs.
 
 - type: traitCategory
   id: F14Perks
   name: trait-category-f14-perks
-
-# Scholar branch: Swift Learner -> Scrounger -> Educated / Junker Finder; Educated -> Nerd Rage! -> Fortune's Favor
 
 - type: trait
   id: F14PerkSwiftLearner
@@ -14,7 +13,6 @@
   description: trait-description-TraitSwiftLearner
   category: F14Perks
   cost: 2
-  tier: 1
   components:
   - type: TraitSwiftLearner
 
@@ -24,8 +22,6 @@
   description: trait-description-TraitScrounger
   category: F14Perks
   cost: 3
-  tier: 2
-  prerequisite: F14PerkSwiftLearner
   components:
   - type: TraitScrounger
 
@@ -35,8 +31,6 @@
   description: trait-description-TraitEducated
   category: F14Perks
   cost: 4
-  tier: 3
-  prerequisite: F14PerkScrounger
   components:
   - type: TraitEducated
 
@@ -46,8 +40,6 @@
   description: trait-description-TraitJunkerFinder
   category: F14Perks
   cost: 3
-  tier: 3
-  prerequisite: F14PerkScrounger
   components:
   - type: TraitJunkerFinder
 
@@ -57,8 +49,6 @@
   description: trait-description-TraitNerdRage
   category: F14Perks
   cost: 5
-  tier: 4
-  prerequisite: F14PerkEducated
   components:
   - type: TraitNerdRage
 
@@ -68,7 +58,5 @@
   description: trait-description-TraitFortunesFavor
   category: F14Perks
   cost: 8
-  tier: 5
-  prerequisite: F14PerkNerdRage
   components:
   - type: TraitFortunesFavor

@@ -70,10 +70,11 @@ public sealed class NcrLoadoutTest : GameTest
             var profile = HumanoidCharacterProfile.RandomWithSpecies("Human");
 
             var specialist = spawning.SpawnPlayerMob(map.GridCoords, WeaponSpecialist, profile, null);
-            Assert.That(Worn(specialist, "outerClothing"), Is.Null, "the weapon specialist spawns in armour");
+            // The specialist vest and helmet by default; the heavy trooper picks power armour on the loadout sheet.
+            Assert.That(Worn(specialist, "outerClothing"), Is.EqualTo("F14NCRPouchedCombatArmor"));
+            Assert.That(Worn(specialist, "head"), Is.EqualTo("F14ClothingHeadHatNCRHelmetMetalDesert"));
             Assert.That(Worn(specialist, "belt"), Is.EqualTo("F14ClothingBeltNCR"));
             Assert.That(Worn(specialist, "gloves"), Is.EqualTo("F14ClothingHandsGlovesLeather"));
-            Assert.That(Worn(specialist, "head"), Is.EqualTo("F14ClothingHeadHatNCRSidecap"));
 
             var doctor = spawning.SpawnPlayerMob(map.GridCoords, Doctor, profile, null);
             Assert.That(Worn(doctor, "mask"), Is.EqualTo("ClothingMaskSterile"));
