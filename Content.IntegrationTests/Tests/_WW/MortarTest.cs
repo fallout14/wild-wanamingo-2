@@ -701,11 +701,13 @@ public sealed class MortarTest
         var map = await pair.CreateTestMap();
 
         var mapSystem = server.System<SharedMapSystem>();
-        var xform = server.System<SharedTransformSystem>();
 
-        var origin = xform.ToMapCoordinates(map.GridCoords).Position;
-        var impact = new EntityCoordinates(mapSystem.GetMap(map.MapId), origin);
-        var beside = new EntityCoordinates(mapSystem.GetMap(map.MapId), origin + new Vector2(1, 0));
+        // Tile centres, with a floor under the neighbour too: a mob at a tile corner overlaps the impact tile, and
+        // one standing in space can take pressure damage inside the three ticks. Either reads as a stray hit.
+        var impactTile = map.Tile.GridIndices;
+        var besideTile = impactTile + new Vector2i(1, 0);
+        var impact = mapSystem.GridTileToLocal(map.Grid, map.Grid, impactTile);
+        var beside = mapSystem.GridTileToLocal(map.Grid, map.Grid, besideTile);
 
         EntityUid shell = default;
         EntityUid hit = default;
@@ -713,6 +715,8 @@ public sealed class MortarTest
 
         await server.WaitPost(() =>
         {
+            mapSystem.SetTile(map.Grid, besideTile, map.Tile.Tile);
+
             hit = entMan.SpawnEntity("MobHuman", impact);
             missed = entMan.SpawnEntity("MobHuman", beside);
             shell = entMan.SpawnEntity("F14MortarShellKinetic", impact);

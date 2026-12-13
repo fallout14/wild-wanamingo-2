@@ -1,3 +1,4 @@
+using System.Numerics; // WW Change - see _originalScales
 using Content.Shared.Chasm;
 using Robust.Client.Animations;
 using Robust.Client.GameObjects;
@@ -18,6 +19,10 @@ public sealed partial class ChasmFallingVisualsSystem : EntitySystem
 
     private const string ChasmFallAnimationKey = "chasm_fall";
 
+    // WW Change - the client's own record of each faller's scale. ChasmFallingComponent.OriginalScale is networked,
+    // and the server (no sprite) sends zero, which can land after init under engine v298's event order.
+    private readonly Dictionary<EntityUid, Vector2> _originalScales = new();
+
     public override void Initialize()
     {
         base.Initialize();
@@ -35,6 +40,7 @@ public sealed partial class ChasmFallingVisualsSystem : EntitySystem
         }
 
         entity.Comp.OriginalScale = sprite.Scale;
+        _originalScales[entity] = sprite.Scale; // WW Change - see _originalScales
 
         if (!_animationPlayerQuery.TryComp(entity, out var player) ||
             _anim.HasRunningAnimation(player, ChasmFallAnimationKey))
@@ -49,10 +55,13 @@ public sealed partial class ChasmFallingVisualsSystem : EntitySystem
     {
         if (!_spriteQuery.TryComp(entity, out var sprite))
         {
+            _originalScales.Remove(entity); // WW Change - see _originalScales
             return;
         }
 
-        _sprite.SetScale((entity, sprite), entity.Comp.OriginalScale);
+        // WW Change - restore the client's recorded scale, not the networked one (see _originalScales)
+        if (_originalScales.Remove(entity, out var original))
+            _sprite.SetScale((entity, sprite), original);
 
         if (!_animationPlayerQuery.TryComp(entity, out var player) ||
             !_anim.HasRunningAnimation(player, ChasmFallAnimationKey))

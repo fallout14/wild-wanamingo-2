@@ -155,8 +155,9 @@ public sealed partial class LoreMasterAudioClientSystem : EntitySystem
                 _audio.PlayGlobal(resource.AudioStream, specifier, parameters);
         }
         // The bytes come from another player's file and the audio loader throws many types on bad data; a broken
-        // file must not break the client's event loop.
-        catch (Exception e) when (e is not OutOfMemoryException)
+        // file must not break the client's event loop. (No OutOfMemoryException filter: the client sandbox forbids
+        // that type, and launcher clients refuse to load an assembly that names it.)
+        catch (Exception e)
         {
             Log.Warning($"Couldn't play admin-uploaded audio: {e.Message}");
         }

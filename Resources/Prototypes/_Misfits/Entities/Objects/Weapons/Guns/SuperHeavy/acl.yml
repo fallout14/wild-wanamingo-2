@@ -207,3 +207,9 @@
           tags:
           - F14AGL
         startingItem: F14WeaponLauncherGrenadeAuto
+  # WW: declare every container the rack fills on spawn, or UninitializedSaveTest flags it.
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+      ballistic-ammo: !type:Container
+      gun_holder: !type:ContainerSlot

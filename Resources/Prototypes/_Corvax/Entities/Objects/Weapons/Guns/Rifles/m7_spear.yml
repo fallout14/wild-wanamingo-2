@@ -173,5 +173,11 @@
       ejectOnInteract: false
       ejectOnUse: false
       disableEject: true
+  # WW: the integral suppressor fills weapon_muzzle on spawn, so it has to be declared with the base rifle's slots.
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
+      weapon_muzzle: !type:ContainerSlot
   - type: StaticPrice
     price: 5000
