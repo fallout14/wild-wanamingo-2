@@ -1,7 +1,7 @@
 # Ported from Misfits (https://github.com/Misfit-Sanctuary/nuclear-14): Resources/Prototypes/_Misfits/Entities/Structures/material_extractor.yml
 
 - type: entity
-  parent: F14MachineWaterTreatmentBroken
+  parent: F14MachineWaterTreatmentBase # WW: base without the water plant repair graph
   id: F14SeismicMaterialExtractor
   name: seismic material extractor
   description: A battered pre-war drill that hammers the ground for usable raw materials. Its racket draws unwanted attention.
@@ -121,7 +121,7 @@
     - Structure
 
 - type: entity
-  parent: F14MachineWaterTreatmentBroken
+  parent: F14MachineWaterTreatmentBase # WW: base without the water plant repair graph
   id: F14SeismicMaterialExtractorBroken
   name: destroyed seismic material extractor
   description: The drill is silent. Its ruined hopper is full of twisted machinery.

@@ -195,6 +195,8 @@ public sealed partial class HumanoidProfileEditor
             if (JobUIComparer.TryCreate(_prototypeManager, null, out var comparer))
                 Array.Sort(jobs, comparer);
 
+            var tierRows = new Dictionary<string, Content.Client._WW.Roles.JobTierRow>(); // WW Change - job tiers
+
             foreach (var job in jobs)
             {
                 var jobContainer = new BoxContainer()
@@ -306,7 +308,16 @@ public sealed partial class HumanoidProfileEditor
                 _jobPriorities.Add((job.ID, selector));
                 jobContainer.AddChild(selector);
                 jobContainer.AddChild(loadoutWindowBtn);
-                category.AddChild(jobContainer);
+                // WW Change - jobs in a tier go in its collapsible row
+                Content.Client._WW.Roles.JobTierRow.ContainerFor(category, tierRows, job.ID, _prototypeManager, _sprite)
+                    .AddChild(jobContainer);
+            }
+
+            // WW Change - open the rows holding a job this character has a priority for
+            foreach (var row in tierRows.Values)
+            {
+                if (Profile != null && row.Tier.Jobs.Any(j => Profile.JobPriorities.GetValueOrDefault(j) != JobPriority.Never))
+                    row.SetOpen(true);
             }
         }
 

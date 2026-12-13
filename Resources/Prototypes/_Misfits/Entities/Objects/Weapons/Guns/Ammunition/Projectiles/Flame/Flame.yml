@@ -1,0 +1,166 @@
+# Ported from Misfits (https://github.com/Misfit-Sanctuary/nuclear-14) via fallout14-template (https://github.com/fallout14/fallout14-template): Resources/Prototypes/_Misfits/Entities/Objects/Weapons/Guns/Ammunition/Projectiles/Flame/Flame.yml
+# Changed for Wild Wanamingo: F14 IDs, and the FollowDistance component is dropped.
+- type: entity
+  name: flamethrower shot
+  id: F14BulletFlame
+  parent: BaseBullet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Misfits/Objects/Weapons/Guns/Ammunition/Projectiles/flamer.rsi
+    scale: 1.0, 1.0
+    layers:
+    - state: flamershot
+      shader: unshaded
+  - type: Fixtures
+    fixtures:
+      projectile:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        hard: false
+        mask:
+        - Impassable
+        - BulletImpassable
+  - type: Ammo
+    muzzleFlash: F14FlamerMuzzleFlashEffect
+  - type: Projectile
+    damage:
+      types:
+        Heat: 30
+    impactEffect: F14BulletFlamerImpactEffect
+    soundHit:
+      path: "/Audio/Weapons/Guns/Hits/energy_meat1.ogg"
+  - type: PointLight
+    enabled: true
+    color: "#ff4300"
+    radius: 2.0
+    energy: 7.0
+  - type: IgniteOnCollide
+    fireStacks: 0.25
+  - type: TimedDespawn
+    lifetime: 1
+
+- type: entity
+  id: F14FlamerMuzzleFlashEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.5
+  - type: Sprite
+    drawdepth: Effects
+    layers:
+    - shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+      sprite: Misfits/Objects/Weapons/Guns/Ammunition/Projectiles/flamer.rsi
+      state: muzzle_flamer
+  - type: EffectVisuals
+  - type: Tag
+    tags:
+      - HideContextMenu
+  - type: AnimationPlayer
+
+- type: entity
+  id: F14BulletFlamerImpactEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.25
+  - type: Sprite
+    drawdepth: Effects
+    layers:
+    - shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+      sprite: Misfits/Objects/Weapons/Guns/Ammunition/Projectiles/flamer.rsi
+      state: impact_flamer
+  - type: EffectVisuals
+  - type: Tag
+    tags:
+      - HideContextMenu
+
+- type: entity
+  name: incinerator explosive
+  id: F14BulletIncinerator
+  parent: F14BaseFireExplosiveProjectile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Misfits/Objects/Weapons/Guns/Ammunition/Projectiles/incinerator.rsi
+    scale: 1.2, 1.2
+    layers:
+    - state: incineratorshot
+      shader: unshaded
+  - type: Fixtures
+    fixtures:
+      projectile:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        hard: false
+        mask:
+        - Impassable
+        - BulletImpassable
+  - type: Ammo
+    muzzleFlash: F14IncineratorMuzzleFlashEffect
+  - type: Projectile
+    impactEffect: F14BulletIncineratorImpactEffect
+    damage:
+      types:
+        Heat: 24
+    soundHit:
+      path: "/Audio/Weapons/Guns/Hits/energy_meat1.ogg"
+  - type: PointLight
+    enabled: true
+    color: "#ff4300"
+    radius: 2.0
+    energy: 7.0
+  - type: IgniteOnCollide
+    fireStacks: 0.25
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    #Misfits Change - use the structural-capable N14 explosion profile.
+    explosionType: F14IncineratorExplosion
+    maxIntensity: 2 # max 30 per tile
+    intensitySlope: 1
+    totalIntensity: 15 # 60 total damage to distribute over tiles
+    maxTileBreak: 0
+  - type: TimedDespawn
+    lifetime: 1
+
+- type: entity
+  id: F14IncineratorMuzzleFlashEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.75
+  - type: Sprite
+    drawdepth: Effects
+    layers:
+    - shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+      sprite: Misfits/Objects/Weapons/Guns/Ammunition/Projectiles/incinerator.rsi
+      state: muzzle_incinerator
+  - type: EffectVisuals
+  - type: Tag
+    tags:
+      - HideContextMenu
+  - type: AnimationPlayer
+
+- type: entity
+  id: F14BulletIncineratorImpactEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.25
+  - type: Sprite
+    drawdepth: Effects
+    layers:
+    - shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+      sprite: Misfits/Objects/Weapons/Guns/Ammunition/Projectiles/incinerator.rsi
+      state: impact_incinerator
+  - type: EffectVisuals
+  - type: Tag
+    tags:
+      - HideContextMenu
+

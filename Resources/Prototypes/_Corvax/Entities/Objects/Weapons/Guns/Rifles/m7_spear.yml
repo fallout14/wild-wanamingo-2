@@ -1,0 +1,177 @@
+# Ported from Corvax (https://github.com/space-syndicate/space-station-14) via fallout14-template (https://github.com/fallout14/fallout14-template): Resources/Prototypes/Corvax/Entities/Objects/Weapons/Guns/Rifles/rifles.yml,
+# Ammunition/Magazines/6-8.yml, Ammunition/Boxes/6-8.yml, Ammunition/Projectiles/6.8.yml, Cartridges/6.8.yml, Corvax/tags.yml
+# Changed for Wild Wanamingo: F14 IDs, WW2's WWScope instead of the Misfits scope, and kept off every loot table, trade
+# list, kit and lathe so it stays close to admin-spawn only. Its 6.8mm ammunition is just as scarce.
+
+- type: Tag
+  id: F14Magazine68Rifle
+
+- type: Tag
+  id: F14Cartridge68Rifle
+
+- type: entity
+  id: F14Bullet68
+  name: bullet (6.8mm)
+  parent: BaseBullet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 26
+
+- type: entity
+  id: F14Cartridge68Rifle
+  name: cartridge (6.8mm)
+  parent: BaseCartridgeLightRifle
+  components:
+  - type: CartridgeAmmo
+    proto: F14Bullet68
+    soundEject:
+      collection: F14RifleCasingEject
+  - type: Tag
+    tags:
+    - Cartridge
+    - F14Cartridge68Rifle
+  - type: EmitSoundOnLand
+    sound:
+      collection: F14RifleCasingEject
+      params:
+        volume: -1
+  - type: EmitSoundOnCollide
+    sound:
+      collection: F14RifleCasingEject
+      params:
+        volume: -1
+
+- type: entity
+  id: F14BaseMagazine68Rifle
+  name: magazine (6.8mm)
+  parent: BaseItem
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+    - F14Magazine68Rifle
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - F14Cartridge68Rifle
+    proto: F14Cartridge68Rifle
+    capacity: 25
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+  - type: Sprite
+    sprite: Misfits/Legacy/Corvax/Objects/Weapons/Guns/Ammunition/Magazines/6.8/m7mag.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+
+- type: entity
+  id: F14Magazine68Rifle
+  name: magazine (6.8mm)
+  parent: F14BaseMagazine68Rifle
+
+- type: entity
+  parent: BaseItem
+  id: F14MagazineBox68
+  name: ammunition box (6.8mm)
+  components:
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - F14Cartridge68Rifle
+    proto: F14Cartridge68Rifle
+    capacity: 75
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+  - type: Sprite
+    sprite: Misfits/Legacy/Corvax/Objects/Weapons/Guns/Ammunition/Boxes/6-8box.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+
+- type: entity
+  name: M7 Spear rifle
+  parent: F14WeaponRifleBase
+  id: F14WeaponRifleM7Spear
+  description: An experimental next-generation rifle developed by the Gun Runners and currently undergoing field testing by NCR special forces such as Rangers and Army irregulars. A rare weapon with even rarer ammunition, an integral suppressor, and optics based on pre-war counterparts.
+  suffix: Admin
+  components:
+  - type: Clothing
+    sprite: Misfits/Legacy/Corvax/Objects/Weapons/Guns/Rifles/m7spear.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: Sprite
+    sprite: Misfits/Legacy/Corvax/Objects/Weapons/Guns/Rifles/m7spear.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Gun
+    minAngle: 24
+    maxAngle: 45
+    angleIncrease: 4
+    angleDecay: 16
+    fireRate: 4
+    projectileSpeed: 40
+    soundGunshot:
+      collection: F14PistolSpyGunshot
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+    - SemiAuto
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: F14Magazine68Rifle
+        insertSound: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/ltrifle_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - F14Magazine68Rifle
+      gun_chamber:
+        name: Chamber
+        startingItem: F14Cartridge68Rifle
+        priority: 1
+        whitelist:
+          tags:
+          - F14Cartridge68Rifle
+  - type: WWScope
+    magnifications: [ 5 ]
+  # WW: integral suppressor (per its description): a locked suppressor in the muzzle slot, part of the sprite.
+  - type: FirearmAttachmentHost
+    showMuzzleVisual: false
+    muzzleSlot:
+      name: Integral suppressor
+      startingItem: F14FirearmSuppressor
+      locked: true
+      insertOnInteract: false
+      ejectOnInteract: false
+      ejectOnUse: false
+      disableEject: true
+  - type: StaticPrice
+    price: 5000

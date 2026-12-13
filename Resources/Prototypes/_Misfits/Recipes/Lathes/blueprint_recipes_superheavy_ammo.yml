@@ -1,0 +1,20 @@
+# Ported from Misfits (https://github.com/Misfit-Sanctuary/nuclear-14) via fallout14-template (https://github.com/fallout14/fallout14-template): Resources/Prototypes/_Misfits/Recipes/Lathes/blueprint_recipes_superheavy_ammo.yml
+# Changed for Wild Wanamingo: only the automatic grenade launcher belt, rechambered from 30mm to 25mm, using
+# `categories` like the other WW2 lathe recipes.
+
+- type: latheCategory
+  id: F14BlueprintSuperHeavyAmmo
+  name: lathe-category-blueprint-superheavy-ammo
+
+# 25mm ammo box for the automatic grenade launcher.
+- type: latheRecipe
+  id: F14BPSuperHeavyAmmo25mmBox
+  result: F14Magazine25mmBelt
+  categories:
+  - F14BlueprintSuperHeavyAmmo
+  completetime: 15
+  applyMaterialDiscount: false
+  materials:
+    Steel: 500
+    F14Iron: 350
+    F14Gunpowder: 400

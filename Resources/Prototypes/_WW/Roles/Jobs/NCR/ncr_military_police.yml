@@ -20,6 +20,11 @@
   - F14NCRSGT
   - F14NCRLT
   special:
+  # WW Change - faction roster (_WW/Roles/faction_rosters.yml)
+  - !type:AddComponentSpecial
+    components:
+      - type: FactionRoster
+        roster: F14NCR
   - !type:AddComponentSpecial
     components:
       - type: NpcFactionMember
@@ -29,6 +34,7 @@
 
 - type: startingGear
   id: F14NCRMPAdministrativeOfficerGear
+  # WW Change - the issue kit is picked on the Loadout tab (_WW/Loadouts/yuma_issue_kits.yml)
   equipment:
     head: F14ClothingHeadHatNCRBeretOfficer
     back: F14ClothingBackpackNCR
@@ -37,7 +43,6 @@
     shoes: F14ClothingBootsCombatFilled
     belt: F14ClothingBeltNCR
     eyes: ClothingEyesGlassesSunglasses
-    pocket1: F14KitNCRMPAdministrativeOfficer
     pocket2: F14WalkieTalkieNCR
     id: F14IDNCRDogtagMPCaptain
   storage:
@@ -65,6 +70,11 @@
   - F14NCR
   - F14NCRSGT
   special:
+  # WW Change - faction roster (_WW/Roles/faction_rosters.yml)
+  - !type:AddComponentSpecial
+    components:
+      - type: FactionRoster
+        roster: F14NCR
   - !type:AddComponentSpecial
     components:
       - type: NpcFactionMember
@@ -74,6 +84,7 @@
 
 - type: startingGear
   id: F14NCRMPNCOGear
+  # WW Change - the issue kit is picked on the Loadout tab (_WW/Loadouts/yuma_issue_kits.yml)
   equipment:
     head: F14ClothingHeadHatNCRMPCap
     back: F14ClothingBackpackNCR
@@ -82,7 +93,6 @@
     shoes: F14ClothingBootsCombatFilled
     belt: F14ClothingBeltNCR
     eyes: ClothingEyesGlassesSunglasses
-    pocket1: F14KitSelectNCRMPNCO
     pocket2: F14WalkieTalkieNCR
     id: F14IDNCRDogtagMPSergeant
   storage:
@@ -115,6 +125,7 @@
 
 - type: startingGear
   id: F14NCRMPEnlistedGear
+  # WW Change - the issue kit is picked on the Loadout tab (_WW/Loadouts/yuma_issue_kits.yml)
   equipment:
     head: F14ClothingHeadHatNCRMPCap
     back: F14ClothingBackpackNCR
@@ -122,7 +133,6 @@
     outerClothing: F14NCRMPRecruitArmor
     shoes: F14ClothingBootsCombatFilled
     belt: F14ClothingBeltNCR
-    pocket1: F14KitSelectNCRMPEnlisted
     id: F14IDNCRDogtagMPRecruit
   storage:
     back:

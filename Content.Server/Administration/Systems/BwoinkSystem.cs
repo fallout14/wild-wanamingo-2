@@ -715,6 +715,14 @@ namespace Content.Server.Administration.Systems
             if (_rateLimit.CountAction(eventArgs.SenderSession, RateLimitKey) != RateLimitStatus.Allowed)
                 return;
 
+            // WW Change - help tickets: open/claim the ticket, drop the message during the post-resolve cooldown
+            if (!message.AdminOnly
+                && !EntityManager.System<Content.Server._Misfits.Administration.HelpTickets.HelpTicketSystem>()
+                    .OnBwoinkMessage(message.UserId, senderSession, senderAHelpAdmin))
+            {
+                return;
+            }
+
             _afkManager.PlayerDidAction(senderSession);
 
             // If it's not an admin / admin chooses to keep the sound and message is not an admin only message, then play it.

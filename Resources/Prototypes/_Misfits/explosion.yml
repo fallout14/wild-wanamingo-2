@@ -123,3 +123,33 @@
   fireColor: "#53FF38"
   texturePath: /Textures/Effects/fire_greyscale.rsi
   fireStates: 3
+
+# Ported from Misfits via fallout14-template: Misfits30mmHE, rechambered to 25mm for Wild Wanamingo.
+# Light blast for the automatic grenade launcher; fills the four tiles around the impact and breaks no floor.
+
+- type: explosion
+  id: F14Ammo25mmHE
+  damagePerIntensity:
+    types:
+      Heat: 7.5
+      Blunt: 7.5
+  tileBreakChance: [0]
+  tileBreakIntensity: [0]
+  tileBreakRerollReduction: 20
+  lightColor: Orange
+  texturePath: /Textures/Effects/fire.rsi
+  fireStates: 3
+
+# Ported from Misfits via fallout14-template: IncineratorExplosion. Small burning blast for the incinerator's shots.
+
+- type: explosion
+  id: F14IncineratorExplosion
+  damagePerIntensity:
+    types:
+      Heat: 16
+  lightColor: Orange
+  texturePath: /Textures/Effects/fire.rsi
+  fireStates: 6
+  fireStacks: 0.25
+  tileBreakChance: [0]
+  tileBreakIntensity: [0]

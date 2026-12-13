@@ -1,0 +1,82 @@
+# Ported from Misfits (https://github.com/Misfit-Sanctuary/nuclear-14) via fallout14-template (https://github.com/fallout14/fallout14-template): Resources/Prototypes/_Misfits/Entities/Structures/manhole_mob_spawner.yml
+# Changed for Wild Wanamingo: standalone base (WW2 has no Misfits ladder entities) and F14 IDs.
+# Hostile mob spawners disguised as manholes. Open = spawning; pry shut with a crowbar to seal it.
+
+- type: entity
+  parent: BaseStructure
+  id: F14ManholeMobSpawnerBase
+  abstract: true
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: Nuclear14/Structures/Misc/laddersms13.rsi
+    state: manhole_open
+    drawdepth: FloorTiles
+    noRot: true
+  - type: Transform
+    anchored: true
+  - type: Physics
+    canCollide: false
+  - type: InteractionOutline
+  - type: Appearance
+  - type: PryUnpowered
+  - type: ManholeSpawner
+    intervalSeconds: 20
+    activationRange: 30
+    maxAliveNearby: 6
+
+- type: entity
+  parent: F14ManholeMobSpawnerBase
+  id: F14ManholeMobSpawner
+  name: manhole
+  suffix: mob spawner (ghouls)
+  description: An unassuming manhole cover. Something hungry stirs deep below...
+  components:
+  - type: ManholeSpawner
+    prototypes:
+    - F14MobGhoulFeral
+    - F14MobGhoulFeralReaver
+    - F14MobGhoulFeralRotter
+
+- type: entity
+  parent: F14ManholeMobSpawnerBase
+  id: F14ManholeMobSpawnerVermin
+  name: sewer grate
+  suffix: mob spawner (vermin)
+  description: A rusted sewer grate. You can hear wet skittering in the pipes below.
+  components:
+  - type: ManholeSpawner
+    prototypes:
+    - F14MobMolerat
+    - F14MobPigrat
+    - F14MobRadroach
+    - F14MobGiantAnt
+
+- type: entity
+  parent: F14ManholeMobSpawnerBase
+  id: F14ManholeMobSpawnerPredator
+  name: storm drain
+  suffix: mob spawner (predators)
+  description: An unmarked storm drain. The air reeks of ozone and wet fur.
+  components:
+  - type: ManholeSpawner
+    prototypes:
+    - F14MobDogFeral
+    - F14MobNightstalker
+    - F14MobRadscorpion
+    - F14MobGeckoFire
+
+- type: entity
+  parent: F14ManholeMobSpawnerBase
+  id: F14ManholeMobSpawnerRobot
+  name: maintenance grate
+  suffix: mob spawner (robots)
+  description: A corroded maintenance grate. A low mechanical whirring echoes up from below.
+  components:
+  - type: ManholeSpawner
+    prototypes:
+    - F14MobRobotProtectronHostile
+    - F14MobRobotSecuritronHostile
+    - F14MobRobotMrHandyClaw
+    - F14MobRobotMrHandySaw

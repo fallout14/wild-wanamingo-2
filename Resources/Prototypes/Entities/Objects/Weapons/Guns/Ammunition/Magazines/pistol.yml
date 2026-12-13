@@ -100,8 +100,8 @@
 - type: entity
   parent: [ BaseItem, BaseSecurityContraband ]
   id: MagazinePistolSubMachineGunTopMounted
-  name: WT550 magazine (.35 auto top-mounted)
-  description: Unconventional 30-round top feeding magazine for the WT550 SMG. Intended to hold general-purpose kinetic ammunition.
+  name: MP7 magazine (.35 auto) # WW Change - MP7 rename
+  description: A 30-round magazine for the MP7. Intended to hold general-purpose kinetic ammunition. # WW Change - MP7 rename
   components:
   - type: Item
     storedRotation: 90
@@ -134,9 +134,9 @@
 - type: entity
   parent: MagazinePistolSubMachineGunTopMounted
   id: MagazinePistolSubMachineGunTopMountedEmpty
-  name: WT550 magazine (.35 auto top-mounted any)
+  name: MP7 magazine (.35 auto any) # WW Change - MP7 rename
   suffix: empty
-  description: Unconventional 30-round top feeding magazine for the WT550 SMG.
+  description: A 30-round magazine for the MP7. # WW Change - MP7 rename
   components:
   - type: BallisticAmmoProvider
     proto: null

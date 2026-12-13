@@ -89,6 +89,10 @@ public sealed partial class LoadoutSystem : EntitySystem
 
     public string GetName(LoadoutPrototype loadout)
     {
+        // WW Change - a loadout's own name wins over its dummy entity's
+        if (loadout.Name is { } name)
+            return Loc.GetString(name);
+
         if (loadout.DummyEntity is not null && ProtoMan.Resolve(loadout.DummyEntity, out var proto))
             return proto.Name;
 

@@ -1,4 +1,4 @@
-# NCR and Ranger loadout choices for Yuma (weapons from the server roster, support gear from Misfits' kits).
+# NCR and Ranger issue kit choices for Yuma, shown on the Loadout tab (_WW/Loadouts/yuma_issue_kits.yml).
 
 f14-kit-ncrweaponspecialist-marksman-name = Designated Marksman
 f14-kit-ncrweaponspecialist-marksman-description = Specialist vest, helmet, battle rifle with a 6x scope and a 9mm pistol.

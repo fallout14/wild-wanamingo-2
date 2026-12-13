@@ -20,6 +20,11 @@
   accessGroups:
   - F14NCRRanger
   special:
+  # WW Change - faction roster (_WW/Roles/faction_rosters.yml)
+  - !type:AddComponentSpecial
+    components:
+      - type: FactionRoster
+        roster: F14NCRRangers
   - !type:AddComponentSpecial
     components:
       - type: NpcFactionMember
@@ -32,6 +37,7 @@
 
 - type: startingGear
   id: F14NCRVeteranRangerGear
+  # WW Change - the issue kit is picked on the Loadout tab (_WW/Loadouts/yuma_issue_kits.yml)
   equipment:
     head: F14ClothingHeadHatRangerHelmetDesert
     back: F14ClothingBackpackMilitary
@@ -48,7 +54,6 @@
     neck: F14ClothingNeckRangerDuster
   storage:
     back:
-    - F14KitSelectRangerVeteran
     - F14IFAKMilitary
     - FlashlightSeclite
     - F14Binoculars
@@ -79,6 +84,7 @@
 
 - type: startingGear
   id: F14NCRRangerGear
+  # WW Change - the issue kit is picked on the Loadout tab (_WW/Loadouts/yuma_issue_kits.yml)
   equipment:
     head: F14ClothingHeadHatNCRPatrolRangerCampaign
     back: F14ClothingBackpackMilitary
@@ -87,7 +93,6 @@
     belt: F14ClothingBeltRevolverdesertfilled
     gloves: F14ClothingHandsGlovesBlackLeather
     pocket1: F14MagazineBox4570
-    pocket2: F14KitRangerPatrol
     eyes: ClothingEyesGlassesSunglasses
     outerClothing: F14ClothingOuterNCRPatrolRangerArmorVariant
     id: F14IDBadgeNCRDesertRangerRecruit

@@ -1,0 +1,55 @@
+# Ported from Misfits (https://github.com/Misfit-Sanctuary/nuclear-14) via fallout14-template (https://github.com/fallout14/fallout14-template): Resources/Prototypes/_Misfits/Entities/Structures/Decoration/gallows.yml
+# Changed for Wild Wanamingo: F14 ID and asset paths; uses Wizden's default unbuckle sound (the template's silence.ogg
+# has no recorded source).
+- type: entity
+  id: F14Gallows
+  parent: BaseStructure
+  name: gallows
+  description: A wooden gallows with a hanging noose. Whoever is strapped in can be sent to meet their maker.
+  components:
+  - type: Sprite
+    noRot: true
+    sprite: Misfits/Structures/Decoration/gallows.rsi
+    offset: "0.0,0.5"
+    state: gallows
+    drawdepth: OverMobs
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.45,0,-0.15"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+  - type: Strap
+    position: Stand
+    buckleOffset: "0.2,0.5"
+    unbuckleDoafterTime: 3
+    buckleSound:
+      path: /Audio/Misfits/Effects/noosed.ogg
+  - type: NoSelfUnbuckle
+  - type: Gallows
+  # Wooden, so it can be smashed.
+  - type: Damageable
+    damageModifierSet: Wood
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank1:
+            min: 2
+            max: 4
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]

@@ -25,6 +25,11 @@
   - F14NCRLT
   - F14NCRCaptain
   special:
+  # WW Change - faction roster (_WW/Roles/faction_rosters.yml)
+  - !type:AddComponentSpecial
+    components:
+      - type: FactionRoster
+        roster: F14NCR
   - !type:AddComponentSpecial
     components:
       - type: NpcFactionMember
@@ -34,6 +39,7 @@
 
 - type: startingGear
   id: F14NCRBaseCommanderGear
+  # WW Change - the issue kit is picked on the Loadout tab (_WW/Loadouts/yuma_issue_kits.yml)
   equipment:
     head: F14ClothingHeadHatNCRBeretOfficer
     back: F14ClothingBackpackNCR
@@ -43,7 +49,6 @@
     belt: F14ClothingBeltRevolver
     gloves: F14ClothingHandsGlovesLeather
     eyes: ClothingEyesGlassesSunglasses
-    pocket1: F14KitNCRBaseCommander
     pocket2: F14WalkieTalkieNCR # WW Change - leaders carry a walkie-talkie instead of an earpiece (batch 5)
     id: F14NCRCommanderPipboy
   storage:
@@ -72,6 +77,11 @@
   - F14NCRMedic
   - F14NCRLT
   special:
+  # WW Change - faction roster (_WW/Roles/faction_rosters.yml)
+  - !type:AddComponentSpecial
+    components:
+      - type: FactionRoster
+        roster: F14NCR
   - !type:AddComponentSpecial
     components:
       - type: NpcFactionMember
@@ -81,6 +91,7 @@
 
 - type: startingGear
   id: F14NCRPlatoonLeaderGear
+  # WW Change - the issue kit is picked on the Loadout tab (_WW/Loadouts/yuma_issue_kits.yml)
   equipment:
     head: F14ClothingHeadHatNCRBeretOfficer
     back: F14ClothingBackpackNCR
@@ -90,7 +101,6 @@
     belt: F14ClothingBeltRevolver
     gloves: F14ClothingHandsGlovesLeather
     eyes: ClothingEyesGlassesSunglasses
-    pocket1: F14KitNCRPlatoonLeader
     pocket2: F14WalkieTalkieNCR # WW Change - leaders carry a walkie-talkie instead of an earpiece (batch 5)
     id: F14IDNCRDogtagOfficer
   storage:
@@ -124,6 +134,7 @@
 
 - type: startingGear
   id: F14NCRDoctorGear
+  # WW Change - the issue kit is picked on the Loadout tab (_WW/Loadouts/yuma_issue_kits.yml)
   equipment:
     head: F14ClothingHeadHatNCRBeretOfficer
     jumpsuit: F14ClothingOfficerUniformNCRDesert
@@ -134,7 +145,6 @@
     gloves: F14ClothingHandsMS13Nitrile
     belt: F14ClothingBeltNCR
     id: F14IDNCRDogtagDoctorSenior
-    pocket2: F14KitNCRDoctor
   storage:
     back:
     - F14IFAKMilitary
@@ -168,6 +178,7 @@
 
 - type: startingGear
   id: F14NCRQuartermasterGear
+  # WW Change - the issue kit is picked on the Loadout tab (_WW/Loadouts/yuma_issue_kits.yml)
   equipment:
     head: F14ClothingHeadHatNCRBeretOfficer
     back: F14ClothingBackpackNCR
@@ -177,7 +188,6 @@
     belt: F14ClothingBeltRevolver
     gloves: F14ClothingHandsGlovesLeather
     eyes: ClothingEyesGlassesSunglasses
-    pocket1: F14KitNCRQuartermaster
     pocket2: F14RadioHandheld # WW Change - MS13 sprite
     id: F14IDNCRDogtagNCRRO
   storage:
@@ -211,6 +221,7 @@
 
 - type: startingGear
   id: F14NCRSquadLeaderGear
+  # WW Change - the issue kit is picked on the Loadout tab (_WW/Loadouts/yuma_issue_kits.yml)
   equipment:
     head: F14ClothingHeadHatNCRHelmetMetalDesert
     back: F14ClothingBackpackNCR
@@ -219,7 +230,6 @@
     shoes: F14ClothingBootsCombatFilled
     belt: F14ClothingBeltRevolver
     outerClothing: F14NCRHeavyCombatArmor
-    pocket1: F14KitNCRSquadLeader
     pocket2: F14WalkieTalkieNCR # WW Change - leaders carry a walkie-talkie instead of an earpiece (batch 5)
     id: F14IDNCRDogtagNCO
   storage:
@@ -253,6 +263,7 @@
 
 - type: startingGear
   id: F14NCRWeaponSpecialistGear
+  # WW Change - the issue kit is picked on the Loadout tab (_WW/Loadouts/yuma_issue_kits.yml)
   equipment:
     head: F14ClothingHeadHatNCRSidecap
     back: F14ClothingBackpackNCR
@@ -261,7 +272,6 @@
     shoes: F14ClothingBootsLeatherFilled
     belt: F14ClothingBeltNCR
     gloves: F14ClothingHandsGlovesLeather
-    pocket1: F14KitSelectNCRWeaponSpecialist
     id: F14IDNCRDogtagWS
   storage:
     back:
@@ -294,6 +304,7 @@
 
 - type: startingGear
   id: F14NCRMedicGear
+  # WW Change - the issue kit is picked on the Loadout tab (_WW/Loadouts/yuma_issue_kits.yml)
   equipment:
     jumpsuit: F14ClothingUniformNCRMedicVariant
     outerClothing: F14ClothingOuterNCRPouchedVestDesert
@@ -304,7 +315,6 @@
     gloves: F14ClothingHandsMS13Nitrile
     belt: F14ClothingBeltRevolver
     id: F14IDNCRDogtagDoctor
-    pocket2: F14KitNCRFieldMedic
   storage:
     back:
     - F14IFAKMilitary
@@ -336,6 +346,7 @@
 
 - type: startingGear
   id: F14NCRTrooperGear
+  # WW Change - the issue kit is picked on the Loadout tab (_WW/Loadouts/yuma_issue_kits.yml)
   equipment:
     head: F14ClothingHeadHatNCRHelmetMetalDesert
     back: F14ClothingBackpackNCR
@@ -344,7 +355,6 @@
     belt: F14ClothingBeltNCR
     gloves: F14ClothingHandsGlovesNCR
     shoes: F14ClothingBootsLeatherFilled
-    pocket1: F14KitNCRTrooper
     pocket2: F14KnifeBayonet
     id: F14IDNCRDogtag
   storage:
@@ -381,6 +391,7 @@
 
 - type: startingGear
   id: F14NCRGarrisonTrooperGear
+  # WW Change - the issue kit is picked on the Loadout tab (_WW/Loadouts/yuma_issue_kits.yml)
   equipment:
     head: F14ClothingHeadHatNCRHelmetMetalDesert
     back: F14ClothingBackpackNCR
@@ -389,7 +400,6 @@
     belt: F14ClothingBeltNCR
     gloves: F14ClothingHandsGlovesNCR
     shoes: F14ClothingBootsLeatherFilled
-    pocket1: F14KitSelectNCRGarrison
     id: F14IDNCRDogtag
   storage:
     back:

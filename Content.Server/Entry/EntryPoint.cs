@@ -97,6 +97,9 @@ namespace Content.Server.Entry
             Dependencies.BuildGraph();
             Dependencies.InjectDependencies(this);
 
+            // WW Change - block oversized NetSerializer length prefixes before any client connects.
+            Content.Server._Misfits.Security.NetSerializerGuard.Apply(_log.GetSawmill("netguard"));
+
             LoadConfigPresets(_cfg, _res, _log.GetSawmill("configpreset"));
 
             var aczProvider = new ContentMagicAczProvider(Dependencies);

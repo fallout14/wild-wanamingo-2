@@ -5,6 +5,9 @@ using Content.Server.GameTicking;
 using Content.Server.Players.PlayTimeTracking;
 using Content.Shared._Misfits.NCRRankPin;
 using Content.Shared.Hands.EntitySystems;
+using Content.Server._WW.Roles; // WW Change - faction ranks
+using Content.Server.Chat.Managers; // WW Change - faction ranks
+using Content.Shared.Inventory; // WW Change - faction ranks
 using Content.Shared.Roles;
 using Robust.Shared.Prototypes;
 
@@ -15,6 +18,9 @@ public sealed partial class NCRRankPinSpawnSystem : EntitySystem
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private PlayTimeTrackingManager _playTime = default!;
     [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private FactionRankSystem _factionRank = default!; // WW Change - faction ranks
+    [Dependency] private InventorySystem _inventory = default!; // WW Change - faction ranks
+    [Dependency] private IChatManager _chat = default!; // WW Change - faction ranks
 
     public override void Initialize() =>
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
@@ -46,23 +52,34 @@ public sealed partial class NCRRankPinSpawnSystem : EntitySystem
 
         var totalSeconds = GetTrackerSeconds(times, progression);
 
-        EntProtoId? pinEntity = null;
-        var bestMin = -1;
-        foreach (var threshold in progression.Thresholds)
+        // WW Change start - faction ranks: leadership's grant or cap and one-at-a-time pins adjust what playtime earned
+        var earned = -1;
+        for (var i = 0; i < progression.Thresholds.Count; i++)
         {
-            if (totalSeconds >= threshold.Min && threshold.Min >= bestMin)
+            if (totalSeconds >= progression.Thresholds[i].Min
+                && (earned < 0 || progression.Thresholds[i].Min >= progression.Thresholds[earned].Min))
             {
-                bestMin = threshold.Min;
-                pinEntity = threshold.Entity;
+                earned = i;
             }
         }
 
-        if (pinEntity == null)
+        var index = _factionRank.PickThreshold(progression, args.Player.UserId, earned, out var full);
+        if (full is { } fullPin && _proto.TryIndex(fullPin, out var fullProto))
+        {
+            _chat.DispatchServerMessage(args.Player,
+                Loc.GetString("faction-rank-pin-full", ("rank", fullProto.Name)));
+        }
+
+        if (index < 0)
             return;
 
-        var pin = Spawn(pinEntity.Value, Transform(args.Mob).Coordinates);
-        if (!_hands.TryPickupAnyHand(args.Mob, pin, checkActionBlocker: false))
+        var pin = Spawn(progression.Thresholds[index].Entity, Transform(args.Mob).Coordinates);
+        if (!_inventory.TryEquip(args.Mob, pin, "neck", silent: true)
+            && !_hands.TryPickupAnyHand(args.Mob, pin, checkActionBlocker: false))
+        {
             QueueDel(pin);
+        }
+        // WW Change end
     }
 
     private int GetTrackerSeconds(Dictionary<string, TimeSpan> times, NCRRankPinProgressionPrototype proto)

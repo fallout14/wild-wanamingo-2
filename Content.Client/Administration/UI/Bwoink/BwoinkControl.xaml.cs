@@ -66,6 +66,7 @@ namespace Content.Client.Administration.UI.Bwoink
                     sb.Append(info.ActiveThisRound ? '⭘' : '·');
 
                 sb.Append(' ');
+                sb.Append(TicketBar.ListMarker(info.SessionId)); // WW Change - help ticket marker
                 if (AHelpHelper.TryGetChannel(info.SessionId, out var panel) && panel.Unread > 0)
                 {
                     if (panel.Unread < 11)
@@ -109,6 +110,11 @@ namespace Content.Client.Administration.UI.Bwoink
                 // Pinned players first
                 if (a.IsPinned != b.IsPinned)
                     return a.IsPinned ? -1 : 1;
+
+                // WW Change - then players with an open help ticket
+                var ticketOrder = TicketBar.CompareOpen(a.SessionId, b.SessionId);
+                if (ticketOrder != 0)
+                    return ticketOrder;
 
                 // Then, any chat with unread messages.
                 var aUnread = ach.Unread > 0;
@@ -197,6 +203,8 @@ namespace Content.Client.Administration.UI.Bwoink
             {
                 uiController.PopOut();
             };
+
+            TicketBar.TicketsChanged += PopulateList; // WW Change - re-sort when tickets change
         }
 
         public void OnBwoink(NetUserId channel)
@@ -280,6 +288,7 @@ namespace Content.Client.Administration.UI.Bwoink
         private void SwitchToChannel(NetUserId? ch)
         {
             UpdateButtons();
+            TicketBar.SetPlayer(ch); // WW Change - help ticket bar
 
             AHelpHelper.HideAllPanels();
             if (ch != null)

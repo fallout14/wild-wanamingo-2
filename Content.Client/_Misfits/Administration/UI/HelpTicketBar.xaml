@@ -1,0 +1,14 @@
+<!-- Ported from Misfits (https://github.com/Misfit-Sanctuary/nuclear-14) via fallout14-template (https://github.com/fallout14/fallout14-template): Content.Client/Administration/UI/Bwoink/BwoinkControl.xaml -->
+<!-- Changed for Wild Wanamingo: the template's ticket sub-bar as a standalone control placed in Wizden's BwoinkControl. -->
+<BoxContainer xmlns="https://spacestation14.io"
+              Orientation="Horizontal"
+              HorizontalExpand="True"
+              Margin="4 2 4 2"
+              SeparationOverride="4">
+    <RichTextLabel Name="StatusLabel" HorizontalExpand="True" VerticalAlignment="Center" />
+    <Button Name="ClaimButton" Text="{Loc 'ticket-system-claim-button'}" StyleClasses="OpenRight" Visible="False" />
+    <Button Name="UnclaimButton" Text="{Loc 'ticket-system-unclaim-button'}" StyleClasses="OpenBoth" Visible="False" />
+    <Button Name="ResolveButton" Text="{Loc 'ticket-system-resolve-button'}" StyleClasses="OpenLeft" Visible="False" />
+    <Button Name="ReopenButton" Text="{Loc 'ticket-system-reopen-button'}" Visible="False" />
+    <Button Name="AuditLogButton" Text="{Loc 'ticket-audit-log-button'}" Margin="8 0 0 0" />
+</BoxContainer>

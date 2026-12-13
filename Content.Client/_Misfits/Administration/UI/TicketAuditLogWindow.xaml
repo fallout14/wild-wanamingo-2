@@ -1,0 +1,61 @@
+<!-- Ported from Misfits (https://github.com/Misfit-Sanctuary/nuclear-14) via fallout14-template (https://github.com/fallout14/fallout14-template): Content.Client/_Misfits/Administration/UI/TicketAuditLogWindow.xaml -->
+<!-- Changed for Wild Wanamingo: only the Events and Statistics tabs; the admin-log tabs are left out. -->
+<DefaultWindow
+    xmlns="https://spacestation14.io"
+    Title="{Loc 'ticket-audit-log-window-title'}"
+    MinWidth="900"
+    MinHeight="550">
+    <BoxContainer Orientation="Vertical" VerticalExpand="True" Margin="4">
+        <PanelContainer StyleClasses="BackgroundDark" Margin="0 0 0 8">
+            <BoxContainer Orientation="Vertical" Margin="4">
+                <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="0 0 0 4">
+                    <Label Text="{Loc 'ticket-audit-filter-player-label'}" MinWidth="100" Margin="0 0 4 0" />
+                    <LineEdit Name="PlayerFilterEdit" HorizontalExpand="True" Margin="0 0 8 0"
+                              PlaceHolder="{Loc 'ticket-audit-filter-player-placeholder'}" />
+                    <Label Text="{Loc 'ticket-audit-filter-admin-label'}" MinWidth="80" Margin="0 0 4 0" />
+                    <LineEdit Name="AdminFilterEdit" HorizontalExpand="True"
+                              PlaceHolder="{Loc 'ticket-audit-filter-admin-placeholder'}" />
+                </BoxContainer>
+                <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="0 0 0 4">
+                    <Label Text="{Loc 'ticket-audit-filter-date-from'}" MinWidth="100" Margin="0 0 4 0" />
+                    <LineEdit Name="StartDateEdit" HorizontalExpand="True" Margin="0 0 8 0"
+                              PlaceHolder="{Loc 'ticket-audit-filter-date-placeholder'}" />
+                    <Label Text="{Loc 'ticket-audit-filter-date-to'}" MinWidth="80" Margin="0 0 4 0" />
+                    <LineEdit Name="EndDateEdit" HorizontalExpand="True"
+                              PlaceHolder="{Loc 'ticket-audit-filter-date-placeholder'}" />
+                </BoxContainer>
+                <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                    <Button Name="ThisMonthButton" Text="{Loc 'ticket-audit-filter-month-this'}" Margin="0 0 4 0" />
+                    <Button Name="LastMonthButton" Text="{Loc 'ticket-audit-filter-month-last'}" Margin="0 0 4 0" />
+                    <Button Name="TwoMonthsAgoButton" Text="{Loc 'ticket-audit-filter-month-two-ago'}" />
+                    <Control HorizontalExpand="True" />
+                    <Button Name="FilterButton" Text="{Loc 'ticket-audit-filter-search'}" Margin="0 0 4 0" />
+                    <Button Name="ClearFilterButton" Text="{Loc 'ticket-audit-filter-clear'}" />
+                </BoxContainer>
+            </BoxContainer>
+        </PanelContainer>
+        <TabContainer Name="AuditTabs" VerticalExpand="True" HorizontalExpand="True">
+            <BoxContainer Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True">
+                <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="0 0 0 2">
+                    <Label Text="{Loc 'ticket-audit-header-time'}" MinWidth="140" />
+                    <Label Text="{Loc 'ticket-audit-header-id'}" MinWidth="60" />
+                    <Label Text="{Loc 'ticket-audit-header-event'}" MinWidth="120" />
+                    <Label Text="{Loc 'ticket-audit-header-player'}" MinWidth="180" />
+                    <Label Text="{Loc 'ticket-audit-header-admin'}" MinWidth="160" />
+                </BoxContainer>
+                <ScrollContainer VerticalExpand="True" HorizontalExpand="True">
+                    <BoxContainer Name="EventList" Orientation="Vertical" HorizontalExpand="True" />
+                </ScrollContainer>
+                <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="0 4 0 0">
+                    <Button Name="PrevPageButton" Text="{Loc 'ticket-audit-pagination-prev'}" Disabled="True" />
+                    <Label Name="PageLabel" HorizontalExpand="True" Align="Center"
+                           Text="{Loc 'ticket-audit-pagination-placeholder'}" />
+                    <Button Name="NextPageButton" Text="{Loc 'ticket-audit-pagination-next'}" Disabled="True" />
+                </BoxContainer>
+            </BoxContainer>
+            <ScrollContainer VerticalExpand="True" HorizontalExpand="True" Margin="4">
+                <BoxContainer Name="StatsList" Orientation="Vertical" HorizontalExpand="True" />
+            </ScrollContainer>
+        </TabContainer>
+    </BoxContainer>
+</DefaultWindow>

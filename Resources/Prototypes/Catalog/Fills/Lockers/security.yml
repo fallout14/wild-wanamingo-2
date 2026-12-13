@@ -307,9 +307,9 @@
 
 - type: entity
   id: GunSafeSubMachineGunWt550
-  suffix: Wt550
+  suffix: MP7 # WW Change - MP7 rename
   parent: [GunSafeBaseSecure, BaseSecurityContraband]
-  name: wt550 safe
+  name: MP7 safe # WW Change - MP7 rename
   components:
   - type: EntityTableContainerFill
     containers:

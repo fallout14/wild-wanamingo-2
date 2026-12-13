@@ -1,0 +1,98 @@
+# Ported from Misfits (https://github.com/Misfit-Sanctuary/nuclear-14) via fallout14-template (https://github.com/fallout14/fallout14-template): Resources/Prototypes/_Nuclear14/Entities/Markers/Spawners/latejoin.yml
+# Mapper-only paired walk-over warpers. A row can contain several copies of the same endpoint: every AtoB targets a
+# BtoA, never another AtoB (likewise C/D, F/G and J/H). With several opposite endpoints, travel picks one of them.
+# Endpoints may sit on different maps. New pairs only need two prototypes named F14WarperPoint<X>to<Y> / <Y>to<X>.
+
+- type: entity
+  id: F14WarperPointBase
+  abstract: true
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    drawdepth: FloorObjects
+    sprite: Nuclear14/Structures/Walls/nc14/matrix.rsi
+    state: matrix
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      warp-trigger:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        hard: false
+        mask:
+        - MobMask
+        layer:
+        - Impassable
+  - type: StepTrigger
+    stepOn: true
+    requiredTriggeredSpeed: 0
+    intersectRatio: 0.2
+
+- type: entity
+  parent: F14WarperPointBase
+  id: F14WarperPointAtoB
+  name: warper point A to B
+  suffix: walk-over warp to B
+  components:
+  - type: AutoWarper
+
+- type: entity
+  parent: F14WarperPointBase
+  id: F14WarperPointBtoA
+  name: warper point B to A
+  suffix: walk-over warp to A
+  components:
+  - type: AutoWarper
+
+- type: entity
+  parent: F14WarperPointBase
+  id: F14WarperPointCtoD
+  name: warper point C to D
+  suffix: walk-over warp to D
+  components:
+  - type: AutoWarper
+
+- type: entity
+  parent: F14WarperPointBase
+  id: F14WarperPointDtoC
+  name: warper point D to C
+  suffix: walk-over warp to C
+  components:
+  - type: AutoWarper
+
+- type: entity
+  parent: F14WarperPointBase
+  id: F14WarperPointFtoG
+  name: warper point F to G
+  suffix: walk-over warp to G
+  components:
+  - type: AutoWarper
+
+- type: entity
+  parent: F14WarperPointBase
+  id: F14WarperPointGtoF
+  name: warper point G to F
+  suffix: walk-over warp to F
+  components:
+  - type: AutoWarper
+
+- type: entity
+  parent: F14WarperPointBase
+  id: F14WarperPointJtoH
+  name: warper point J to H
+  suffix: walk-over warp to H
+  components:
+  - type: AutoWarper
+
+- type: entity
+  parent: F14WarperPointBase
+  id: F14WarperPointHtoJ
+  name: warper point H to J
+  suffix: walk-over warp to J
+  components:
+  - type: AutoWarper

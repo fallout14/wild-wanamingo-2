@@ -299,6 +299,8 @@ namespace Content.Server.Database
 
             ModelBan.OnModelCreating(modelBuilder);
             ModelCustomVoteLog.OnModelCreating(modelBuilder);
+            ModelHelpTicket.OnModelCreating(modelBuilder); // WW Change - help ticket audit log, see _Misfits/Model.HelpTicket.cs
+            ModelFactionRank.OnModelCreating(modelBuilder); // WW Change - faction rank overrides, see _WW/Model.FactionRank.cs
         }
 
         public virtual IQueryable<AdminLog> SearchLogs(IQueryable<AdminLog> query, string searchText)

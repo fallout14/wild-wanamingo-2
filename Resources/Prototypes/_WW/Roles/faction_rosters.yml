@@ -1,0 +1,37 @@
+# Faction rosters (fallout14-template's FactionRoster, rebuilt). Leadership jobs get the action through an
+# AddComponentSpecial FactionRoster on the job. Someone on a rank manages the ranks below it; command manages all.
+# Legion and Brotherhood have no whitelisted jobs below their leader, so they have no roster yet.
+
+- type: entity
+  id: F14ActionOpenFactionRoster
+  name: Faction roster
+  description: See your faction's members, recruit nearby players, and promote or demote your people.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    icon: { sprite: /Textures/Misfits/Legacy/Corvax/Interface/Misc/job_icons.rsi, state: ncrLeader }
+    checkCanInteract: false
+  - type: InstantAction
+    event: !type:OpenFactionRosterActionEvent
+
+- type: factionRoster
+  id: F14NCR
+  name: faction-roster-name-ncr
+  department: F14NCR
+  ranks:
+  - F14NCRMPEnlisted
+  - F14NCRMPNCO
+  - F14NCRMPAdministrativeOfficer
+  command:
+  - F14NCRBaseCommander
+  pinManagers:
+  - F14NCRBaseCommander
+  - F14NCRPlatoonLeader
+
+- type: factionRoster
+  id: F14NCRRangers
+  name: faction-roster-name-rangers
+  department: F14NCRRangers
+  ranks:
+  - F14NCRRanger
+  - F14NCRVeteranRanger

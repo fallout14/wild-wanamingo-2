@@ -28,6 +28,13 @@ public sealed partial class LoadoutPrototype : IPrototype, IEquipmentLoadout
     [DataField]
     public EntProtoId? DummyEntity;
 
+    // WW Change - issue kits hold many items, so they need a name of their own (the dummy entity still gives the icon)
+    /// <summary>
+    /// Shown instead of the dummy entity's name when set.
+    /// </summary>
+    [DataField]
+    public LocId? Name;
+
     [DataField]
     public ProtoId<StartingGearPrototype>? StartingGear;
 

@@ -1,0 +1,34 @@
+# Ranks for factions without rank pins (fallout14-template's job rank blocks, rebuilt). Stamped on the ID at spawn;
+# whoever carries that ID gets the prefix in chat and radio. Prefixes follow fallout14-template where it has the job.
+
+- type: factionJobRanks
+  id: F14NCRRangers
+  ranks:
+    F14NCRVeteranRanger: { name: Veteran Ranger, prefix: Vet. Rgr. }
+    F14NCRRanger: { name: Patrol Ranger, prefix: Rgr. }
+
+- type: factionJobRanks
+  id: F14CaesarLegion
+  ranks:
+    F14CaesarLegionCenturion: { name: Centurion, prefix: Cent. }
+    F14CaesarLegionVexillarius: { name: Vexillarius, prefix: Vex. }
+    F14CaesarLegionDecanus: { name: Decanus, prefix: Dec. }
+    F14CaesarLegionVeteranLegionary: { name: Veteran Legionary, prefix: Vet. Leg. }
+    F14CaesarLegionPrimeLegionary: { name: Prime Legionary, prefix: Pr. Leg. }
+    F14CaesarLegionRecruitLegionary: { name: Recruit Legionary, prefix: Leg. }
+    F14CaesarLegionExplorer: { name: Explorer, prefix: Expl. }
+    F14CaesarLegionHoundmaster: { name: Houndmaster, prefix: Hndm. }
+    F14CaesarLegionForgemaster: { name: Forgemaster, prefix: Frgm. }
+    F14CaesarLegionAuxilia: { name: Auxilia, prefix: Aux. }
+
+- type: factionJobRanks
+  id: F14BrotherhoodOfSteel
+  ranks:
+    F14BoSElder: { name: Elder, prefix: Eld. }
+    F14BoSHeadPaladin: { name: Head Paladin, prefix: Hd. Pal. }
+    F14BoSHeadKnight: { name: Head Knight, prefix: Hd. Kn. }
+    F14BoSHeadScribe: { name: Head Scribe, prefix: Hd. Scr. }
+    F14BoSPaladin: { name: Paladin, prefix: Pal. }
+    F14BoSKnight: { name: Knight, prefix: Kn. }
+    F14BoSScribe: { name: Scribe, prefix: Scr. }
+    F14BoSInitiate: { name: Initiate, prefix: Init. }

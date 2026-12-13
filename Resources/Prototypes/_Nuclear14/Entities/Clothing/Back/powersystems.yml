@@ -24,3 +24,52 @@
     coefficient: 0.75
   - type: FireProtection
     reduction: 0.1
+
+# WW: combustion engine power system from fallout14-template (Resources/Prototypes/_Nuclear14/Entities/Clothing/Back/powersystems.yml)
+- type: entity
+  parent: F14ClothingPowerSystemsBack
+  id: F14CombustionEnginePowerSystemsBack
+  name: combustion engine
+  description: A jury-rigged combustion generator bolted where a fusion core once sat. Burns welding fuel to drive a hydraulic pump, pressurizing lines that run to piston actuators at each joint. Heavy, loud, and hot, but it keeps the suit moving when supply lines run dry. Internal tank holds 300 units of welding fuel.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Nuclear14/Structures/Power/power.rsi
+    state: diesel-off
+    layers:
+    - state: diesel-off
+      map: [ "enum.CombustionEngineVisualLayers.Body" ]
+  - type: Clothing
+    equipSound: /Audio/Mecha/mechmove03.ogg
+    unequipSound: /Audio/Mecha/mechmove03.ogg
+    sprite: Nuclear14/Structures/Power/power.rsi
+    slots:
+    - back
+  - type: Solution
+    id: fuel
+    solution:
+      maxVol: 300
+      reagents:
+      - ReagentId: WeldingFuel
+        Quantity: 300
+  - type: RefillableSolution
+    solution: fuel
+  - type: AmbientSound
+    sound: /Audio/Misfits/N14/Machines/gennie.ogg
+    range: 3
+    volume: -8
+    enabled: false
+  - type: ExaminableSolution
+    solution: fuel
+    heldOnly: false
+  - type: CombustionEngine
+    fuelSolution: fuel
+    fuelReagent: WeldingFuel
+    fuelUsePerSecond: 0.15
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CombustionEngineVisuals.Running:
+        Body:
+          True: { state: diesel-on }
+          False: { state: diesel-off }

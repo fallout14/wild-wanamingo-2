@@ -1,0 +1,45 @@
+# Ported from Misfits (https://github.com/Misfit-Sanctuary/nuclear-14) via fallout14-template (https://github.com/fallout14/fallout14-template): Resources/Prototypes/_Misfits/Entities/Clothing/OuterClothing/suicide_vest.yml
+# Changed for Wild Wanamingo: F14 IDs; GibOnTrigger targets the wearer explicitly, as Wizden's trigger rework needs.
+- type: entity
+  parent: ClothingOuterBase
+  id: F14SuicideVest
+  name: suicide vest
+  description: A crude vest packed with explosives.
+  components:
+  - type: Sprite
+    sprite: Misfits/Clothing/OuterClothing/suicide_vest.rsi
+    state: icon
+    layers:
+    - state: icon
+      map: ["base"]
+  - type: Clothing
+    sprite: Misfits/Clothing/OuterClothing/suicide_vest.rsi
+  - type: SuicideVest
+    delay: 4
+    delayOptions:
+    - 4
+    - 10
+    - 15
+    minDelay: 4
+    detonateSound:
+      path: /Audio/Misfits/IED/detonate.ogg
+  - type: DeviceLinkSink
+    ports:
+    - Trigger
+  - type: Explosive
+    explosionType: Default
+    totalIntensity: 550
+    intensitySlope: 4
+    maxIntensity: 40
+    canCreateVacuum: false
+  - type: ExplodeOnTrigger
+  - type: GibOnTrigger
+    targetUser: true
+    deleteItems: true # your gear used to survive blowing yourself up
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.Trigger.TriggerVisuals.VisualState:
+        base:
+          Primed: { state: primed }
+          Unprimed: { state: icon }

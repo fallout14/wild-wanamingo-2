@@ -1,12 +1,12 @@
 # Ported from Nuclear 14 (https://github.com/Vault-Overseers/nuclear-14) via Misfits (https://github.com/Misfit-Sanctuary/nuclear-14):
 # Resources/Prototypes/_Nuclear14/Entities/Structures/Machines/misc_machines.yml
 
+# WW: shared body for the water plant and the seismic extractors, without the repair graph, so extractors
+# can't be fixed into water plants (fallout14-template).
 - type: entity
+  abstract: true
   parent: BaseStructure
-  id: F14MachineWaterTreatmentBroken
-  name: water treatment works
-  description: A broken all in one water treatment machine.
-  suffix: broken
+  id: F14MachineWaterTreatmentBase
   components:
   - type: Sprite
     sprite: Nuclear14/Structures/Machines/water_treatment.rsi
@@ -36,6 +36,19 @@
         - MachineMask
         layer:
         - MachineLayer
+
+# WW: a broken machine can be repaired into a working one (fallout14-template).
+- type: entity
+  parent: F14MachineWaterTreatmentBase
+  id: F14MachineWaterTreatmentBroken
+  name: water treatment works
+  description: A broken all in one water treatment machine.
+  suffix: broken
+  components:
+  - type: Construction
+    graph: F14WaterTreatment
+    node: broken
+    deconstructionTarget: null
 
 - type: entity
   parent: F14MachineWaterTreatmentBroken
@@ -70,9 +83,16 @@
   - type: DrainableSolution
     solution: well
   - type: ReagentTank
-  - type: NamedSolutionRegeneration
+  # WW: only treats water while powered (fallout14-template); it used to make water for free
+  - type: Construction
+    graph: F14WaterTreatment
+    node: working
+    deconstructionTarget: null
+  - type: ApcPowerReceiver
+    powerLoad: 1500
+  - type: ExtensionCableReceiver
+  - type: WaterPurifier
     solution: well
-    generated:
-      reagents:
-      - ReagentId: Water
-        Quantity: 1
+    reagent: Water
+    amount: 1
+    interval: 1

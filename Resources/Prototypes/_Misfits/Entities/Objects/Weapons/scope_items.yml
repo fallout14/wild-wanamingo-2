@@ -158,3 +158,33 @@
     magnifications: [ 1.5 ]
   - type: StaticPrice
     price: 60
+
+# Ported from Misfits via fallout14-template: N14LaserRangefinder.
+# Changed for Wild Wanamingo: looks far the same way as WW2's binoculars (wield and aim) instead of the Misfits scope.
+# Steady it on a spot to log that spot's coordinates, so a mortar crew knows what to dial in.
+- type: entity
+  parent: BaseItem
+  id: F14LaserRangefinder
+  name: laser rangefinder
+  description: A pre-war laser rangefinder. Steady it on a spot to log its coordinates, then dial those into a mortar.
+  components:
+  - type: Sprite
+    sprite: Misfits/Objects/Devices/binoculars.rsi
+    state: binoculars_civ
+  - type: Item
+    size: Small
+    heldPrefix: binoculars
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - Belt
+    - suitstorage
+  - type: Wieldable
+    wieldedInhandPrefix: binoculars
+  - type: CursorOffsetRequiresWield
+  - type: EyeCursorOffset
+    maxOffset: 10
+    pvsIncrease: 0.4
+  - type: LaserRangefinder
+  - type: StaticPrice
+    price: 150

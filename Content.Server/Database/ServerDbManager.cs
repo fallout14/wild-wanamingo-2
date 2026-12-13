@@ -26,7 +26,7 @@ using MSLogLevel = Microsoft.Extensions.Logging.LogLevel;
 
 namespace Content.Server.Database
 {
-    public interface IServerDbManager
+    public partial interface IServerDbManager // WW Change - partial, for _Misfits/ServerDbManager.HelpTickets.cs
     {
         void Init();
 

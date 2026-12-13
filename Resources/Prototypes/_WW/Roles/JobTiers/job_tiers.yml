@@ -1,0 +1,51 @@
+# Collapsible rows in the lobby and late-join job lists (fallout14-template's JobTier, rebuilt). Looks only.
+
+- type: jobTier
+  id: F14TierNCRCommand
+  name: job-tier-ncr-command
+  jobs: [ F14NCRBaseCommander, F14NCRPlatoonLeader, F14NCRSquadLeader ]
+
+- type: jobTier
+  id: F14TierNCRSupport
+  name: job-tier-ncr-support
+  jobs: [ F14NCRDoctor, F14NCRMedic, F14NCRQuartermaster ]
+
+- type: jobTier
+  id: F14TierNCREnlisted
+  name: job-tier-ncr-enlisted
+  jobs: [ F14NCRWeaponSpecialist, F14NCRTrooper, F14NCRGarrisonTrooper ]
+
+- type: jobTier
+  id: F14TierNCRMilitaryPolice
+  name: job-tier-ncr-military-police
+  jobs: [ F14NCRMPAdministrativeOfficer, F14NCRMPNCO, F14NCRMPEnlisted ]
+
+- type: jobTier
+  id: F14TierLegionCommand
+  name: job-tier-legion-command
+  jobs: [ F14CaesarLegionCenturion, F14CaesarLegionVexillarius, F14CaesarLegionDecanus ]
+
+- type: jobTier
+  id: F14TierLegionLegionaries
+  name: job-tier-legion-legionaries
+  jobs: [ F14CaesarLegionVeteranLegionary, F14CaesarLegionPrimeLegionary, F14CaesarLegionRecruitLegionary ]
+
+- type: jobTier
+  id: F14TierLegionAuxilia
+  name: job-tier-legion-auxilia
+  jobs:
+  - F14CaesarLegionExplorer
+  - F14CaesarLegionHoundmaster
+  - F14CaesarLegionForgemaster
+  - F14CaesarLegionAuxilia
+  - F14CaesarLegionSlave
+
+- type: jobTier
+  id: F14TierBoSLeadership
+  name: job-tier-bos-leadership
+  jobs: [ F14BoSElder, F14BoSHeadPaladin, F14BoSHeadKnight, F14BoSHeadScribe ]
+
+- type: jobTier
+  id: F14TierBoSMembers
+  name: job-tier-bos-members
+  jobs: [ F14BoSPaladin, F14BoSKnight, F14BoSScribe, F14BoSInitiate ]

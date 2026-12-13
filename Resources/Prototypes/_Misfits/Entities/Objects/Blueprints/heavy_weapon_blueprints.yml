@@ -1,0 +1,44 @@
+# Ported from Misfits (https://github.com/Misfit-Sanctuary/nuclear-14) via fallout14-template (https://github.com/fallout14/fallout14-template): Resources/Prototypes/_Misfits/Entities/Objects/Blueprints/blueprints.yml
+# Changed for Wild Wanamingo: uses Wizden's Blueprint `providedRecipes` field.
+
+- type: entity
+  parent: F14BlueprintBase
+  id: F14BlueprintNCRMortarOrdnance
+  name: NCR mortar ordnance manual
+  description: Quartermaster paperwork for the M29 80mm mortar. Covers high-explosive, fragmentation, incendiary, smoke, illumination and kinetic rounds.
+  components:
+  - type: Blueprint
+    providedRecipes:
+    - F14BPNCRMortarShellHE
+    - F14BPNCRMortarShellFrag
+    - F14BPNCRMortarShellIncendiary
+    - F14BPNCRMortarShellSmoke
+    - F14BPNCRMortarShellIllumination
+    - F14BPNCRMortarShellKinetic
+
+- type: entity
+  parent: F14BlueprintBase
+  id: F14BlueprintLegionMortarOrdnance
+  name: Legion mortar munitions codex
+  description: Mortar loads scratched onto hide by Legion armorsmiths. High-explosive, fragmentation, incendiary, smoke, illumination and kinetic rounds.
+  components:
+  - type: Blueprint
+    providedRecipes:
+    - F14BPLegionMortarShellHE
+    - F14BPLegionMortarShellFrag
+    - F14BPLegionMortarShellIncendiary
+    - F14BPLegionMortarShellSmoke
+    - F14BPLegionMortarShellIllumination
+    - F14BPLegionMortarShellKinetic
+
+# Ported from Misfits via fallout14-template: _Misfits/Entities/Objects/Blueprints/superheavy_ammo_blueprints.yml,
+# rechambered from 30mm to 25mm for Wild Wanamingo.
+- type: entity
+  parent: F14BlueprintBase
+  id: F14BlueprintSuperHeavyAmmo25mmBox
+  name: super-heavy 25mm box plans
+  description: Fusing and boxing plans for 25mm high-explosive grenades, drawn for the ammunition box that feeds the automatic grenade launcher.
+  components:
+  - type: Blueprint
+    providedRecipes:
+    - F14BPSuperHeavyAmmo25mmBox

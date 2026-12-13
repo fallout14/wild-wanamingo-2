@@ -1,0 +1,83 @@
+# Ported from Misfits (https://github.com/Misfit-Sanctuary/nuclear-14) via fallout14-template (https://github.com/fallout14/fallout14-template): Resources/Prototypes/_Misfits/FactionMotd/faction_motd.yml
+# Rewritten for Wild Wanamingo's Yuma factions.
+# Each factionMotd is one faction whose leadership can post a message of the day with /factionmotd.
+# Members see it when they spawn in and can reopen it with /factionmotd.
+#   departments   - every job in these departments is a member
+#   jobs          - extra member jobs outside those departments
+#   excludedJobs  - jobs in those departments that are NOT members (slaves)
+#   leadership    - jobs that may write the MOTD (always members)
+# Wastelanders are in no faction and get no MOTD.
+
+- type: factionMotd
+  id: F14NCR
+  name: department-NCR
+  color: "#c9a86b"
+  departments:
+  - F14NCR
+  leadership:
+  - F14NCRBaseCommander
+  - F14NCRPlatoonLeader
+  - F14NCRMPAdministrativeOfficer
+
+- type: factionMotd
+  id: F14NCRRangers
+  name: department-NCRRangers
+  color: "#8a6d3b"
+  departments:
+  - F14NCRRangers
+  leadership:
+  - F14NCRVeteranRanger
+
+- type: factionMotd
+  id: F14CaesarLegion
+  name: department-CaesarLegion
+  color: "#a32020"
+  departments:
+  - F14CaesarLegion
+  excludedJobs:
+  - F14CaesarLegionSlave
+  leadership:
+  - F14CaesarLegionCenturion
+  - F14CaesarLegionVexillarius
+
+- type: factionMotd
+  id: F14BrotherhoodOfSteel
+  name: department-BrotherhoodOfSteel
+  color: "#3d5a80"
+  departments:
+  - F14BrotherhoodOfSteel
+  leadership:
+  - F14BoSElder
+  - F14BoSHeadPaladin
+  - F14BoSHeadKnight
+  - F14BoSHeadScribe
+
+- type: factionMotd
+  id: F14Townsfolk
+  name: department-Townsfolk
+  color: "#5c733a"
+  departments:
+  - F14Townsfolk
+  leadership:
+  - F14TownMayor
+  - F14TownSheriff
+
+- type: factionMotd
+  id: F14Tribe
+  name: department-Tribe
+  color: "#7b5e3b"
+  departments:
+  - F14Tribe
+  leadership:
+  - F14WillowersChieftain
+  - F14WillowersShaman
+
+- type: factionMotd
+  id: F14FollowersOfTheApocalypse
+  name: department-FollowersOfTheApocalypse
+  color: "#6c8ebf"
+  departments:
+  - F14FollowersOfTheApocalypse
+  leadership:
+  - F14FollowersDirector
+  - F14FollowersHead

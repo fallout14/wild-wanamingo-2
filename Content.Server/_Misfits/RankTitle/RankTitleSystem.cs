@@ -92,7 +92,7 @@ public sealed partial class RankTitleSystem : EntitySystem
         }
     }
 
-    private bool TryGetRankPin(EntityUid wearer, out EntityUid rankPin)
+    public bool TryGetRankPin(EntityUid wearer, out EntityUid rankPin) // WW Change - public for faction rank prefixes
     {
         rankPin = default;
 

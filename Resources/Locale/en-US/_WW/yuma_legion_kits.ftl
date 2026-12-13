@@ -1,4 +1,4 @@
-# Caesar's Legion loadout choices for Yuma (weapons from the server roster, support gear from Misfits' kits).
+# Caesar's Legion issue kit choices for Yuma, shown on the Loadout tab (_WW/Loadouts/yuma_issue_kits.yml).
 
 f14-kit-legioncenturion-sledge-name = Super Sledge
 f14-kit-legioncenturion-sledge-description = Ripper, four dynamite and a super sledgehammer.

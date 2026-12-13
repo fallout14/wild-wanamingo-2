@@ -19,8 +19,8 @@
 - type: entity
   parent: F14ClothingOuterPowerArmorT45
   id: F14NCRHeavyTrooperLeadPowerArmorT51
-  name: NCR Heavy Trooper Lead T-51 Power Armor
-  description: A functioning T-51 power armor suit reserved for NCR heavy trooper leadership, built on the full T-45 armor baseline.
+  name: NCR Heavy Trooper Lead T-51 Salvaged Power Armor
+  description: A T-51 power armor suit refitted for NCR heavy trooper leadership. The original fusion core and servo drives have been stripped and replaced with a bulky combustion engine and hydraulic actuators, crude but reliable. The engine belches exhaust from the back-mounted generator, driving hydraulic pistons where servos once whined. Reserved for veteran heavy trooper leads who can tolerate the noise, heat, and fuel logistics.
   components:
   - type: Sprite
     sprite: Misfits/Clothing/OuterClothing/PowerArmor/NCR/ncr_heavy_trooper_lead_t51.rsi
@@ -31,7 +31,20 @@
       head: F14NCRHeavyTrooperLeadT51Helmet
       gloves: F14ClothingPAGauntlets
       shoes: F14ClothingPABoots
-      back: F14ClothingPowerSystemsBack
+      back: F14CombustionEnginePowerSystemsBack # WW: fallout14-template runs the lead suit on a combustion engine
+  # WW: from fallout14-template, the engine cooks off a few seconds after the suit breaks
+  - type: Explosive
+    explosionType: F14DefaultStructural
+    totalIntensity: 5
+    maxIntensity: 5
+    intensitySlope: 20
+    tileBreakScale: 0
+    maxTileBreak: 0
+    deleteAfterExplosion: false
+  - type: DelayedExplosionOnBreak
+    delay: 3
+  - type: PowerArmorIntegrity
+    disableServosLock: true
 
 - type: entity
   parent: F14ClothingHeadHelmetPowerArmorT45NCR

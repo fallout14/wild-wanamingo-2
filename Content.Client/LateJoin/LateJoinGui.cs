@@ -231,6 +231,7 @@ namespace Content.Client.LateJoin
 
                     _jobCategories[id][department.ID] = category;
                     jobList.AddChild(category);
+                    var tierRows = new Dictionary<string, Content.Client._WW.Roles.JobTierRow>(); // WW Change - job tiers
 
                     foreach (var prototype in jobsAvailable)
                     {
@@ -261,7 +262,9 @@ namespace Content.Client.LateJoin
 
                         jobSelector.AddChild(jobLabel);
                         jobButton.AddChild(jobSelector);
-                        category.AddChild(jobButton);
+                        // WW Change - jobs in a tier go in its collapsible row
+                        Content.Client._WW.Roles.JobTierRow.ContainerFor(category, tierRows, prototype.ID,
+                            _prototypeManager, _sprites).AddChild(jobButton);
 
                         jobButton.OnPressed += _ => SelectedId.Invoke((id, jobButton.JobId));
 

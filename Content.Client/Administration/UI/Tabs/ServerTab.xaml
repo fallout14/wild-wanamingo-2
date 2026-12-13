@@ -30,5 +30,11 @@
                 <Label Text="{Loc generic-seconds}" />
             </BoxContainer>
         </BoxContainer>
+
+        <!-- WW Change - MOTD editor (message, pictures and poll) from fallout14-template -->
+        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+            <Button Name="MotdButton" Text="{Loc misfits-server-tab-motd-button}" MinWidth="180" />
+            <Label Text="{Loc misfits-server-tab-motd-desc}" VerticalAlignment="Center" StyleClasses="LabelSubText" />
+        </BoxContainer>
     </BoxContainer>
 </Control>

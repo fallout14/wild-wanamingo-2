@@ -27,6 +27,9 @@ namespace Content.Client.Administration.UI.Tabs
             _config.OnValueChanged(CCVars.AfkConfirmTimeout, AfkConfirmTimeoutChanged, true);
 
             ServerShutdownButton.OnPressed += _ => _console.ExecuteCommand("shutdown");
+            // WW Change - MOTD editor
+            MotdButton.OnPressed += _ =>
+                UserInterfaceManager.GetUIController<Content.Client._Misfits.Motd.MotdUIController>().OpenEditor();
 
             AfkTime.OnTextEntered += args => SendFloatCVar(CCVars.AfkTime.Name, args.Text);
             AfkTime.OnFocusExit += args => SendFloatCVar(CCVars.AfkTime.Name, args.Text);

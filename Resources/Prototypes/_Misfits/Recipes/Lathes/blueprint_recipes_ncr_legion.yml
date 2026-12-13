@@ -2187,6 +2187,20 @@
     F14Brass: 35
     F14Gunpowder: 35
 
+# Ported from fallout14-template: suicide vest on the Legion tier 2 munitions guide.
+- type: latheRecipe
+  id: F14BPLegionSuicideVest
+  result: F14SuicideVest
+  categories:
+  - F14BlueprintLegionAmmoT2
+  completetime: 12
+  applyMaterialDiscount: false
+  materials:
+    Cloth: 100
+    F14Leather: 100
+    F14Gunpowder: 500
+    Steel: 200
+
 # --- Legion Tier 3 Ammo ---
 
 - type: latheRecipe

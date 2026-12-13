@@ -9,6 +9,7 @@
   components:
   - type: RankTitle
     rankTitle: Recruit
+    prefix: RCT # WW: faction rank chat prefix
   - type: Sprite
     sprite: Nuclear14/Clothing/Neck/Misc/pins.rsi
     layers:
@@ -29,6 +30,7 @@
   components:
   - type: RankTitle
     rankTitle: Private
+    prefix: PVT # WW: faction rank chat prefix
   - type: Sprite
     sprite: Nuclear14/Clothing/Neck/Misc/pins.rsi
     layers:
@@ -50,6 +52,7 @@
   components:
   - type: RankTitle
     rankTitle: Private First Class
+    prefix: PFC # WW: faction rank chat prefix
   - type: Sprite
     sprite: Nuclear14/Clothing/Neck/Misc/pins.rsi
     layers:
@@ -65,6 +68,7 @@
   components:
   - type: RankTitle
     rankTitle: Corporal
+    prefix: CPL # WW: faction rank chat prefix
   - type: Sprite
     sprite: Nuclear14/Clothing/Neck/Misc/pins.rsi
     layers:
@@ -80,6 +84,7 @@
   components:
   - type: RankTitle
     rankTitle: Specialist
+    prefix: SPC # WW: faction rank chat prefix
   - type: Sprite
     sprite: Nuclear14/Clothing/Neck/Misc/pins.rsi
     layers:
@@ -95,6 +100,7 @@
   components:
   - type: RankTitle
     rankTitle: Sergeant
+    prefix: SGT # WW: faction rank chat prefix
   - type: Sprite
     sprite: Nuclear14/Clothing/Neck/Misc/pins.rsi
     layers:
@@ -110,6 +116,7 @@
   components:
   - type: RankTitle
     rankTitle: Sergeant First Class
+    prefix: SFC # WW: faction rank chat prefix
   - type: Sprite
     sprite: Nuclear14/Clothing/Neck/Misc/pins.rsi
     layers:
@@ -125,6 +132,7 @@
   components:
   - type: RankTitle
     rankTitle: Master Sergeant
+    prefix: MSG # WW: faction rank chat prefix
   - type: Sprite
     sprite: Nuclear14/Clothing/Neck/Misc/pins.rsi
     layers:
@@ -140,6 +148,8 @@
   components:
   - type: RankTitle
     rankTitle: Sergeant Major
+    prefix: SGM # WW: faction rank chat prefix
+    max: 1 # WW: one wearer at a time (fallout14-template)
   - type: Sprite
     sprite: Nuclear14/Clothing/Neck/Misc/pins.rsi
     layers:
@@ -155,6 +165,7 @@
   components:
   - type: RankTitle
     rankTitle: Second Lieutenant
+    prefix: 2LT # WW: faction rank chat prefix
   - type: Sprite
     sprite: Nuclear14/Clothing/Neck/Misc/pins.rsi
     layers:
@@ -170,6 +181,7 @@
   components:
   - type: RankTitle
     rankTitle: Captain
+    prefix: CPT # WW: faction rank chat prefix
   - type: Sprite
     sprite: Nuclear14/Clothing/Neck/Misc/pins.rsi
     layers:
@@ -190,6 +202,8 @@
   components:
   - type: RankTitle
     rankTitle: Major
+    prefix: MAJ # WW: faction rank chat prefix
+    max: 1 # WW: one wearer at a time (fallout14-template)
   - type: Sprite
     sprite: Nuclear14/Clothing/Neck/Misc/pins.rsi
     layers:
@@ -205,6 +219,7 @@
   components:
   - type: RankTitle
     rankTitle: Corpsman
+    prefix: Doc # WW: faction rank chat prefix
   - type: Sprite
     sprite: Nuclear14/Clothing/Neck/Misc/pins.rsi
     layers:
@@ -225,6 +240,7 @@
   components:
   - type: RankTitle
     rankTitle: Chief Physician
+    prefix: Dr. # WW: faction rank chat prefix
   - type: Sprite
     sprite: Nuclear14/Clothing/Neck/Misc/pins.rsi
     layers:

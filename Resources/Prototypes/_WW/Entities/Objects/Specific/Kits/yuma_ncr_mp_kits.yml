@@ -1,5 +1,7 @@
 # WW (2026-11-29): NCR Military Police issue kits (team roster). Support gear as in the other Yuma NCR kits.
-# Administrative Officer: one fixed kit. NCO and Enlisted pick one weapon loadout from a loadout kit.
+# Administrative Officer: one fixed kit. NCO and Enlisted pick one of several kits.
+# WW Change - which kit a job gets is picked on the Loadout tab (_WW/Loadouts/yuma_issue_kits.yml); the in-game
+# kit selector boxes are gone.
 
 - type: entity
   parent: F14KitBase
@@ -93,55 +95,6 @@
       path: /Audio/Effects/unwrap.ogg
 
 - type: entity
-  parent: F14BaseLoadoutKit
-  id: F14KitSelectNCRMPNCO
-  name: MP NCO loadout kit
-  components:
-  - type: Sprite
-    sprite: Nuclear14/Objects/Misc/kits.rsi
-    state: rifleman
-  - type: ThiefUndeterminedBackpack
-    maxSelectedSets: 1
-    toolName: n14-loadout-kit-window-title
-    toolDesc: n14-loadout-kit-window-description
-    possibleSets:
-    - F14KitSelectNCRMPNCORiotShotgun
-    - F14KitSelectNCRMPNCOReising
-    - F14KitSelectNCRMPNCOPistol
-
-- type: thiefBackpackSet
-  id: F14KitSelectNCRMPNCORiotShotgun
-  name: f14-kit-ncrmp-riot-shotgun-name
-  description: f14-kit-ncrmp-nco-riot-shotgun-description
-  sprite:
-    sprite: Nuclear14/Objects/Misc/kits.rsi
-    state: rifleman
-  content:
-  - F14KitNCRMPNCORiotShotgun
-
-- type: thiefBackpackSet
-  id: F14KitSelectNCRMPNCOReising
-  name: f14-kit-ncrmp-reising-name
-  description: f14-kit-ncrmp-nco-reising-description
-  sprite:
-    sprite: Nuclear14/Objects/Misc/kits.rsi
-    state: rifleman
-  content:
-  - F14KitNCRMPNCOReising
-
-- type: thiefBackpackSet
-  id: F14KitSelectNCRMPNCOPistol
-  name: f14-kit-ncrmp-pistol-name
-  description: f14-kit-ncrmp-nco-pistol-description
-  sprite:
-    sprite: Nuclear14/Objects/Misc/kits.rsi
-    state: pointman
-  content:
-  - F14KitNCRMPNCOPistol
-
-# ---- Enlisted
-
-- type: entity
   parent: F14KitBase
   id: F14KitNCRMPEnlistedMini14
   name: MP Mini-14 kit
@@ -223,61 +176,3 @@
       - id: F14PoliceBaton
     sound:
       path: /Audio/Effects/unwrap.ogg
-
-- type: entity
-  parent: F14BaseLoadoutKit
-  id: F14KitSelectNCRMPEnlisted
-  name: MP enlisted loadout kit
-  components:
-  - type: Sprite
-    sprite: Nuclear14/Objects/Misc/kits.rsi
-    state: rifleman
-  - type: ThiefUndeterminedBackpack
-    maxSelectedSets: 1
-    toolName: n14-loadout-kit-window-title
-    toolDesc: n14-loadout-kit-window-description
-    possibleSets:
-    - F14KitSelectNCRMPEnlistedMini14
-    - F14KitSelectNCRMPEnlistedShotgun
-    - F14KitSelectNCRMPEnlistedGreaseGun
-    - F14KitSelectNCRMPEnlistedPistol
-
-- type: thiefBackpackSet
-  id: F14KitSelectNCRMPEnlistedMini14
-  name: f14-kit-ncrmp-mini14-name
-  description: f14-kit-ncrmp-enlisted-mini14-description
-  sprite:
-    sprite: Nuclear14/Objects/Misc/kits.rsi
-    state: rifleman
-  content:
-  - F14KitNCRMPEnlistedMini14
-
-- type: thiefBackpackSet
-  id: F14KitSelectNCRMPEnlistedShotgun
-  name: f14-kit-ncrmp-shotgun-name
-  description: f14-kit-ncrmp-enlisted-shotgun-description
-  sprite:
-    sprite: Nuclear14/Objects/Misc/kits.rsi
-    state: rifleman
-  content:
-  - F14KitNCRMPEnlistedShotgun
-
-- type: thiefBackpackSet
-  id: F14KitSelectNCRMPEnlistedGreaseGun
-  name: f14-kit-ncrmp-grease-gun-name
-  description: f14-kit-ncrmp-enlisted-grease-gun-description
-  sprite:
-    sprite: Nuclear14/Objects/Misc/kits.rsi
-    state: rifleman
-  content:
-  - F14KitNCRMPEnlistedGreaseGun
-
-- type: thiefBackpackSet
-  id: F14KitSelectNCRMPEnlistedPistol
-  name: f14-kit-ncrmp-pistol-name
-  description: f14-kit-ncrmp-enlisted-pistol-description
-  sprite:
-    sprite: Nuclear14/Objects/Misc/kits.rsi
-    state: pointman
-  content:
-  - F14KitNCRMPEnlistedPistol

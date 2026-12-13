@@ -1,0 +1,209 @@
+# Ported from Misfits (https://github.com/Misfit-Sanctuary/nuclear-14) via fallout14-template (https://github.com/fallout14/fallout14-template): Resources/Prototypes/_Nuclear14/Entities/Objects/Weapons/Guns/Super-Heavy/ACL.yml,
+# _Nuclear14/Entities/Objects/Weapons/Guns/Ammunition/Explosives/30mm.yml, Projectiles/explosive.yml,
+# _Nuclear14/Entities/Clothing/Back/backpacks.yml, _Nuclear14/tags.yml
+# Changed for Wild Wanamingo: rechambered from 30mm to 25mm, FollowDistance dropped (not portable), and the
+# backpack cradle sound swapped for a Wizden one.
+
+# Automatic grenade launcher, fed from a worn 25mm companion rack. Another player has to load the rack.
+
+- type: Tag
+  id: F14AGL
+
+- type: Tag
+  id: F14AGLBackpack
+
+- type: Tag
+  id: F14Grenade25mm
+
+- type: Tag
+  id: F14Magazine25mm
+
+- type: entity
+  name: automatic grenade launcher
+  parent: BaseWeaponLauncher
+  id: F14WeaponLauncherGrenadeAuto
+  description: A belt-fed, fully automatic grenade launcher that hurls 25mm grenades downrange in a steady stream. Its bulk and recoil demand exceptional strength or a suit of power armor to control. The ammo belt is fed from a dedicated ammo backpack rather than stored inside the weapon.
+  components:
+  - type: Tag
+    tags:
+    - F14AGL
+  - type: N14BackpackFedWeapon
+  - type: Wieldable
+  - type: GunRequiresWield
+  - type: GunWieldBonus
+    minAngle: -19
+    maxAngle: -60
+  - type: Sprite
+    # The icon art is 64x32, so it has its own RSI.
+    sprite: Nuclear14/Objects/Weapons/Guns/SuperHeavy/AGL_icon.rsi
+    layers:
+    - state: icon_AGL
+      map: ["enum.GunVisualLayers.Base"]
+  - type: Clothing
+    sprite: Nuclear14/Objects/Weapons/Guns/Heavy/grenadelauncher.rsi
+    quickEquip: false
+    slots:
+    - Back
+  - type: Item
+    size: Ginormous
+    sprite: Nuclear14/Objects/Weapons/Guns/SuperHeavy/AGL.rsi
+  - type: AmmoCounter
+  - type: Gun
+    minAngle: 20
+    maxAngle: 84
+    angleIncrease: 3.5
+    angleDecay: 12
+    fireRate: 3
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+    soundGunshot:
+      collection: F14LauncherGrenadeGunshot
+  - type: ClothingSlotAmmoProvider
+    targetSlot: BACK
+    providerWhitelist:
+      tags:
+      - F14AGLBackpack
+  - type: Appearance
+  - type: N14SpecialStatRequirement
+    minimumStats:
+      Strength: 7
+    bypassWithPowerArmor: true
+  - type: StaticPrice
+    price: 1200
+
+- type: entity
+  id: F14Grenade25mmFrag
+  name: 25mm HE grenade
+  description: A high-explosive 25mm round. Lighter and markedly weaker than its 40mm cousin.
+  parent: BaseGrenade
+  components:
+  - type: Tag
+    tags:
+    - F14Grenade25mm
+  - type: CartridgeAmmo
+    proto: F14GrenadeProjectile25mm
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Ammunition/Explosives/explosives.rsi
+    layers:
+    - state: frag
+      map: ["enum.AmmoVisualLayers.Base"]
+  - type: Appearance
+  - type: SpentAmmoVisuals
+    state: frag
+    suffix: false
+
+- type: entity
+  id: F14GrenadeProjectile25mm
+  name: 25mm grenade
+  parent: F14BaseGrenadeProjectile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 0
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: F14Ammo25mmHE
+    maxIntensity: 2 # about 30 damage per tile
+    intensitySlope: 4
+    totalIntensity: 10 # fills the four orthogonal neighbours, then stops
+    maxTileBreak: 0
+
+- type: entity
+  id: F14Magazine25mmBelt
+  name: ammo box (25mm)
+  parent: BaseItem
+  components:
+  - type: Tag
+    tags:
+    - F14Magazine25mm
+  - type: N14LinkedBelt
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - F14Grenade25mm
+    proto: F14Grenade25mmFrag
+    capacity: 35
+    soundInsert:
+      path: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+  - type: Item
+    size: Large
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Ammunition/Magazine/Grenade/grenade_cartridge.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-4
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 5
+    zeroVisible: false
+  - type: Appearance
+
+# Belt-fed ammo pack base. A new weapon and pack only needs YAML: give the weapon its own tag, N14BackpackFedWeapon
+# and a ClothingSlotAmmoProvider aimed at the pack tag; give the belt N14LinkedBelt; inherit this pack.
+- type: entity
+  abstract: true
+  parent: ClothingBackpack
+  id: F14AmmoBackpackBase
+  components:
+  - type: BallisticAmmoProvider
+    cycleable: false
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+        ents: []
+      ballistic-ammo: !type:Container
+  - type: ItemSlots
+    slots:
+      gun_holder:
+        name: ammo-backpack-gun-slot-name
+        insertVerbText: ammo-backpack-gun-insert-verb
+        ejectVerbText: ammo-backpack-gun-eject-verb
+        insertSound: /Audio/Weapons/Guns/MagIn/lmg_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagIn/lmg_magin.ogg
+  - type: ClothingSpeedModifier
+    walkModifier: 0.75
+    sprintModifier: 0.75
+  - type: Storage
+    grid:
+    - 0,0,2,2
+    maxItemSize: Normal
+    blacklist:
+      components:
+      - BallisticAmmoProvider
+  - type: N14AmmoBackpack
+
+- type: entity
+  parent: F14AmmoBackpackBase
+  id: F14ClothingBackpackAGL
+  name: 25mm grenade companion rack
+  description: A heavy pack with a linked feed belt that feeds 25mm grenades directly into the automatic grenade launcher. The launcher rides in its own cradle on the outside, leaving only a small compartment for odds and ends. The wearer cannot load it; another pair of hands has to.
+  components:
+  - type: Sprite
+    sprite: Nuclear14/Objects/Weapons/Guns/SuperHeavy/AGL.rsi
+    layers:
+    - state: empty
+  - type: Tag
+    tags:
+    - F14AGLBackpack
+  - type: BallisticAmmoProvider
+    proto: F14Grenade25mmFrag
+    capacity: 35
+    whitelist:
+      tags:
+      - F14Grenade25mm
+  - type: ItemSlots
+    slots:
+      gun_holder:
+        whitelist:
+          tags:
+          - F14AGL
+        startingItem: F14WeaponLauncherGrenadeAuto

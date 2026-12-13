@@ -1,0 +1,135 @@
+# Ported from Misfits (https://github.com/Misfit-Sanctuary/nuclear-14) via fallout14-template (https://github.com/fallout14/fallout14-template): Resources/Prototypes/_Misfits/Recipes/Lathes/categories_blueprints.yml, blueprint_recipes_explosives.yml, _Nuclear14/Recipes/Lathes/weapons.yml
+
+# Changed for Wild Wanamingo: WW2 lathe recipes use `categories` and have no faction/blueprint fields.
+
+# Mortar ordnance: 80mm shells for the NCR and Legion blueprint benches, plus the empty chemical casing.
+
+- type: latheCategory
+  id: F14BlueprintNCRMortarOrdnance
+  name: lathe-category-blueprint-ncr-mortar-ordnance
+
+- type: latheCategory
+  id: F14BlueprintLegionMortarOrdnance
+  name: lathe-category-blueprint-legion-mortar-ordnance
+
+- type: latheRecipe
+  id: F14BPNCRMortarShellHE
+  result: F14MortarShellHE
+  categories:
+  - F14BlueprintNCRMortarOrdnance
+  completetime: 8
+  applyMaterialDiscount: false
+  materials:
+    Steel: 400
+    F14Gunpowder: 300
+    F14Iron: 150
+
+- type: latheRecipe
+  id: F14BPNCRMortarShellFrag
+  result: F14MortarShellFrag
+  categories:
+  - F14BlueprintNCRMortarOrdnance
+  completetime: 8
+  applyMaterialDiscount: false
+  materials:
+    Steel: 350
+    F14Gunpowder: 250
+    F14Iron: 200
+
+- type: latheRecipe
+  id: F14BPNCRMortarShellIncendiary
+  result: F14MortarShellIncendiary
+  categories:
+  - F14BlueprintNCRMortarOrdnance
+  completetime: 8
+  applyMaterialDiscount: false
+  materials:
+    Steel: 350
+    F14Gunpowder: 200
+    F14Iron: 150
+
+- type: latheRecipe
+  id: F14BPNCRMortarShellSmoke
+  result: F14MortarShellSmoke
+  categories:
+  - F14BlueprintNCRMortarOrdnance
+  completetime: 6
+  applyMaterialDiscount: false
+  materials:
+    Steel: 250
+    F14Gunpowder: 125
+    F14Iron: 100
+
+- type: latheRecipe
+  id: F14BPNCRMortarShellIllumination
+  result: F14MortarShellIllumination
+  categories:
+  - F14BlueprintNCRMortarOrdnance
+  completetime: 6
+  applyMaterialDiscount: false
+  materials:
+    Steel: 200
+    F14Gunpowder: 100
+    F14Iron: 75
+    Glass: 50
+
+- type: latheRecipe
+  id: F14BPNCRMortarShellKinetic
+  result: F14MortarShellKinetic
+  categories:
+  - F14BlueprintNCRMortarOrdnance
+  completetime: 3
+  applyMaterialDiscount: false
+  materials:
+    Steel: 100
+    F14Gunpowder: 25
+    F14Iron: 50
+
+# === LEGION MORTAR ORDNANCE === # #Misfits Add - mirrors the NCR costs.
+
+- type: latheRecipe
+  parent: F14BPNCRMortarShellHE
+  id: F14BPLegionMortarShellHE
+  categories:
+  - F14BlueprintLegionMortarOrdnance
+
+- type: latheRecipe
+  parent: F14BPNCRMortarShellFrag
+  id: F14BPLegionMortarShellFrag
+  categories:
+  - F14BlueprintLegionMortarOrdnance
+
+- type: latheRecipe
+  parent: F14BPNCRMortarShellIncendiary
+  id: F14BPLegionMortarShellIncendiary
+  categories:
+  - F14BlueprintLegionMortarOrdnance
+
+- type: latheRecipe
+  parent: F14BPNCRMortarShellSmoke
+  id: F14BPLegionMortarShellSmoke
+  categories:
+  - F14BlueprintLegionMortarOrdnance
+
+- type: latheRecipe
+  parent: F14BPNCRMortarShellIllumination
+  id: F14BPLegionMortarShellIllumination
+  categories:
+  - F14BlueprintLegionMortarOrdnance
+
+- type: latheRecipe
+  parent: F14BPNCRMortarShellKinetic
+  id: F14BPLegionMortarShellKinetic
+  categories:
+  - F14BlueprintLegionMortarOrdnance
+
+- type: latheRecipe
+  id: F14MortarShellChemical
+  result: F14MortarShellChemical
+  categories:
+  - F14Weapons
+  completetime: 10
+  materials:
+    Steel: 500
+    Glass: 300
+    Circuitry: 200

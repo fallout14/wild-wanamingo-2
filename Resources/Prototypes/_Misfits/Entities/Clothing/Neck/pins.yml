@@ -7,6 +7,7 @@
   components:
   - type: RankTitle
     rankTitle: Staff Sergeant
+    prefix: SSG # WW: faction rank chat prefix
   - type: Sprite
     sprite: Nuclear14/Clothing/Neck/Misc/pins.rsi
     layers:
@@ -22,6 +23,8 @@
   components:
   - type: RankTitle
     rankTitle: First Sergeant
+    prefix: 1SG # WW: faction rank chat prefix
+    max: 1 # WW: one wearer at a time (fallout14-template)
   - type: Sprite
     sprite: Nuclear14/Clothing/Neck/Misc/pins.rsi
     layers:
@@ -37,6 +40,8 @@
   components:
   - type: RankTitle
     rankTitle: Command Sergeant Major
+    prefix: CSM # WW: faction rank chat prefix
+    max: 1 # WW: one wearer at a time (fallout14-template)
   - type: Sprite
     sprite: Nuclear14/Clothing/Neck/Misc/pins.rsi
     layers:
@@ -52,6 +57,7 @@
   components:
   - type: RankTitle
     rankTitle: Warrant Officer
+    prefix: WO1 # WW: faction rank chat prefix
   - type: Sprite
     sprite: Nuclear14/Clothing/Neck/Misc/pins.rsi
     layers:
@@ -71,6 +77,7 @@
   components:
   - type: RankTitle
     rankTitle: Chief Warrant Officer 2
+    prefix: CW2 # WW: faction rank chat prefix
   - type: Sprite
     sprite: Nuclear14/Clothing/Neck/Misc/pins.rsi
     layers:
@@ -91,6 +98,7 @@
   components:
   - type: RankTitle
     rankTitle: Chief Warrant Officer 3
+    prefix: CW3 # WW: faction rank chat prefix
   - type: Sprite
     sprite: Nuclear14/Clothing/Neck/Misc/pins.rsi
     layers:
@@ -111,6 +119,7 @@
   components:
   - type: RankTitle
     rankTitle: First Lieutenant
+    prefix: 1LT # WW: faction rank chat prefix
   - type: Sprite
     sprite: Nuclear14/Clothing/Neck/Misc/pins.rsi
     layers:
@@ -131,6 +140,8 @@
   components:
   - type: RankTitle
     rankTitle: Lieutenant Colonel
+    prefix: LTC # WW: faction rank chat prefix
+    max: 1 # WW: one wearer at a time (fallout14-template)
   - type: Sprite
     sprite: Nuclear14/Clothing/Neck/Misc/pins.rsi
     layers:

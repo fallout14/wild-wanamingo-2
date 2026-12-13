@@ -1,0 +1,24 @@
+# Ported from Misfits (https://github.com/Misfit-Sanctuary/nuclear-14) via fallout14-template (https://github.com/fallout14/fallout14-template): Resources/Prototypes/_Misfits/Recipes/Construction/Graphs/water_treatment.yml
+# The steps to fix a broken water treatment machine.
+- type: constructionGraph
+  id: F14WaterTreatment
+  start: broken
+  graph:
+  - node: broken
+    entity: F14MachineWaterTreatmentBroken
+    edges:
+    - to: working
+      steps:
+      - tool: Welding
+        doAfter: 10
+      - material: Steel
+        amount: 10
+        doAfter: 3
+      - material: Cable
+        amount: 5
+        doAfter: 2
+      - tool: Screwing
+        doAfter: 5
+
+  - node: working
+    entity: F14MachineWaterTreatment
