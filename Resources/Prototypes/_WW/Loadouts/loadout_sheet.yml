@@ -49,7 +49,7 @@
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
-    tier: 2
+    jobs: [ F14NCRGarrisonTrooper, F14NCRMedic ]
 
 - type: loadout
   id: F14SheetNCRClothingHeadHatNCRSidecap
@@ -242,6 +242,7 @@
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
+    jobs: [ F14NCRGarrisonTrooper, F14NCRMedic ]
 
 - type: loadout
   id: F14SheetNCRSS14ClothingMaskBandSkull
@@ -316,8 +317,6 @@
   loadouts:
   - F14SheetNCRClothingNeckCloakNCR
   - F14SheetNCRClothingNeckCloakGhillie
-  - F14SheetNCRClothingNeckCloakNCRSnow
-  - F14SheetNCRClothingNeckCloakNCRWoods
   - F14SheetNCRClothingNeckMantleNCR
   - F14SheetNCRClothingNeckROmantleNCR
 
@@ -334,23 +333,6 @@
   id: F14SheetNCRClothingNeckCloakGhillie
   equipment:
     neck: F14ClothingNeckCloakGhillie
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCR
-    jobs: [ F14NCRBaseCommander, F14NCRDoctor, F14NCRGarrisonTrooper, F14NCRMedic, F14NCRPlatoonLeader, F14NCRSquadLeader, F14NCRTrooper, F14NCRWeaponSpecialist ]
-
-- type: loadout
-  id: F14SheetNCRClothingNeckCloakNCRSnow
-  equipment:
-    neck: F14ClothingNeckCloakNCRSnow
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCR
-
-- type: loadout
-  id: F14SheetNCRClothingNeckCloakNCRWoods
-  equipment:
-    neck: F14ClothingNeckCloakNCRWoods
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
@@ -410,7 +392,7 @@
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
-    tier: 2
+    jobs: [ F14NCRGarrisonTrooper, F14NCRMedic ]
 
 - type: loadout
   id: F14SheetNCRClothingOfficerUniformNCRDesert
@@ -533,9 +515,7 @@
   - F14SheetNCRClothingOuterNCRDressJacket
   - F14SheetNCRClothingOuterNCRDressJacketCO
   - F14SheetNCRClothingOuterNCRQuartermaster
-  - F14SheetNCRClothingOuterNCRVestPaddedWebDesert
   - F14SheetNCRClothingOuterNCRCombatVeteranArmorDesert
-  - F14SheetNCRClothingOuterNCRVeteranArmorDesert
 
 - type: loadout
   id: F14SheetNCRClothingOuterNCRVestDesert
@@ -552,7 +532,6 @@
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
-    tier: 2
 
 - type: loadout
   id: F14SheetNCRClothingOuterPowerArmorT45NCRSalvaged
@@ -622,6 +601,7 @@
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
+    jobs: [ F14NCRBaseCommander, F14NCRPlatoonLeader ]
 
 - type: loadout
   id: F14SheetNCRClothingOuterNCRQuartermaster
@@ -630,15 +610,7 @@
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
-
-- type: loadout
-  id: F14SheetNCRClothingOuterNCRVestPaddedWebDesert
-  equipment:
-    outerClothing: F14ClothingOuterNCRVestPaddedWebDesert
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCR
-    tier: 2
+    jobs: [ F14NCRQuartermaster ]
 
 - type: loadout
   id: F14SheetNCRClothingOuterNCRCombatVeteranArmorDesert
@@ -649,15 +621,6 @@
     ladder: F14GearNCR
     tier: 3
     jobs: [ F14NCRBaseCommander, F14NCRPlatoonLeader, F14NCRSquadLeader ]
-
-- type: loadout
-  id: F14SheetNCRClothingOuterNCRVeteranArmorDesert
-  equipment:
-    outerClothing: F14ClothingOuterNCRVeteranArmorDesert
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCR
-    tier: 3
 
 - type: loadoutGroup
   id: F14SheetNCRGloves
@@ -690,6 +653,7 @@
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
+    jobs: [ F14NCRGarrisonTrooper, F14NCRMedic ]
 
 - type: loadout
   id: F14SheetNCRClothingHandsGlovesLeather
@@ -698,7 +662,6 @@
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
-    tier: 2
 
 - type: loadout
   id: F14SheetNCRClothingHandsGlovesBlackLeather
@@ -1060,11 +1023,11 @@
     ladder: F14GearNCR
 
 - type: loadout
-  id: F14SheetNCRWeaponRifle10mmM1Carbine
-  dummyEntity: F14WeaponRifle10mmM1Carbine
+  id: F14SheetNCRWeaponRifle10mmSkirmisher
+  dummyEntity: F14WeaponRifle10mmSkirmisher
   storage:
     WWPrimary:
-    - F14WeaponRifle10mmM1Carbine
+    - F14WeaponRifle10mmSkirmisher
     WWBag:
     - F14MagazinePistol10mm
     - F14MagazinePistol10mm
@@ -1176,14 +1139,7 @@
   defaultSelected: 1
   loadouts:
   - F14SheetNCRWeaponRifle556Service
-  - F14SheetNCRWeaponRifle10mmM1Carbine
-  - F14SheetNCRWeaponSMG10mm
-  - F14SheetNCRWeaponRifle5mmCarbine
-  - F14SheetNCRWeaponRifle556Marksman
-  - F14SheetNCRWeaponLMG
-  - F14SheetNCRWeaponMinigun
-  - F14SheetNCRWeaponRifle308Battle
-  - F14SheetNCRWeaponRifleGrenade
+  - F14SheetNCRWeaponRifle10mmSkirmisher
 
 - type: loadoutGroup
   id: F14SheetNCRTrooperSidearm
@@ -1234,15 +1190,7 @@
   minLimit: 0
   defaultSelected: 1
   loadouts:
-  - F14SheetNCRWeaponRifle10mmM1Carbine
-  - F14SheetNCRWeaponRifle556Service
-  - F14SheetNCRWeaponSMG10mm
-  - F14SheetNCRWeaponRifle5mmCarbine
-  - F14SheetNCRWeaponRifle556Marksman
-  - F14SheetNCRWeaponLMG
-  - F14SheetNCRWeaponMinigun
-  - F14SheetNCRWeaponRifle308Battle
-  - F14SheetNCRWeaponRifleGrenade
+  - F14SheetNCRWeaponRifle10mmSkirmisher
 
 - type: loadoutGroup
   id: F14SheetNCRGarrisonTrooperSidearm
@@ -1330,7 +1278,7 @@
   defaultSelected: 1
   loadouts:
   - F14SheetNCRWeaponSMG10mm
-  - F14SheetNCRWeaponRifle10mmM1Carbine
+  - F14SheetNCRWeaponRifle10mmSkirmisher
   - F14SheetNCRWeaponRifle556Service
   - F14SheetNCRWeaponRifle5mmCarbine
   - F14SheetNCRWeaponRifle556Marksman
@@ -1398,7 +1346,7 @@
   - F14SheetNCRWeaponRifleGrenade
   - F14SheetNCRWeaponLMG
   - F14SheetNCRWeaponMinigun
-  - F14SheetNCRWeaponRifle10mmM1Carbine
+  - F14SheetNCRWeaponRifle10mmSkirmisher
   - F14SheetNCRWeaponRifle556Service
   - F14SheetNCRWeaponSMG10mm
   - F14SheetNCRWeaponRifle5mmCarbine
@@ -1472,7 +1420,7 @@
   defaultSelected: 1
   loadouts:
   - F14SheetNCRWeaponRifle5mmCarbine
-  - F14SheetNCRWeaponRifle10mmM1Carbine
+  - F14SheetNCRWeaponRifle10mmSkirmisher
   - F14SheetNCRWeaponRifle556Service
   - F14SheetNCRWeaponSMG10mm
   - F14SheetNCRWeaponRifle556Marksman
@@ -1530,7 +1478,7 @@
   sheetSlot: Primary
   minLimit: 0
   loadouts:
-  - F14SheetNCRWeaponRifle10mmM1Carbine
+  - F14SheetNCRWeaponRifle10mmSkirmisher
   - F14SheetNCRWeaponRifle556Service
   - F14SheetNCRWeaponSMG10mm
   - F14SheetNCRWeaponRifle5mmCarbine
@@ -1596,7 +1544,7 @@
   sheetSlot: Primary
   minLimit: 0
   loadouts:
-  - F14SheetNCRWeaponRifle10mmM1Carbine
+  - F14SheetNCRWeaponRifle10mmSkirmisher
   - F14SheetNCRWeaponRifle556Service
   - F14SheetNCRWeaponSMG10mm
   - F14SheetNCRWeaponRifle5mmCarbine
@@ -1659,7 +1607,7 @@
   defaultSelected: 1
   loadouts:
   - F14SheetNCRWeaponRifle556Marksman
-  - F14SheetNCRWeaponRifle10mmM1Carbine
+  - F14SheetNCRWeaponRifle10mmSkirmisher
   - F14SheetNCRWeaponRifle556Service
   - F14SheetNCRWeaponSMG10mm
   - F14SheetNCRWeaponRifle5mmCarbine
@@ -1719,7 +1667,7 @@
   sheetSlot: Primary
   minLimit: 0
   loadouts:
-  - F14SheetNCRWeaponRifle10mmM1Carbine
+  - F14SheetNCRWeaponRifle10mmSkirmisher
   - F14SheetNCRWeaponRifle556Service
   - F14SheetNCRWeaponSMG10mm
   - F14SheetNCRWeaponRifle5mmCarbine
@@ -2031,8 +1979,6 @@
   loadouts:
   - F14SheetNCRMPClothingNeckCloakGhillie
   - F14SheetNCRMPClothingNeckCloakNCR
-  - F14SheetNCRMPClothingNeckCloakNCRSnow
-  - F14SheetNCRMPClothingNeckCloakNCRWoods
   - F14SheetNCRMPClothingNeckNCRMPCoat
 
 - type: loadout
@@ -2047,22 +1993,6 @@
   id: F14SheetNCRMPClothingNeckCloakNCR
   equipment:
     neck: F14ClothingNeckCloakNCR
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCRMP
-
-- type: loadout
-  id: F14SheetNCRMPClothingNeckCloakNCRSnow
-  equipment:
-    neck: F14ClothingNeckCloakNCRSnow
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCRMP
-
-- type: loadout
-  id: F14SheetNCRMPClothingNeckCloakNCRWoods
-  equipment:
-    neck: F14ClothingNeckCloakNCRWoods
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCRMP
@@ -2189,6 +2119,7 @@
   - F14SheetNCRMPNCRMPRecruitArmor
   - F14SheetNCRMPNCRMPCombatArmor
   - F14SheetNCRMPNCRMPLieutenantArmor
+  - F14SheetNCRMPClothingOuterNCRDressJacketCO
 
 - type: loadout
   id: F14SheetNCRMPNCRMPRecruitArmor
@@ -2215,6 +2146,15 @@
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCRMP
     tier: 3
+
+- type: loadout
+  id: F14SheetNCRMPClothingOuterNCRDressJacketCO
+  equipment:
+    outerClothing: F14ClothingOuterNCRDressJacketCO
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+    jobs: [ F14NCRMPAdministrativeOfficer ]
 
 - type: loadoutGroup
   id: F14SheetNCRMPGloves
@@ -3310,8 +3250,6 @@
   - F14SheetRangersClothingNeckCloakGhillie
   - F14SheetRangersClothingNeckCloakLeather
   - F14SheetRangersClothingNeckCloakNCR
-  - F14SheetRangersClothingNeckCloakNCRSnow
-  - F14SheetRangersClothingNeckCloakNCRWoods
   - F14SheetRangersClothingNeckCloakRanger
   - F14SheetRangersClothingNeckCloakRangerPoncho
   - F14SheetRangersClothingNeckCloakWesternPoncho
@@ -3370,22 +3308,6 @@
   id: F14SheetRangersClothingNeckCloakNCR
   equipment:
     neck: F14ClothingNeckCloakNCR
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearRangers
-
-- type: loadout
-  id: F14SheetRangersClothingNeckCloakNCRSnow
-  equipment:
-    neck: F14ClothingNeckCloakNCRSnow
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearRangers
-
-- type: loadout
-  id: F14SheetRangersClothingNeckCloakNCRWoods
-  equipment:
-    neck: F14ClothingNeckCloakNCRWoods
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearRangers
@@ -3691,8 +3613,6 @@
   - F14SheetRangersClothingOuterCaliforniaGirlVetRangerRiotArmor
   - F14SheetRangersClothingOuterCanOpenerVetRangerRiotArmor
   - F14SheetRangersClothingOuterDemoExpertVetRangerRiotArmor
-  - F14SheetRangersClothingOuterNCRVestPaddedWebDesert
-  - F14SheetRangersClothingOuterNCRVeteranArmorDesert
   - F14SheetRangersClothingOuterRangerElite
   - F14SheetRangersClothingOuterRangerFox
   - F14SheetRangersClothingOuterRangerPrice
@@ -3771,24 +3691,6 @@
     ladder: F14GearRangers
     tier: 2
     jobs: [ F14NCRVeteranRanger ]
-
-- type: loadout
-  id: F14SheetRangersClothingOuterNCRVestPaddedWebDesert
-  equipment:
-    outerClothing: F14ClothingOuterNCRVestPaddedWebDesert
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearRangers
-    tier: 2
-
-- type: loadout
-  id: F14SheetRangersClothingOuterNCRVeteranArmorDesert
-  equipment:
-    outerClothing: F14ClothingOuterNCRVeteranArmorDesert
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearRangers
-    tier: 2
 
 - type: loadout
   id: F14SheetRangersClothingOuterRangerElite

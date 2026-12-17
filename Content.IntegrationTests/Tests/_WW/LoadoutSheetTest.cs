@@ -115,7 +115,68 @@ public sealed class LoadoutSheetTest : GameTest
             // Supplies belong to their own job.
             Assert.That(Valid("F14NCRTrooper", "F14SheetSuppliesNCRTrooper"), Is.True);
             Assert.That(Valid("F14NCRSquadLeader", "F14SheetSuppliesNCRTrooper"), Is.False);
+
+            // Medical clothing is for medics and garrison troopers only.
+            foreach (var medical in new[]
+                     {
+                         "F14SheetNCRSS14ClothingMaskSterile", "F14SheetNCRClothingHandsMS13Nitrile",
+                         "F14SheetNCRClothingHeadHatNCRHelmetMetalMedic", "F14SheetNCRClothingUniformNCRMedicVariant",
+                     })
+            {
+                Assert.That(Valid("F14NCRMedic", medical), Is.True, medical);
+                Assert.That(Valid("F14NCRGarrisonTrooper", medical), Is.True, medical);
+                Assert.That(Valid("F14NCRTrooper", medical), Is.False, medical);
+                Assert.That(Valid("F14NCRBaseCommander", medical), Is.False, medical);
+            }
+
+            // Leather gloves are open to every NCR job.
+            Assert.That(Valid("F14NCRTrooper", "F14SheetNCRClothingHandsGlovesLeather"), Is.True);
+
+            // Every NCR job may wear the pouched vest; the QM uniform and CO dress jacket go with their posts.
+            Assert.That(Valid("F14NCRTrooper", "F14SheetNCRClothingOuterNCRPouchedVestDesert"), Is.True);
+            Assert.That(Valid("F14NCRGarrisonTrooper", "F14SheetNCRClothingOuterNCRPouchedVestDesert"), Is.True);
+            Assert.That(Valid("F14NCRQuartermaster", "F14SheetNCRClothingOuterNCRQuartermaster"), Is.True);
+            Assert.That(Valid("F14NCRBaseCommander", "F14SheetNCRClothingOuterNCRQuartermaster"), Is.False);
+            Assert.That(Valid("F14NCRPlatoonLeader", "F14SheetNCRClothingOuterNCRDressJacketCO"), Is.True);
+            Assert.That(Valid("F14NCRBaseCommander", "F14SheetNCRClothingOuterNCRDressJacketCO"), Is.True);
+            Assert.That(Valid("F14NCRSquadLeader", "F14SheetNCRClothingOuterNCRDressJacketCO"), Is.False);
+            Assert.That(Valid("F14NCRMPAdministrativeOfficer", "F14SheetNCRMPClothingOuterNCRDressJacketCO"),
+                Is.True);
+            Assert.That(Valid("F14NCRMPNCO", "F14SheetNCRMPClothingOuterNCRDressJacketCO"), Is.False);
         });
+    }
+
+    [Test]
+    public async Task NcrSheetChoices()
+    {
+        var protoMan = Pair.Server.ProtoMan;
+
+        List<string> Options(string group) =>
+            protoMan.Index<LoadoutGroupPrototype>(group).Loadouts.Select(l => l.Id).ToList();
+
+        // The skirmisher carbine replaced the paratrooper carbine; troopers also get the service rifle.
+        Assert.That(Options("F14SheetNCRGarrisonTrooperPrimary"),
+            Is.EquivalentTo(new[] { "F14SheetNCRWeaponRifle10mmSkirmisher" }));
+        Assert.That(Options("F14SheetNCRTrooperPrimary"),
+            Is.EquivalentTo(new[] { "F14SheetNCRWeaponRifle556Service", "F14SheetNCRWeaponRifle10mmSkirmisher" }));
+
+        var removed = new[]
+        {
+            "F14ClothingNeckCloakNCRSnow", "F14ClothingNeckCloakNCRWoods", "F14ClothingOuterNCRVestPaddedWebDesert",
+            "F14ClothingOuterNCRVeteranArmorDesert", "F14WeaponRifle10mmM1Carbine",
+        };
+        foreach (var group in protoMan.EnumeratePrototypes<LoadoutGroupPrototype>().Where(g => g.SheetSlot != null))
+        {
+            foreach (var id in group.Loadouts)
+            {
+                var loadout = protoMan.Index(id);
+                var items = loadout.Equipment.Values.Select(e => e.Id)
+                    .Concat(loadout.Storage.Values.SelectMany(s => s.Select(e => e.Id)));
+                Assert.That(items.Intersect(removed), Is.Empty, $"{group.ID} still offers {id}");
+            }
+        }
+
+        await Task.CompletedTask;
     }
 
     [Test]
