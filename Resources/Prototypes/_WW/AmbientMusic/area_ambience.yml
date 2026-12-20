@@ -1,0 +1,205 @@
+# Looping background sound by area (AreaAmbienceSystem, client side). The highest-priority area whose
+# conditions pass for the player loops without gaps and crossfades into the next area's loop when the player
+# moves. Loops use the Ambience volume slider and play alongside ambient music (desertrose.yml), which keeps the
+# occasional one-shot sounds. Volumes are decibels before the slider.
+# Sounds from Desert Rose 2 (Resources/Audio/WildWanamingo/DesertRose/Ambience, CC-BY-SA-3.0).
+#
+# To add an area: add an areaAmbience with a priority no other area uses and conditions describing the area
+# (usually NearbyTilesPercentCondition). ignoreAnchored skips tiles under walls, so a room's walls don't dilute
+# its floor.
+
+# N14's coloured metal floors are the Vault-Tec plating; WW has no dedicated vault floor tile.
+- type: areaAmbience
+  id: F14AreaVault
+  priority: 60
+  sound:
+    collection: F14AreaAmbienceVault
+    params:
+      volume: -12
+  conditions:
+  - !type:NearbyTilesPercentCondition
+    ignoreAnchored: true
+    percent: 0.4
+    range: 3
+    tiles:
+    - F14FloorMetalBlue
+    - F14FloorMetalBlueSolid
+    - F14FloorMetalGreen
+    - F14FloorMetalGreenSolid
+    - F14FloorMetalGrey
+    - F14FloorMetalGreySolid
+    - F14FloorMetalGreyDark
+    - F14FloorMetalGreyDarkSolid
+    - F14FloorMetalPurple
+    - F14FloorMetalPurpleSolid
+    - F14FloorMetalRed
+    - F14FloorMetalRedSolid
+    - F14FloorMetalTeal
+    - F14FloorMetalTealSolid
+    - F14FloorMetalWhite
+    - F14FloorMetalWhiteSolid
+    - F14FloorMetalYellow
+    - F14FloorMetalYellowSolid
+    - F14FloorMetalFreezer
+  - !type:IsGhostCondition
+    inverted: true
+
+- type: areaAmbience
+  id: F14AreaSewer
+  priority: 50
+  sound:
+    path: /Audio/WildWanamingo/DesertRose/Ambience/sewer.ogg
+    params:
+      volume: -12
+  conditions:
+  - !type:NearbyTilesPercentCondition
+    ignoreAnchored: true
+    percent: 0.4
+    range: 3
+    tiles:
+    - F14FloorMetalTunnel
+    - F14FloorMetalTunnelRusty
+    - F14FloorMetalTunnelWasteland
+  - !type:IsGhostCondition
+    inverted: true
+
+- type: areaAmbience
+  id: F14AreaCave
+  priority: 40
+  sound:
+    path: /Audio/WildWanamingo/DesertRose/Ambience/cave.ogg
+    params:
+      volume: -12
+  conditions:
+  - !type:NearbyTilesPercentCondition
+    ignoreAnchored: true
+    percent: 0.4
+    range: 3
+    tiles:
+    - FloorCave
+    - FloorBasalt
+    - F14FloorDirtIndoors
+  - !type:IsGhostCondition
+    inverted: true
+
+- type: areaAmbience
+  id: F14AreaWarehouse
+  priority: 30
+  sound:
+    path: /Audio/WildWanamingo/DesertRose/Ambience/warehouse.ogg
+    params:
+      volume: -13
+  conditions:
+  - !type:NearbyTilesPercentCondition
+    ignoreAnchored: true
+    percent: 0.4
+    range: 3
+    tiles:
+    - F14FloorMS13ConcreteIndustrial
+    - F14FloorMS13ConcreteIndustrialAlt
+    - F14FloorMS13ConcreteIndustrialSplit
+    - F14FloorMS13MetalGrate
+    - F14FloorMS13MetalIndustrial
+    - F14FloorMS13MetalSolid
+    - F14FloorMS13MetalTile
+  - !type:IsGhostCondition
+    inverted: true
+
+- type: areaAmbience
+  id: F14AreaShack
+  priority: 20
+  sound:
+    path: /Audio/WildWanamingo/DesertRose/Ambience/shack.ogg
+    params:
+      volume: -13
+  conditions:
+  - !type:NearbyTilesPercentCondition
+    ignoreAnchored: true
+    percent: 0.4
+    range: 3
+    tiles:
+    - F14FloorRubbleIndoors
+    - FloorBrokenWood
+    - F14FloorWoodHouseBroken
+    - F14FloorWoodOakBroken
+    - F14FloorWoodBurntBroken
+    - F14FloorMS13WoodCommonDamaged
+    - F14FloorMS13WoodFancyDamaged
+    - F14FloorMS13WoodMosaicDamaged
+    - F14FloorMS13WoodWideDamaged
+  - !type:IsGhostCondition
+    inverted: true
+
+- type: areaAmbience
+  id: F14AreaBuilding
+  priority: 10
+  sound:
+    path: /Audio/WildWanamingo/DesertRose/Ambience/building.ogg
+    params:
+      volume: -13
+  conditions:
+  - !type:NearbyTilesPercentCondition
+    ignoreAnchored: true
+    percent: 0.4
+    range: 3
+    tiles:
+    - FloorWoodTile
+    - F14FloorWoodHouse
+    - F14FloorWoodMaple
+    - F14FloorWoodOak
+    - F14FloorMS13WoodCommon
+    - F14FloorMS13WoodFancy
+    - F14FloorMS13WoodMosaic
+    - F14FloorMS13WoodWide
+    - F14FloorMS13CarpetBlue
+    - F14FloorMS13CarpetFancyBlue
+    - F14FloorMS13CarpetFancyGreen
+    - F14FloorMS13CarpetFancyRed
+    - F14FloorMS13CarpetGreen
+    - F14FloorMS13CarpetRed
+    - F14FloorMS13CarpetViolet
+    - F14FloorMS13TileBlack
+    - F14FloorMS13TileBlackFull
+    - F14FloorMS13TileBlackLarge
+    - F14FloorMS13TileBrown
+    - F14FloorMS13TileCafe
+    - F14FloorMS13TileCeramic
+    - F14FloorMS13TileCeramicBroken
+    - F14FloorMS13TileCheck
+    - F14FloorMS13TileConcreteSmall
+    - F14FloorMS13TileFancy
+    - F14FloorMS13TileGreen
+    - F14FloorMS13TileGreenFull
+    - F14FloorMS13TileGrey
+    - F14FloorMS13TileGreyLarge
+    - F14FloorMS13TileGreyLong
+    - F14FloorMS13TileLongBlue
+    - F14FloorMS13TileNavy
+    - F14FloorMS13TileNavyFull
+    - F14FloorMS13TileNavyLarge
+    - F14FloorMS13TileOrnate
+    - F14FloorMS13TileSierra
+    - F14FloorMS13TileSierraBroken
+    - F14FloorMS13TileWhiteFull
+    - F14FloorMS13TileWhiteLarge
+  - !type:IsGhostCondition
+    inverted: true
+
+# Fallback: anywhere on the planet that no area above claims.
+- type: areaAmbience
+  id: F14AreaWasteland
+  priority: 0
+  sound:
+    path: /Audio/WildWanamingo/DesertRose/Ambience/wasteland.ogg
+    params:
+      volume: -14
+  conditions:
+  - !type:OnMapGridCondition
+  - !type:IsGhostCondition
+    inverted: true
+
+- type: soundCollection
+  id: F14AreaAmbienceVault
+  files:
+  - /Audio/WildWanamingo/DesertRose/Ambience/vaulttec_vault.ogg
+  - /Audio/WildWanamingo/DesertRose/Ambience/enclave_vault.ogg

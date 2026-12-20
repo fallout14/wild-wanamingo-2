@@ -13,6 +13,10 @@
     layers:
     - state: closed
       map: ["enum.DoorVisualLayers.Base"]
+  - type: Door
+    # This sprite has only open and closed states, unlike the parent's; skip the opening and closing animations.
+    openingAnimationTime: 0
+    closingAnimationTime: 0
 #  - type: Construction
 #    graph: CurtainJunk
 #    node: CurtainJunk

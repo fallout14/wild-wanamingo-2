@@ -36,6 +36,11 @@
     closeTimeTwo: 0
     openTimeOne: 0
     openTimeTwo: 0
+    # These sprites have only open and closed states, so doors in this set skip the opening and closing
+    # animations; with SS14's 0.8 s default they drew a missing state and jumped while moving. Doors whose
+    # sprite has real animation states (airlocks, cell doors) set their own times.
+    openingAnimationTime: 0
+    closingAnimationTime: 0
     closedDrawDepth: Mobs
     openDrawDepth: Mobs
     # #Misfits Change: Use imported Fallout-style metal door audio for the tall N14 door set.
@@ -311,6 +316,9 @@
       map: ["enum.DoorVisualLayers.Base"]
   - type: Door
     occludes: false
+    # The cell sprites have a half-open frame for opening and closing; keep showing it for SS14's default time.
+    openingAnimationTime: 0.8
+    closingAnimationTime: 0.8
   - type: Occluder
     enabled: false
   - type: Fixtures

@@ -23,6 +23,11 @@
     closeTimeTwo: 0
     openTimeOne: 0
     openTimeTwo: 0
+    # These sprites have only open and closed states, so doors in this set skip the opening and closing
+    # animations; with SS14's 0.8 s default they drew a missing state and jumped while moving. Doors whose
+    # sprite has real animation states (airlocks, cell doors) set their own times.
+    openingAnimationTime: 0
+    closingAnimationTime: 0
     openSound:
       path: /Audio/Nuclear14/Effects/Doors/DRS_Metal_Bay_Door_Open_01.ogg
     closeSound:
@@ -165,6 +170,12 @@
     layers:
     - state: closed
       map: ["enum.DoorVisualLayers.Base"]
+  - type: Door
+    # Fence gates use the chain-link gate audio, like their tall versions, instead of the bay-door sound.
+    openSound:
+      path: /Audio/Misfits/N14/Machines/doorchainlink_open.ogg
+    closeSound:
+      path: /Audio/Misfits/N14/Machines/doorchainlink_close.ogg
 
 - type: entity
   parent: F14DoorMetalBlueWindowSlanted
@@ -181,6 +192,12 @@
     layers:
     - state: closed
       map: ["enum.DoorVisualLayers.Base"]
+  - type: Door
+    # Fence gates use the chain-link gate audio, like their tall versions, instead of the bay-door sound.
+    openSound:
+      path: /Audio/Misfits/N14/Machines/doorchainlink_open.ogg
+    closeSound:
+      path: /Audio/Misfits/N14/Machines/doorchainlink_close.ogg
 
 #MARK: Wooden
 

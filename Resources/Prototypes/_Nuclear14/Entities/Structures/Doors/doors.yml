@@ -137,6 +137,10 @@
     available:
       - enum.DamageStateVisualLayers.Base:
           paint: Rainbow
+  - type: Door
+    # This sprite has only open and closed states, unlike the parent's; skip the opening and closing animations.
+    openingAnimationTime: 0
+    closingAnimationTime: 0
 
 - type: entity
   parent: F14DoorMakeshift
@@ -494,6 +498,10 @@
     layers:
     - state: closed
       map: ["enum.DoorVisualLayers.Base"]
+  - type: Door
+    # This sprite has only open and closed states, unlike the parent's; skip the opening and closing animations.
+    openingAnimationTime: 0
+    closingAnimationTime: 0
 
 # Other
 

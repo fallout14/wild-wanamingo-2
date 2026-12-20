@@ -1,12 +1,13 @@
 # Desert Rose 2 ambience (Reports/porter/desertrose/import_sounds.py). Ambient music is global, so these play
 # by where the player is: anywhere on the planet, indoors (half the nearby floor is an indoor floor) and
-# underground (cave dirt, basalt, tunnels). Priorities sit above Wizden's station rules (Maintenance 2,
-# Mining 1) so those don't play on the wasteland.
+# underground (cave dirt, basalt, tunnels). These are the occasional one-shot sounds; the continuous background
+# loops (wasteland.ogg, cave.ogg, sewer.ogg, ...) play through area_ambience.yml instead.
+# Priorities sit above every Wizden ambientMusic (highest is 5): AmbientMusicFilterSystem mutes Wizden tracks,
+# so a Wizden track that outranked these would leave silence (AmbientMusicFilterTest checks this).
 
 - type: soundCollection
   id: F14AmbienceWasteland
   files:
-  - /Audio/WildWanamingo/DesertRose/Ambience/wasteland.ogg
   - /Audio/WildWanamingo/DesertRose/Ambience/ambigen_1.ogg
   - /Audio/WildWanamingo/DesertRose/Ambience/ambigen_2.ogg
   - /Audio/WildWanamingo/DesertRose/Ambience/bird_1.ogg
@@ -31,9 +32,6 @@
 - type: soundCollection
   id: F14AmbienceIndoors
   files:
-  - /Audio/WildWanamingo/DesertRose/Ambience/building.ogg
-  - /Audio/WildWanamingo/DesertRose/Ambience/shack.ogg
-  - /Audio/WildWanamingo/DesertRose/Ambience/warehouse.ogg
   - /Audio/WildWanamingo/DesertRose/Ambience/ambigen_3.ogg
   - /Audio/WildWanamingo/DesertRose/Ambience/ambigen_4.ogg
   - /Audio/WildWanamingo/DesertRose/Ambience/ambigen_5.ogg
@@ -49,11 +47,7 @@
 - type: soundCollection
   id: F14AmbienceUnderground
   files:
-  - /Audio/WildWanamingo/DesertRose/Ambience/cave.ogg
   - /Audio/WildWanamingo/DesertRose/Ambience/drops.ogg
-  - /Audio/WildWanamingo/DesertRose/Ambience/sewer.ogg
-  - /Audio/WildWanamingo/DesertRose/Ambience/vaulttec_vault.ogg
-  - /Audio/WildWanamingo/DesertRose/Ambience/enclave_vault.ogg
   - /Audio/WildWanamingo/DesertRose/Ambience/ambigen_9.ogg
   - /Audio/WildWanamingo/DesertRose/Ambience/ambigen_15.ogg
   - /Audio/WildWanamingo/DesertRose/Ambience/ambigen_16.ogg
@@ -69,7 +63,7 @@
     collection: F14AmbienceWasteland
   fadeIn: true
   interruptable: true
-  priority: 3
+  priority: 13
   conditions:
   - !type:OnMapGridCondition
   - !type:IsGhostCondition
@@ -83,7 +77,7 @@
     collection: F14AmbienceIndoors
   fadeIn: true
   interruptable: true
-  priority: 4
+  priority: 14
   conditions:
   - !type:NearbyTilesPercentCondition
     ignoreAnchored: true
@@ -150,7 +144,7 @@
     collection: F14AmbienceUnderground
   fadeIn: true
   interruptable: true
-  priority: 6
+  priority: 16
   conditions:
   - !type:NearbyTilesPercentCondition
     ignoreAnchored: true
