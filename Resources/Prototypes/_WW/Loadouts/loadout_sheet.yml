@@ -4684,15 +4684,15 @@
     tier: 2
 
 - type: loadout
-  id: F14SheetLegionWeaponSMG12mm
-  dummyEntity: F14WeaponSMG12mm
+  id: F14SheetLegionWeaponSMG12mm # The advanced SMG; the ID stays so saved characters keep their pick
+  dummyEntity: F14WeaponSMG12mmAdvanced
   storage:
     WWPrimary:
-    - F14WeaponSMG12mm
+    - F14WeaponSMG12mmAdvanced
     WWBag:
-    - F14MagazineSMG12mm
-    - F14MagazineSMG12mm
-    - F14MagazineSMG12mm
+    - F14TopMagazineSMG12mm
+    - F14TopMagazineSMG12mm
+    - F14TopMagazineSMG12mm
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearLegion
