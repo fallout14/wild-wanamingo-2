@@ -1,0 +1,22 @@
+# WW: leather boots that grip like combat boots, for the NCR loadout sheet.
+
+- type: entity
+  parent: F14ClothingBootsLeather
+  id: F14ClothingBootsLeatherCombat
+  name: leather combat boots
+  description: Brown leather boots with thick treaded soles that keep their grip.
+  components:
+  - type: NoSlip
+
+- type: entity
+  parent: F14ClothingBootsLeatherCombat
+  id: F14ClothingBootsLeatherCombatFilled
+  suffix: Filled
+  components:
+  - type: ContainerContainer  # spawn state
+    containers:
+      item: !type:ContainerSlot {}
+  - type: ContainerFill
+    containers:
+      item:
+      - F14CombatKnife

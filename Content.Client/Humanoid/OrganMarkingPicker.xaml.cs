@@ -13,6 +13,7 @@ public sealed partial class OrganMarkingPicker : Control
 {
     [Dependency] private MarkingManager _marking = default!;
     [Dependency] private ILocalizationManager _loc = default!;
+    [Dependency] private IPrototypeManager _prototype = default!; // WW Change
 
     private readonly MarkingsViewModel _markingsModel;
     private readonly HashSet<HumanoidVisualLayers> _layers;
@@ -70,6 +71,14 @@ public sealed partial class OrganMarkingPicker : Control
 
             if (allMarkings.Count == 0)
                 continue;
+
+            // WW Change - no tab for a layer whose markings group allows none
+            if (_markingsModel.EnforceLimits
+                && _prototype.Index(_group).Limits.TryGetValue(layer, out var limits)
+                && limits.Limit == 0)
+            {
+                continue;
+            }
 
             var control = new LayerMarkingPicker(_markingsModel, _organ, layer, allMarkings);
             LayerTabs.AddChild(control);

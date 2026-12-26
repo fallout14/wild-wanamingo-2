@@ -17,6 +17,7 @@ namespace Content.IntegrationTests.Tests._WW;
 public sealed class NcrLoadoutTest : GameTest
 {
     private static readonly ProtoId<JobPrototype> WeaponSpecialist = "F14NCRWeaponSpecialist";
+    private static readonly ProtoId<JobPrototype> HeavyTrooper = "F14NCRHeavyTrooper";
     private static readonly ProtoId<JobPrototype> Medic = "F14NCRMedic";
     private static readonly ProtoId<JobPrototype> Trooper = "F14NCRTrooper";
     private static readonly ProtoId<JobPrototype> Doctor = "F14NCRDoctor";
@@ -70,11 +71,16 @@ public sealed class NcrLoadoutTest : GameTest
             var profile = HumanoidCharacterProfile.RandomWithSpecies("Human");
 
             var specialist = spawning.SpawnPlayerMob(map.GridCoords, WeaponSpecialist, profile, null);
-            // The specialist vest and helmet by default; the heavy trooper picks power armour on the loadout sheet.
             Assert.That(Worn(specialist, "outerClothing"), Is.EqualTo("F14NCRPouchedCombatArmor"));
             Assert.That(Worn(specialist, "head"), Is.EqualTo("F14ClothingHeadHatNCRHelmetMetalDesert"));
             Assert.That(Worn(specialist, "belt"), Is.EqualTo("F14ClothingBeltNCR"));
-            Assert.That(Worn(specialist, "gloves"), Is.EqualTo("F14ClothingHandsGlovesLeather"));
+            Assert.That(Worn(specialist, "gloves"), Is.EqualTo("F14ClothingHandsGlovesLeatherCombat"));
+
+            // The suit's helmet and gauntlets only deploy onto a bare head and hands.
+            var heavy = spawning.SpawnPlayerMob(map.GridCoords, HeavyTrooper, profile, null);
+            Assert.That(Worn(heavy, "outerClothing"), Is.EqualTo("F14NCRHeavyTrooperSalvagedPowerArmorT45"));
+            Assert.That(Worn(heavy, "head"), Is.Null);
+            Assert.That(Worn(heavy, "gloves"), Is.Null);
 
             var doctor = spawning.SpawnPlayerMob(map.GridCoords, Doctor, profile, null);
             Assert.That(Worn(doctor, "mask"), Is.EqualTo("ClothingMaskSterile"));

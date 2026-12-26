@@ -50,6 +50,36 @@ public abstract partial class ServerDbBase
     }
 
     /// <summary>
+    /// Every rank a player picked to wear, over all their characters.
+    /// </summary>
+    public async Task<List<FactionRankPick>> GetFactionRankPicksAsync(Guid player, CancellationToken cancel)
+    {
+        await using var db = await GetDb(cancel);
+        return await db.DbContext.Set<FactionRankPick>()
+            .Where(p => p.PlayerId == player)
+            .ToListAsync(cancel);
+    }
+
+    /// <summary>
+    /// Saves the rank a player picked for one character slot and pin progression.
+    /// </summary>
+    public async Task SetFactionRankPickAsync(Guid player, int slot, string progression, string pin)
+    {
+        await using var db = await GetDb();
+        var set = db.DbContext.Set<FactionRankPick>();
+        var row = await set.SingleOrDefaultAsync(p =>
+            p.PlayerId == player && p.Slot == slot && p.Progression == progression);
+        if (row == null)
+        {
+            row = new FactionRankPick { PlayerId = player, Slot = slot, Progression = progression };
+            set.Add(row);
+        }
+
+        row.Pin = pin;
+        await db.DbContext.SaveChangesAsync();
+    }
+
+    /// <summary>
     /// Everyone whitelisted for any of these jobs, with their last seen name, for the faction roster.
     /// </summary>
     public async Task<List<(Guid Player, string Name, string Job)>> GetJobWhitelistHoldersAsync(

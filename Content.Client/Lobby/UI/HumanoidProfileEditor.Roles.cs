@@ -314,6 +314,9 @@ public sealed partial class HumanoidProfileEditor
                 _jobPriorities.Add((job.ID, selector));
                 jobContainer.AddChild(selector);
                 jobContainer.AddChild(loadoutWindowBtn);
+                // WW Change - rank picker for jobs with rank pins
+                if (Content.Client._WW.Roles.FactionRankPicker.Create(CharacterSlot, job.ID, _prototypeManager) is { } rankPicker)
+                    jobContainer.AddChild(rankPicker);
                 // WW Change - jobs in a tier go in its collapsible row
                 Content.Client._WW.Roles.JobTierRow.ContainerFor(category, tierRows, job.ID, _prototypeManager, _sprite)
                     .AddChild(jobContainer);

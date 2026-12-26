@@ -6960,7 +6960,7 @@ N14WeaponRifle556Pipe: F14WeaponRifle556Pipe
 N14WeaponRifle556R91: F14WeaponRifle556R91
 N14WeaponRifle556Scout: F14WeaponRifle556Scout
 N14WeaponRifle556Service: F14WeaponRifle556Service
-N14WeaponRifle556ServiceScoped: F14WeaponRifle556ServiceScoped
+N14WeaponRifle556ServiceScoped: F14WeaponRifle556Service
 N14WeaponRifle762Canadian: F14WeaponRifle762Canadian
 N14WeaponRifle762MarksmanCanadian: F14WeaponRifle303MarksmanCanadian
 N14WeaponRifle762SKS: F14WeaponRifle762SKS
@@ -7896,7 +7896,6 @@ F14SpawnPointNCREngineer: null
 F14SpawnPointNCRExecutiveOfficer: null
 F14SpawnPointNCRFieldRanger: null
 F14SpawnPointNCRFirstSergeant: null
-F14SpawnPointNCRHeavyTrooper: null
 F14SpawnPointNCRHeavyTrooperLead: null
 F14SpawnPointNCRLTCol: null
 F14SpawnPointNCRMPInvestigator: null
@@ -7956,3 +7955,6 @@ F14SpawnPointTribalHealer: F14SpawnPointWillowersShaman
 # WW Change (2026-12-04): F14 IDs for the MS13 metal and wood tables (Wizden Table/TableWood stay as parents).
 Table: F14TableMetal
 TableWood: F14TableWood
+
+# WW (2026-12-25): the scoped service rifle is gone, the service rifle shows a mounted scope itself.
+F14WeaponRifle556ServiceScoped: F14WeaponRifle556Service

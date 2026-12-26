@@ -109,8 +109,20 @@ public sealed class LoadoutSheetTest : GameTest
             Assert.That(Valid("F14NCRBaseCommander", "F14SheetNCRWeaponRifle556Service"), Is.True);
 
             // Specialist gear stays with the specialists, whatever the rank.
-            Assert.That(Valid("F14NCRWeaponSpecialist", "F14SheetNCRWeaponLMG"), Is.True);
-            Assert.That(Valid("F14NCRBaseCommander", "F14SheetNCRWeaponLMG"), Is.False);
+            foreach (var heavy in new[]
+                     {
+                         "F14SheetNCRWeaponLMG", "F14SheetNCRWeaponMinigun", "F14SheetNCRSuperSledgeHammer",
+                         "F14SheetNCRClothingOuterPowerArmorT45NCRSalvaged",
+                     })
+            {
+                Assert.That(Valid("F14NCRHeavyTrooper", heavy), Is.True, heavy);
+                Assert.That(Valid("F14NCRWeaponSpecialist", heavy), Is.False, heavy);
+                Assert.That(Valid("F14NCRBaseCommander", heavy), Is.False, heavy);
+            }
+
+            Assert.That(Valid("F14NCRQuartermaster", "F14SheetNCRClothingHeadHatNCRBeretQM"), Is.True);
+            Assert.That(Valid("F14NCRBaseCommander", "F14SheetNCRClothingHeadHatNCRBeretQM"), Is.False);
+            Assert.That(Valid("F14NCRTrooper", "F14SheetNCRClothingNeckCloakNCR"), Is.True);
 
             // Supplies belong to their own job.
             Assert.That(Valid("F14NCRTrooper", "F14SheetSuppliesNCRTrooper"), Is.True);
@@ -130,13 +142,11 @@ public sealed class LoadoutSheetTest : GameTest
             }
 
             // Leather gloves are open to every NCR job.
-            Assert.That(Valid("F14NCRTrooper", "F14SheetNCRClothingHandsGlovesLeather"), Is.True);
+            Assert.That(Valid("F14NCRTrooper", "F14SheetNCRClothingHandsGlovesLeatherCombat"), Is.True);
 
-            // Every NCR job may wear the pouched vest; the QM uniform and CO dress jacket go with their posts.
+            // Every NCR job may wear the pouched vest; the CO dress jacket goes with its posts.
             Assert.That(Valid("F14NCRTrooper", "F14SheetNCRClothingOuterNCRPouchedVestDesert"), Is.True);
             Assert.That(Valid("F14NCRGarrisonTrooper", "F14SheetNCRClothingOuterNCRPouchedVestDesert"), Is.True);
-            Assert.That(Valid("F14NCRQuartermaster", "F14SheetNCRClothingOuterNCRQuartermaster"), Is.True);
-            Assert.That(Valid("F14NCRBaseCommander", "F14SheetNCRClothingOuterNCRQuartermaster"), Is.False);
             Assert.That(Valid("F14NCRPlatoonLeader", "F14SheetNCRClothingOuterNCRDressJacketCO"), Is.True);
             Assert.That(Valid("F14NCRBaseCommander", "F14SheetNCRClothingOuterNCRDressJacketCO"), Is.True);
             Assert.That(Valid("F14NCRSquadLeader", "F14SheetNCRClothingOuterNCRDressJacketCO"), Is.False);
@@ -154,11 +164,17 @@ public sealed class LoadoutSheetTest : GameTest
         List<string> Options(string group) =>
             protoMan.Index<LoadoutGroupPrototype>(group).Loadouts.Select(l => l.Id).ToList();
 
-        // The skirmisher carbine replaced the paratrooper carbine; troopers also get the service rifle.
+        // The skirmisher carbine replaced the paratrooper carbine; troopers also get the service rifle,
+        // and everyone may take the butchered one.
         Assert.That(Options("F14SheetNCRGarrisonTrooperPrimary"),
-            Is.EquivalentTo(new[] { "F14SheetNCRWeaponRifle10mmSkirmisher" }));
+            Is.EquivalentTo(new[]
+                { "F14SheetNCRWeaponRifle10mmSkirmisher", "F14SheetNCRWeaponRifle556Butchered" }));
         Assert.That(Options("F14SheetNCRTrooperPrimary"),
-            Is.EquivalentTo(new[] { "F14SheetNCRWeaponRifle556Service", "F14SheetNCRWeaponRifle10mmSkirmisher" }));
+            Is.EquivalentTo(new[]
+            {
+                "F14SheetNCRWeaponRifle556Service", "F14SheetNCRWeaponRifle10mmSkirmisher",
+                "F14SheetNCRWeaponRifle556Butchered",
+            }));
 
         var removed = new[]
         {

@@ -147,7 +147,6 @@
     - Back
     - suitStorage
   - type: Sprite
-    scale: 0.8, 0.8
     sprite: Nuclear14/Objects/Weapons/Guns/Rifles/servicerifleicon.rsi
     layers:
       - state: base
@@ -155,11 +154,11 @@
       - state: mag-0
         map: ["enum.GunVisualLayers.Mag"]
   - type: FirearmAttachmentHost
-    suppressorVisualOffset: 1.15625, 0.46875 # WW Change - per-gun suppressor art
-    visualOrientation: Horizontal
+    visualOrientation: Diagonal # WW Change - 32x32 icon, attachments mount like on the scout carbine
     enableOpticSlot: true
     # The attachment art uses its lower-left pixel as the mounting origin.
-    muzzleVisualOffset: 0.96875, 0.46875
+    muzzleVisualOffset: 0.875, 0.90625
+    bayonetVisualOffset: 0.84375, 0.71875
     opticSlot:
       name: Optic
       priority: 4
@@ -184,8 +183,8 @@
         components:
         - BayonetAttachment
     # WW Change - attachment overlay placement
-    opticVisualRsi: /Textures/Nuclear14/Objects/Weapons/Guns/Rifles/servicerifleicon.rsi
-    opticVisualState: scope
+    opticVisualState: carbine_scope
+    opticVisualOffset: 0.21875, 0.5
   - type: FirearmSearCompatible
     allowBurst: true
     allowFullAuto: true
@@ -222,84 +221,6 @@
             - F14Cartridge556Rifle
   - type: StaticPrice
     price: 100
-
-- type: entity
-  name: scoped service rifle
-  parent: F14WeaponRifleBase
-  id: F14WeaponRifle556ServiceScoped
-  description: A cheaply mass-produced post-war rifle made by the NCR, chambered in 5.56 ammo. This one features an optic mounted on the carry handle.
-  components:
-  - type: ContainerContainer  # spawn state
-    containers:
-      gun_magazine: !type:ContainerSlot
-        ent: null
-        showEnts: False
-        occludes: True
-      gun_chamber: !type:ContainerSlot
-        ent: null
-        showEnts: False
-        occludes: True
-      weapon_muzzle: !type:ContainerSlot
-        ent: null
-        showEnts: False
-        occludes: True
-  - type: Item
-    sprite: Nuclear14/Objects/Weapons/Guns/Rifles/scopedservicerifle.rsi
-  - type: Clothing
-    sprite: Nuclear14/Objects/Weapons/Guns/Rifles/scopedservicerifle.rsi
-    quickEquip: false
-    slots:
-    - Back
-    - suitStorage
-  - type: Sprite
-    scale: 0.8, 0.8
-    sprite: Nuclear14/Objects/Weapons/Guns/Rifles/scopedservicerifleicon.rsi
-    layers:
-      - state: base
-        map: ["enum.GunVisualLayers.Base"]
-      - state: mag-0
-        map: ["enum.GunVisualLayers.Mag"]
-  - type: FirearmAttachmentHost
-    suppressorVisualOffset: 1.15625, 0.46875 # WW Change - per-gun suppressor art
-    visualOrientation: Horizontal
-    muzzleVisualOffset: 0.96875, 0.46875
-  - type: WWScope # WW Change - Wizden-style wield-to-look-ahead (was the Misfits scope toggle)
-    magnifications: [ 4 ]
-  - type: FirearmSearCompatible
-    allowBurst: true
-    allowFullAuto: true
-  - type: Gun
-    minAngle: 21 # Corvax-Change
-    maxAngle: 38 # Corvax-Change
-    angleIncrease: 4
-    angleDecay: 16
-    fireRate: 4 # Corvax-Change
-    soundGunshot: # WW Change - Desert Rose sound
-      collection: F14DRGunshotVarmint
-    selectedMode: SemiAuto
-    availableModes:
-    - SemiAuto
-  - type: ItemSlots
-    slots:
-      gun_magazine:
-        name: Magazine
-        startingItem: F14Magazine556Rifle
-        insertSound: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
-        ejectSound: /Audio/Weapons/Guns/MagOut/ltrifle_magout.ogg
-        priority: 2
-        whitelist:
-          tags:
-            - F14Magazine556Rifle
-      gun_chamber:
-        name: Chamber
-        startingItem: F14Cartridge556Rifle
-        priority: 1
-        whitelist:
-          tags:
-            - F14Cartridge556Rifle
-  # #Misfits Add — built-in scope on scoped service rifle (explicitly described as having an optic)
-  # - type: N14Scope
-  #   eyeOffset: 5
 
 - type: entity
   name: scout carbine # WW Change - renamed from scout rifle
@@ -1084,10 +1005,6 @@
         ent: null
         showEnts: False
         occludes: True
-      weapon_optic: !type:ContainerSlot
-        ent: null
-        showEnts: False
-        occludes: True
   - type: Clothing
     sprite: Nuclear14/Objects/Weapons/Guns/Rifles/butcheredrifle.rsi
     quickEquip: false
@@ -1135,22 +1052,9 @@
             - F14Cartridge556Rifle
   - type: StaticPrice
     price: 40
-  - type: FirearmAttachmentHost # WW Change - too hacked-up for a suppressor or bayonet, but takes a scope
-    muzzleSlot:
-      locked: true
-    enableOpticSlot: true
-    opticSlot:
-      name: Optic
-      priority: 4
-      insertOnInteract: true
-      ejectOnInteract: false
-      ejectOnUse: false
-      disableEject: true
-      whitelist:
-        tags:
-        - F14RifleScope
-    opticVisualState: carbine_scope
-    opticVisualOffset: 0.1875, 0.5
+  - type: FirearmAttachmentHost # WW Change - takes a suppressor or bayonet, but no scope
+    muzzleVisualOffset: 0.75, 0.78125
+    bayonetVisualOffset: 0.71875, 0.59375
 
 # ============================================================
 # Misfits Add — M1 Garand family

@@ -1,0 +1,104 @@
+# WW: the Survivalist's Rifle from Fallout: New Vegas (Honest Hearts), a service rifle rechambered for 12.7mm pistol rounds.
+# Held and worn it uses the service rifle's art.
+
+- type: entity
+  parent: F14WeaponRifleBase
+  id: F14WeaponRifle127Survivalist
+  name: Survivalist's Rifle
+  description: A weathered service rifle rechambered to fire 12.7mm rounds. The worn wood and careful field repairs speak of someone who lived alone in the wastes for a very long time.
+  components:
+  - type: ContainerContainer  # spawn state
+    containers:
+      gun_magazine: !type:ContainerSlot
+        ent: null
+        showEnts: False
+        occludes: True
+      gun_chamber: !type:ContainerSlot
+        ent: null
+        showEnts: False
+        occludes: True
+      weapon_muzzle: !type:ContainerSlot
+        ent: null
+        showEnts: False
+        occludes: True
+      weapon_optic: !type:ContainerSlot
+        ent: null
+        showEnts: False
+        occludes: True
+  - type: Sprite
+    sprite: WildWanamingo/Objects/Weapons/Guns/survivalist_rifle.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Item
+    sprite: Nuclear14/Objects/Weapons/Guns/Rifles/servicerifle.rsi
+  - type: Clothing
+    sprite: Nuclear14/Objects/Weapons/Guns/Rifles/servicerifle.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: FirearmAttachmentHost
+    muzzleVisualOffset: 0.8125, 0.84375
+    bayonetVisualOffset: 0.78125, 0.65625
+    enableOpticSlot: true
+    opticVisualState: carbine_scope
+    opticVisualOffset: 0.21875, 0.5
+    opticSlot:
+      name: Optic
+      priority: 4
+      insertOnInteract: true
+      ejectOnInteract: false
+      ejectOnUse: false
+      disableEject: true
+      whitelist:
+        tags:
+        - F14RifleScope
+    # Bayonets only, like the service rifle.
+    muzzleSlot:
+      name: Muzzle attachment
+      priority: 3
+      insertOnInteract: true
+      ejectOnInteract: false
+      ejectOnUse: false
+      disableEject: true
+      whitelist:
+        components:
+        - BayonetAttachment
+  - type: GunDamageModifier
+    damage: # 12.7mm deals 25, so 38 a shot
+      types:
+        Piercing: 13
+  - type: Gun
+    minAngle: 21
+    maxAngle: 38
+    angleIncrease: 4
+    angleDecay: 16
+    fireRate: 3
+    soundGunshot:
+      collection: F14Pistol12mmGunshot
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: F14MagazinePistol12mm
+        insertSound: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/ltrifle_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - F14MagazinePistol12mm
+      gun_chamber:
+        name: Chamber
+        startingItem: F14CartridgePistol127
+        priority: 1
+        whitelist:
+          tags:
+          - F14CartridgePistol127
+  - type: StaticPrice
+    price: 900

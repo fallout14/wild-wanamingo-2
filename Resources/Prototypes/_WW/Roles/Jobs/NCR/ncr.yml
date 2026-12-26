@@ -47,7 +47,7 @@
     outerClothing: F14NCRCommandArmor
     shoes: F14ClothingBootsCombatFilled
     belt: F14ClothingBeltRevolver
-    gloves: F14ClothingHandsGlovesLeather
+    gloves: F14ClothingHandsGlovesLeatherCombat
     eyes: ClothingEyesGlassesSunglasses
     pocket2: F14WalkieTalkieNCR # WW Change - leaders carry a walkie-talkie instead of an earpiece (batch 5)
     id: F14NCRCommanderPipboy
@@ -99,7 +99,7 @@
     outerClothing: F14NCROfficerArmor
     shoes: F14ClothingBootsCombatFilled
     belt: F14ClothingBeltRevolver
-    gloves: F14ClothingHandsGlovesLeather
+    gloves: F14ClothingHandsGlovesLeatherCombat
     eyes: ClothingEyesGlassesSunglasses
     pocket2: F14WalkieTalkieNCR # WW Change - leaders carry a walkie-talkie instead of an earpiece (batch 5)
     id: F14IDNCRDogtagOfficer
@@ -186,7 +186,7 @@
     outerClothing: F14NCROfficerArmor
     shoes: F14ClothingBootsCombatFilled
     belt: F14ClothingBeltRevolver
-    gloves: F14ClothingHandsGlovesLeather
+    gloves: F14ClothingHandsGlovesLeatherCombat
     eyes: ClothingEyesGlassesSunglasses
     pocket2: F14RadioHandheld # WW Change - MS13 sprite
     id: F14IDNCRDogtagNCRRO
@@ -225,7 +225,7 @@
   equipment:
     head: F14ClothingHeadHatNCRHelmetMetalDesert
     back: F14ClothingBackpackNCR
-    gloves: F14ClothingHandsGlovesLeather
+    gloves: F14ClothingHandsGlovesLeatherCombat
     jumpsuit: F14ClothingUniformMS13NcrFatiguesNco
     shoes: F14ClothingBootsCombatFilled
     belt: F14ClothingBeltRevolver
@@ -265,15 +265,53 @@
   id: F14NCRWeaponSpecialistGear
   # WW Change - weapons and supplies are picked on the loadout sheet (_WW/Loadouts/loadout_sheet.yml)
   equipment:
-    # The specialist vest and helmet by default; the heavy trooper picks the salvaged T-45 on the loadout sheet.
     head: F14ClothingHeadHatNCRHelmetMetalDesert
     outerClothing: F14NCRPouchedCombatArmor
     back: F14ClothingBackpackNCR
     jumpsuit: F14ClothingUniformNCRDesert
     shoes: F14ClothingBootsLeatherFilled
     belt: F14ClothingBeltNCR
-    gloves: F14ClothingHandsGlovesLeather
+    gloves: F14ClothingHandsGlovesLeatherCombat
     id: F14IDNCRDogtagWS
+  storage:
+    back:
+    - F14IFAKMilitary
+    - F14ClothingMaskMS13Ncr
+
+# WW (2026-12-25): split off from the Weapon Specialist, who used to pick the salvaged T-45, LMG and minigun.
+- type: job
+  id: F14NCRHeavyTrooper
+  name: job-name-ncr-heavy-trooper
+  description: job-description-ncr-heavy-trooper
+  playTimeTracker: F14NCRHeavyTrooper
+  requirements:
+  - !type:SpeciesRequirement
+    species:
+    - Human
+    - F14Ghoul
+  startingGear: F14NCRHeavyTrooperGear
+  icon: F14JobIconNcrSpec
+  supervisors: job-supervisors-ncr-sergeant
+  access:
+  - F14NCR
+  special:
+  - !type:AddComponentSpecial
+    components:
+      - type: NpcFactionMember
+        factions:
+          - F14Wastelander
+          - F14NCR
+
+- type: startingGear
+  id: F14NCRHeavyTrooperGear
+  equipment:
+    # No helmet or gloves: the power armor's own only deploy onto empty slots.
+    outerClothing: F14NCRHeavyTrooperSalvagedPowerArmorT45
+    back: F14ClothingBackpackNCR
+    jumpsuit: F14ClothingUniformNCRDesert
+    shoes: F14ClothingBootsLeatherCombatFilled
+    belt: F14ClothingBeltNCR
+    id: F14IDNCRDogtagHeavyTrooper
   storage:
     back:
     - F14IFAKMilitary

@@ -959,6 +959,42 @@ namespace Content.Server.Database.Migrations.Postgres
                     b.ToTable("faction_rank_override", (string)null);
                 });
 
+            modelBuilder.Entity("Content.Server.Database.FactionRankPick", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("faction_rank_pick_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Pin")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("pin");
+
+                    b.Property<Guid>("PlayerId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("player_id");
+
+                    b.Property<string>("Progression")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("progression");
+
+                    b.Property<int>("Slot")
+                        .HasColumnType("integer")
+                        .HasColumnName("slot");
+
+                    b.HasKey("Id")
+                        .HasName("PK_faction_rank_pick");
+
+                    b.HasIndex("PlayerId", "Slot", "Progression")
+                        .IsUnique();
+
+                    b.ToTable("faction_rank_pick", (string)null);
+                });
+
             modelBuilder.Entity("Content.Server.Database.HelpTicketEvent", b =>
                 {
                     b.Property<int>("Id")

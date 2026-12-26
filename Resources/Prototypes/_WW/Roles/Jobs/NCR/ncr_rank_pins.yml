@@ -91,6 +91,19 @@
     entity: F14ClothingNeckPinNCRCorporal
 
 - type: ncrRankPinProgression
+  id: F14NCRHeavyTrooperRankPins
+  jobs:
+  - F14NCRHeavyTrooper
+  tracker: F14NCRHeavyTrooper
+  thresholds:
+  - min: 0 # 0 hours
+    entity: F14ClothingNeckPinNCRPrivate
+  - min: 72000 # 20 hours
+    entity: F14ClothingNeckPinNCRPrivate1st
+  - min: 144000 # 40 hours
+    entity: F14ClothingNeckPinNCRSpecialist
+
+- type: ncrRankPinProgression
   id: F14NCRMedicRankPins
   jobs:
   - F14NCRMedic

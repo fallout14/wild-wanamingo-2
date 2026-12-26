@@ -73,7 +73,6 @@ public sealed class WeaponModsTest : GameTest
     private static readonly (string Id, bool Burst, bool Auto)[] SearGuns =
     {
         ("F14WeaponRifle556Service", true, true),
-        ("F14WeaponRifle556ServiceScoped", true, true),
         ("F14WeaponRifle556Marksman", true, true),
         ("F14WeaponRifle556Rangemaster", true, true),
         ("F14WeaponRifle556Mini14", true, true),

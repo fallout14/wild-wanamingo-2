@@ -9,6 +9,9 @@ using Content.Server._WW.Roles; // WW Change - faction ranks
 using Content.Server.Chat.Managers; // WW Change - faction ranks
 using Content.Shared.Inventory; // WW Change - faction ranks
 using Content.Shared.Roles;
+using Content.Server.Preferences.Managers; // WW Change - rank picker
+using Content.Shared._Misfits.RankTitle; // WW Change - rank picker
+using Robust.Shared.Player; // WW Change - rank picker
 using Content.Server._Misfits.Clothing.Pins; // WW Change - pins on the uniform
 using Content.Shared._Misfits.Clothing.Pins; // WW Change - pins on the uniform
 using Content.Shared.Clothing.Components; // WW Change - pins on the uniform
@@ -25,6 +28,7 @@ public sealed partial class NCRRankPinSpawnSystem : EntitySystem
     [Dependency] private InventorySystem _inventory = default!; // WW Change - faction ranks
     [Dependency] private IChatManager _chat = default!; // WW Change - faction ranks
     [Dependency] private ClothingPinSystem _pins = default!; // WW Change - pins on the uniform
+    [Dependency] private IServerPreferencesManager _preferences = default!; // WW Change - rank picker
 
     public override void Initialize() =>
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
@@ -51,12 +55,50 @@ public sealed partial class NCRRankPinSpawnSystem : EntitySystem
         if (progression == null)
             return;
 
-        if (!_playTime.TryGetTrackerTimes(args.Player, out var times))
+        // WW Change start - faction ranks: leadership's grant or cap, the player's own pick and one-at-a-time pins
+        // adjust what playtime earned
+        var earned = GetEarned(args.Player, progression);
+        int? slot = _preferences.TryGetCachedPreferences(args.Player.UserId, out var prefs)
+            ? prefs.SelectedCharacterIndex
+            : null;
+        var index = _factionRank.PickThreshold(progression, args.Player.UserId, earned, slot, out var full);
+        if (full is { } fullPin && _proto.TryIndex(fullPin, out var fullProto))
+        {
+            _chat.DispatchServerMessage(args.Player,
+                Loc.GetString("faction-rank-pin-full", ("rank", fullProto.Name)));
+        }
+        else
+        {
+            // Nobody moves up past their own pick by themselves, so tell them when a higher rank is open.
+            var highest = _factionRank.GetHighest(progression, args.Player.UserId, earned);
+            if (index < highest
+                && _proto.TryIndex(progression.Thresholds[highest].Entity, out var higher)
+                && higher.TryGetComponent<RankTitleComponent>(out var title, EntityManager.ComponentFactory))
+            {
+                _chat.DispatchServerMessage(args.Player,
+                    Loc.GetString("faction-rank-available", ("rank", title.RankTitle)));
+            }
+        }
+
+        if (index < 0)
             return;
 
-        var totalSeconds = GetTrackerSeconds(times, progression);
+        var pin = Spawn(progression.Thresholds[index].Entity, Transform(args.Mob).Coordinates);
+        if (!PlaceRankPin(args.Mob, pin)) // WW Change - the uniform first, so the neck stays free for cloaks
+            QueueDel(pin);
+        // WW Change end
+    }
 
-        // WW Change start - faction ranks: leadership's grant or cap and one-at-a-time pins adjust what playtime earned
+    // WW Change - rank picker
+    /// <summary>
+    /// Index of the highest threshold a player's playtime reaches, or -1 for none.
+    /// </summary>
+    public int GetEarned(ICommonSession player, NCRRankPinProgressionPrototype progression)
+    {
+        if (!_playTime.TryGetTrackerTimes(player, out var times))
+            return -1;
+
+        var totalSeconds = GetTrackerSeconds(times, progression);
         var earned = -1;
         for (var i = 0; i < progression.Thresholds.Count; i++)
         {
@@ -67,20 +109,7 @@ public sealed partial class NCRRankPinSpawnSystem : EntitySystem
             }
         }
 
-        var index = _factionRank.PickThreshold(progression, args.Player.UserId, earned, out var full);
-        if (full is { } fullPin && _proto.TryIndex(fullPin, out var fullProto))
-        {
-            _chat.DispatchServerMessage(args.Player,
-                Loc.GetString("faction-rank-pin-full", ("rank", fullProto.Name)));
-        }
-
-        if (index < 0)
-            return;
-
-        var pin = Spawn(progression.Thresholds[index].Entity, Transform(args.Mob).Coordinates);
-        if (!PlaceRankPin(args.Mob, pin)) // WW Change - the uniform first, so the neck stays free for cloaks
-            QueueDel(pin);
-        // WW Change end
+        return earned;
     }
 
     // WW Change - pins on the uniform

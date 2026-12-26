@@ -1,5 +1,6 @@
 # Loadout sheet (fallout14-template's character-sheet loadouts, rebuilt on Wizden role loadouts).
-# GENERATED from the retired issue kits and job starting gear; see D:/GitHub/Reports/ww2-loadout-sheet.md.
+# First generated from the retired issue kits and job starting gear (D:/GitHub/Reports/ww2-loadout-sheet.md), edited by
+# hand since 2026-12-25: don't rerun the generator over it.
 # Each sheet slot is a loadout group. Clothing groups are shared by a faction and optional: an empty slot keeps the
 # job's own starting gear. Weapon and supply groups are per job, with the job's old kit picks first as defaults.
 # GearRank effects lock gear to a rank on the faction's gear ladder, or to the jobs whose kits carried it.
@@ -11,6 +12,7 @@
     F14NCRGarrisonTrooper: 1
     F14NCRMedic: 2
     F14NCRWeaponSpecialist: 2
+    F14NCRHeavyTrooper: 2
     F14NCRSquadLeader: 3
     F14NCRDoctor: 3
     F14NCRQuartermaster: 3
@@ -93,7 +95,7 @@
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
-    jobs: [ F14NCRGarrisonTrooper, F14NCRMedic, F14NCRQuartermaster, F14NCRSquadLeader, F14NCRWeaponSpecialist ]
+    jobs: [ F14NCRQuartermaster ]
 
 - type: loadout
   id: F14SheetNCRClothingHeadHatNCRSlouch
@@ -134,7 +136,6 @@
   - F14SheetNCRClothingEyesGlassesPilot
   - F14SheetNCRClothingEyesGlassesWelding
   - F14SheetNCRClothingEyesSunGlasses
-  - F14SheetNCRClothingEyesNCRGoggles
 
 - type: loadout
   id: F14SheetNCRSS14ClothingEyesGlassesSunglasses
@@ -209,16 +210,6 @@
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
 
-- type: loadout
-  id: F14SheetNCRClothingEyesNCRGoggles
-  equipment:
-    eyes: F14ClothingEyesNCRGoggles
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCR
-    tier: 4
-    jobs: [ F14NCRBaseCommander, F14NCRDoctor, F14NCRGarrisonTrooper, F14NCRMedic, F14NCRPlatoonLeader, F14NCRSquadLeader, F14NCRTrooper, F14NCRWeaponSpecialist ]
-
 - type: loadoutGroup
   id: F14SheetNCRMask
   name: loadout-group-sheet-mask
@@ -226,14 +217,10 @@
   minLimit: 0
   loadouts:
   - F14SheetNCRSS14ClothingMaskSterile
-  - F14SheetNCRSS14ClothingMaskBandSkull
   - F14SheetNCRSS14ClothingMaskGas
   - F14SheetNCRSS14ClothingMaskNeckGaiter
-  - F14SheetNCRClothingMaskBlackBalaclava
   - F14SheetNCRClothingMaskBrownBalaclava
-  - F14SheetNCRClothingMaskBrownMask
-  - F14SheetNCRClothingMaskGreenMask
-  - F14SheetNCRClothingMaskWhiteBalaclava
+  - F14SheetNCRClothingMaskSkirmisher
 
 - type: loadout
   id: F14SheetNCRSS14ClothingMaskSterile
@@ -243,14 +230,6 @@
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
     jobs: [ F14NCRGarrisonTrooper, F14NCRMedic ]
-
-- type: loadout
-  id: F14SheetNCRSS14ClothingMaskBandSkull
-  equipment:
-    mask: ClothingMaskBandSkull
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCR
 
 - type: loadout
   id: F14SheetNCRSS14ClothingMaskGas
@@ -269,42 +248,18 @@
     ladder: F14GearNCR
 
 - type: loadout
-  id: F14SheetNCRClothingMaskBlackBalaclava
-  equipment:
-    mask: F14ClothingMaskBlackBalaclava
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCR
-
-- type: loadout
   id: F14SheetNCRClothingMaskBrownBalaclava
   equipment:
     mask: F14ClothingMaskBrownBalaclava
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
-    jobs: [ F14NCRBaseCommander, F14NCRDoctor, F14NCRGarrisonTrooper, F14NCRMedic, F14NCRPlatoonLeader, F14NCRSquadLeader, F14NCRTrooper, F14NCRWeaponSpecialist ]
+    jobs: [ F14NCRBaseCommander, F14NCRDoctor, F14NCRGarrisonTrooper, F14NCRMedic, F14NCRPlatoonLeader, F14NCRSquadLeader, F14NCRTrooper, F14NCRWeaponSpecialist, F14NCRHeavyTrooper ]
 
 - type: loadout
-  id: F14SheetNCRClothingMaskBrownMask
+  id: F14SheetNCRClothingMaskSkirmisher
   equipment:
-    mask: F14ClothingMaskBrownMask
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCR
-
-- type: loadout
-  id: F14SheetNCRClothingMaskGreenMask
-  equipment:
-    mask: F14ClothingMaskGreenMask
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCR
-
-- type: loadout
-  id: F14SheetNCRClothingMaskWhiteBalaclava
-  equipment:
-    mask: F14ClothingMaskWhiteBalaclava
+    mask: F14ClothingMaskSkirmisher
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
@@ -316,9 +271,9 @@
   minLimit: 0
   loadouts:
   - F14SheetNCRClothingNeckCloakNCR
+  - F14SheetNCRClothingNeckTownGuardMantle
   - F14SheetNCRClothingNeckCloakGhillie
   - F14SheetNCRClothingNeckMantleNCR
-  - F14SheetNCRClothingNeckROmantleNCR
 
 - type: loadout
   id: F14SheetNCRClothingNeckCloakNCR
@@ -327,7 +282,14 @@
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
-    tier: 2
+
+- type: loadout
+  id: F14SheetNCRClothingNeckTownGuardMantle
+  equipment:
+    neck: F14ClothingNeckTownGuardMantle
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
 
 - type: loadout
   id: F14SheetNCRClothingNeckCloakGhillie
@@ -336,7 +298,7 @@
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
-    jobs: [ F14NCRBaseCommander, F14NCRDoctor, F14NCRGarrisonTrooper, F14NCRMedic, F14NCRPlatoonLeader, F14NCRSquadLeader, F14NCRTrooper, F14NCRWeaponSpecialist ]
+    jobs: [ F14NCRBaseCommander, F14NCRDoctor, F14NCRGarrisonTrooper, F14NCRMedic, F14NCRPlatoonLeader, F14NCRSquadLeader, F14NCRTrooper, F14NCRWeaponSpecialist, F14NCRHeavyTrooper ]
 
 - type: loadout
   id: F14SheetNCRClothingNeckMantleNCR
@@ -346,15 +308,6 @@
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
     jobs: [ F14NCRBaseCommander, F14NCRPlatoonLeader, F14NCRSquadLeader, F14NCRWeaponSpecialist ]
-
-- type: loadout
-  id: F14SheetNCRClothingNeckROmantleNCR
-  equipment:
-    neck: F14ClothingNeckROmantleNCR
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCR
-    jobs: [ F14NCRQuartermaster ]
 
 - type: loadoutGroup
   id: F14SheetNCRJumpsuit
@@ -511,10 +464,7 @@
   - F14SheetNCRNCRHeavyCombatArmor
   - F14SheetNCRNCROfficerArmor
   - F14SheetNCRNCRCommandArmor
-  - F14SheetNCRClothingOuterNCRCorrectional
-  - F14SheetNCRClothingOuterNCRDressJacket
   - F14SheetNCRClothingOuterNCRDressJacketCO
-  - F14SheetNCRClothingOuterNCRQuartermaster
   - F14SheetNCRClothingOuterNCRCombatVeteranArmorDesert
 
 - type: loadout
@@ -540,7 +490,7 @@
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
-    jobs: [ F14NCRWeaponSpecialist ]
+    jobs: [ F14NCRHeavyTrooper ]
 
 - type: loadout
   id: F14SheetNCRNCRPouchedCombatArmor
@@ -579,22 +529,6 @@
     tier: 5
 
 - type: loadout
-  id: F14SheetNCRClothingOuterNCRCorrectional
-  equipment:
-    outerClothing: F14ClothingOuterNCRCorrectional
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCR
-
-- type: loadout
-  id: F14SheetNCRClothingOuterNCRDressJacket
-  equipment:
-    outerClothing: F14ClothingOuterNCRDressJacket
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCR
-
-- type: loadout
   id: F14SheetNCRClothingOuterNCRDressJacketCO
   equipment:
     outerClothing: F14ClothingOuterNCRDressJacketCO
@@ -602,15 +536,6 @@
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
     jobs: [ F14NCRBaseCommander, F14NCRPlatoonLeader ]
-
-- type: loadout
-  id: F14SheetNCRClothingOuterNCRQuartermaster
-  equipment:
-    outerClothing: F14ClothingOuterNCRQuartermaster
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCR
-    jobs: [ F14NCRQuartermaster ]
 
 - type: loadout
   id: F14SheetNCRClothingOuterNCRCombatVeteranArmorDesert
@@ -630,13 +555,10 @@
   loadouts:
   - F14SheetNCRClothingHandsGlovesNCR
   - F14SheetNCRClothingHandsMS13Nitrile
-  - F14SheetNCRClothingHandsGlovesLeather
+  - F14SheetNCRClothingHandsGlovesLeatherCombat
   - F14SheetNCRClothingHandsGlovesBlackLeather
-  - F14SheetNCRClothingHandsGlovesCloth
   - F14SheetNCRClothingHandsGlovesCombat
-  - F14SheetNCRClothingHandsGlovesDriver
   - F14SheetNCRClothingHandsGlovesPatrol
-  - F14SheetNCRClothingHandsMS13Fingerless
 
 - type: loadout
   id: F14SheetNCRClothingHandsGlovesNCR
@@ -656,9 +578,9 @@
     jobs: [ F14NCRGarrisonTrooper, F14NCRMedic ]
 
 - type: loadout
-  id: F14SheetNCRClothingHandsGlovesLeather
+  id: F14SheetNCRClothingHandsGlovesLeatherCombat
   equipment:
-    gloves: F14ClothingHandsGlovesLeather
+    gloves: F14ClothingHandsGlovesLeatherCombat
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
@@ -672,25 +594,9 @@
     ladder: F14GearNCR
 
 - type: loadout
-  id: F14SheetNCRClothingHandsGlovesCloth
-  equipment:
-    gloves: F14ClothingHandsGlovesCloth
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCR
-
-- type: loadout
   id: F14SheetNCRClothingHandsGlovesCombat
   equipment:
     gloves: F14ClothingHandsGlovesCombat
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCR
-
-- type: loadout
-  id: F14SheetNCRClothingHandsGlovesDriver
-  equipment:
-    gloves: F14ClothingHandsGlovesDriver
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
@@ -703,14 +609,6 @@
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
 
-- type: loadout
-  id: F14SheetNCRClothingHandsMS13Fingerless
-  equipment:
-    gloves: F14ClothingHandsMS13Fingerless
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCR
-
 - type: loadoutGroup
   id: F14SheetNCRBelt
   name: loadout-group-sheet-belt
@@ -718,17 +616,25 @@
   minLimit: 0
   loadouts:
   - F14SheetNCRClothingBeltNCR
+  - F14SheetNCRClothingBeltNCRShotgunner
   - F14SheetNCRClothingBeltRevolver
   - F14SheetNCRClothingBeltMedicalFilled
   - F14SheetNCRClothingBeltMilitary
   - F14SheetNCRClothingBeltNCRBandolier
-  - F14SheetNCRClothingBeltNCRHarness
   - F14SheetNCRClothingBeltNCRPouches
 
 - type: loadout
   id: F14SheetNCRClothingBeltNCR
   equipment:
     belt: F14ClothingBeltNCR
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
+- type: loadout
+  id: F14SheetNCRClothingBeltNCRShotgunner
+  equipment:
+    belt: F14ClothingBeltNCRShotgunner
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
@@ -768,14 +674,6 @@
     ladder: F14GearNCR
 
 - type: loadout
-  id: F14SheetNCRClothingBeltNCRHarness
-  equipment:
-    belt: F14ClothingBeltNCRHarness
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCR
-
-- type: loadout
   id: F14SheetNCRClothingBeltNCRPouches
   equipment:
     belt: F14ClothingBeltNCRPouches
@@ -791,6 +689,7 @@
   loadouts:
   - F14SheetNCRClothingBootsLeatherFilled
   - F14SheetNCRClothingBootsCombatFilled
+  - F14SheetNCRClothingBootsLeatherCombatFilled
 
 - type: loadout
   id: F14SheetNCRClothingBootsLeatherFilled
@@ -809,6 +708,14 @@
     ladder: F14GearNCR
     tier: 3
 
+- type: loadout
+  id: F14SheetNCRClothingBootsLeatherCombatFilled
+  equipment:
+    shoes: F14ClothingBootsLeatherCombatFilled
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+
 - type: loadoutGroup
   id: F14SheetNCRBack
   name: loadout-group-sheet-back
@@ -816,9 +723,8 @@
   minLimit: 0
   loadouts:
   - F14SheetNCRClothingBackpackNCR
-  - F14SheetNCRClothingBackpackDuffel
-  - F14SheetNCRClothingBackpackDuffelMilitary
-  - F14SheetNCRClothingBackpackDuffelMilitaryMedical
+  - F14SheetNCRClothingBackpackRucksackNCR
+  - F14SheetNCRClothingBackpackMS13Ncr
   - F14SheetNCRClothingBackpackExplorer
   - F14SheetNCRClothingBackpackHiking
   - F14SheetNCRClothingBackpackMilitary
@@ -839,25 +745,17 @@
     ladder: F14GearNCR
 
 - type: loadout
-  id: F14SheetNCRClothingBackpackDuffel
+  id: F14SheetNCRClothingBackpackRucksackNCR
   equipment:
-    back: F14ClothingBackpackDuffel
+    back: F14ClothingBackpackRucksackNCR
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
 
 - type: loadout
-  id: F14SheetNCRClothingBackpackDuffelMilitary
+  id: F14SheetNCRClothingBackpackMS13Ncr
   equipment:
-    back: F14ClothingBackpackDuffelMilitary
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCR
-
-- type: loadout
-  id: F14SheetNCRClothingBackpackDuffelMilitaryMedical
-  equipment:
-    back: F14ClothingBackpackDuffelMilitaryMedical
+    back: F14ClothingBackpackMS13Ncr
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
@@ -954,6 +852,17 @@
     ladder: F14GearNCR
 
 - type: loadout
+  id: F14SheetNCRSuperSledgeHammer
+  dummyEntity: F14SuperSledgeHammer
+  storage:
+    WWPrimary:
+    - F14SuperSledgeHammer
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    jobs: [ F14NCRHeavyTrooper ]
+
+- type: loadout
   id: F14SheetNCRWeaponLMG
   dummyEntity: F14WeaponLMG
   storage:
@@ -965,7 +874,7 @@
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
-    jobs: [ F14NCRWeaponSpecialist ]
+    jobs: [ F14NCRHeavyTrooper ]
 
 - type: loadout
   id: F14SheetNCRWeaponMinigun
@@ -979,7 +888,7 @@
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
-    jobs: [ F14NCRWeaponSpecialist ]
+    jobs: [ F14NCRHeavyTrooper ]
 
 - type: loadout
   id: F14SheetNCRWeaponPistol10mm
@@ -1053,6 +962,20 @@
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCR
     jobs: [ F14NCRWeaponSpecialist ]
+
+- type: loadout
+  id: F14SheetNCRWeaponRifle556Butchered
+  dummyEntity: F14WeaponRifle556Butchered
+  storage:
+    WWPrimary:
+    - F14WeaponRifle556Butchered
+    WWBag:
+    - F14Magazine556Rifle
+    - F14Magazine556Rifle
+    - F14Magazine556Rifle
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
 
 - type: loadout
   id: F14SheetNCRWeaponRifle556Marksman
@@ -1140,6 +1063,7 @@
   loadouts:
   - F14SheetNCRWeaponRifle556Service
   - F14SheetNCRWeaponRifle10mmSkirmisher
+  - F14SheetNCRWeaponRifle556Butchered
 
 - type: loadoutGroup
   id: F14SheetNCRTrooperSidearm
@@ -1191,6 +1115,7 @@
   defaultSelected: 1
   loadouts:
   - F14SheetNCRWeaponRifle10mmSkirmisher
+  - F14SheetNCRWeaponRifle556Butchered
 
 - type: loadoutGroup
   id: F14SheetNCRGarrisonTrooperSidearm
@@ -1286,6 +1211,7 @@
   - F14SheetNCRWeaponMinigun
   - F14SheetNCRWeaponRifle308Battle
   - F14SheetNCRWeaponRifleGrenade
+  - F14SheetNCRWeaponRifle556Butchered
 
 - type: loadoutGroup
   id: F14SheetNCRMedicSidearm
@@ -1351,6 +1277,7 @@
   - F14SheetNCRWeaponSMG10mm
   - F14SheetNCRWeaponRifle5mmCarbine
   - F14SheetNCRWeaponRifle556Marksman
+  - F14SheetNCRWeaponRifle556Butchered
 
 - type: loadoutGroup
   id: F14SheetNCRWeaponSpecialistSidearm
@@ -1413,6 +1340,64 @@
     jobs: [ F14NCRWeaponSpecialist ]
 
 - type: loadoutGroup
+  id: F14SheetNCRHeavyTrooperPrimary
+  name: loadout-group-sheet-primary
+  sheetSlot: Primary
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetNCRWeaponLMG
+  - F14SheetNCRWeaponMinigun
+  - F14SheetNCRSuperSledgeHammer
+  - F14SheetNCRWeaponRifle10mmSkirmisher
+  - F14SheetNCRWeaponRifle556Service
+  - F14SheetNCRWeaponRifle556Butchered
+  - F14SheetNCRWeaponSMG10mm
+
+- type: loadoutGroup
+  id: F14SheetNCRHeavyTrooperSidearm
+  name: loadout-group-sheet-sidearm
+  sheetSlot: Sidearm
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetNCRWeaponPistol9mm
+  - F14SheetNCRWeaponPistol10mm
+  - F14SheetNCRWeaponPistol12mm
+
+- type: loadoutGroup
+  id: F14SheetNCRHeavyTrooperMelee
+  name: loadout-group-sheet-melee
+  sheetSlot: Melee
+  minLimit: 0
+  loadouts:
+  - F14SheetNCRKnifeBayonet
+
+- type: loadoutGroup
+  id: F14SheetNCRHeavyTrooperSupplies
+  name: loadout-group-sheet-supplies
+  sheetSlot: Supplies
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - F14SheetSuppliesNCRHeavyTrooper
+
+- type: loadout
+  id: F14SheetSuppliesNCRHeavyTrooper
+  name: loadout-sheet-supplies-n-c-r-heavy-trooper
+  storage:
+    WWBag:
+    - F14BoxCardboardMREBoxCFilled
+    - F14Stimpak
+    - F14RadAwayBloodbag
+    - F14CleanGauze10
+    - F14Flare
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCR
+    jobs: [ F14NCRHeavyTrooper ]
+
+- type: loadoutGroup
   id: F14SheetNCRSquadLeaderPrimary
   name: loadout-group-sheet-primary
   sheetSlot: Primary
@@ -1428,6 +1413,7 @@
   - F14SheetNCRWeaponMinigun
   - F14SheetNCRWeaponRifle308Battle
   - F14SheetNCRWeaponRifleGrenade
+  - F14SheetNCRWeaponRifle556Butchered
 
 - type: loadoutGroup
   id: F14SheetNCRSquadLeaderSidearm
@@ -1487,6 +1473,7 @@
   - F14SheetNCRWeaponMinigun
   - F14SheetNCRWeaponRifle308Battle
   - F14SheetNCRWeaponRifleGrenade
+  - F14SheetNCRWeaponRifle556Butchered
 
 - type: loadoutGroup
   id: F14SheetNCRDoctorSidearm
@@ -1553,6 +1540,7 @@
   - F14SheetNCRWeaponMinigun
   - F14SheetNCRWeaponRifle308Battle
   - F14SheetNCRWeaponRifleGrenade
+  - F14SheetNCRWeaponRifle556Butchered
 
 - type: loadoutGroup
   id: F14SheetNCRQuartermasterSidearm
@@ -1615,6 +1603,7 @@
   - F14SheetNCRWeaponMinigun
   - F14SheetNCRWeaponRifle308Battle
   - F14SheetNCRWeaponRifleGrenade
+  - F14SheetNCRWeaponRifle556Butchered
 
 - type: loadoutGroup
   id: F14SheetNCRPlatoonLeaderSidearm
@@ -1676,6 +1665,7 @@
   - F14SheetNCRWeaponMinigun
   - F14SheetNCRWeaponRifle308Battle
   - F14SheetNCRWeaponRifleGrenade
+  - F14SheetNCRWeaponRifle556Butchered
 
 - type: loadoutGroup
   id: F14SheetNCRBaseCommanderSidearm
@@ -1808,7 +1798,6 @@
   - F14SheetNCRMPClothingEyesGlassesPilot
   - F14SheetNCRMPClothingEyesGlassesWelding
   - F14SheetNCRMPClothingEyesSunGlasses
-  - F14SheetNCRMPClothingEyesNCRGoggles
 
 - type: loadout
   id: F14SheetNCRMPSS14ClothingEyesGlassesSunglasses
@@ -1883,37 +1872,16 @@
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCRMP
 
-- type: loadout
-  id: F14SheetNCRMPClothingEyesNCRGoggles
-  equipment:
-    eyes: F14ClothingEyesNCRGoggles
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCRMP
-    tier: 3
-
 - type: loadoutGroup
   id: F14SheetNCRMPMask
   name: loadout-group-sheet-mask
   sheetSlot: mask
   minLimit: 0
   loadouts:
-  - F14SheetNCRMPSS14ClothingMaskBandSkull
   - F14SheetNCRMPSS14ClothingMaskGas
   - F14SheetNCRMPSS14ClothingMaskNeckGaiter
-  - F14SheetNCRMPClothingMaskBlackBalaclava
   - F14SheetNCRMPClothingMaskBrownBalaclava
-  - F14SheetNCRMPClothingMaskBrownMask
-  - F14SheetNCRMPClothingMaskGreenMask
-  - F14SheetNCRMPClothingMaskWhiteBalaclava
-
-- type: loadout
-  id: F14SheetNCRMPSS14ClothingMaskBandSkull
-  equipment:
-    mask: ClothingMaskBandSkull
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCRMP
+  - F14SheetNCRMPClothingMaskSkirmisher
 
 - type: loadout
   id: F14SheetNCRMPSS14ClothingMaskGas
@@ -1932,14 +1900,6 @@
     ladder: F14GearNCRMP
 
 - type: loadout
-  id: F14SheetNCRMPClothingMaskBlackBalaclava
-  equipment:
-    mask: F14ClothingMaskBlackBalaclava
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCRMP
-
-- type: loadout
   id: F14SheetNCRMPClothingMaskBrownBalaclava
   equipment:
     mask: F14ClothingMaskBrownBalaclava
@@ -1948,25 +1908,9 @@
     ladder: F14GearNCRMP
 
 - type: loadout
-  id: F14SheetNCRMPClothingMaskBrownMask
+  id: F14SheetNCRMPClothingMaskSkirmisher
   equipment:
-    mask: F14ClothingMaskBrownMask
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCRMP
-
-- type: loadout
-  id: F14SheetNCRMPClothingMaskGreenMask
-  equipment:
-    mask: F14ClothingMaskGreenMask
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCRMP
-
-- type: loadout
-  id: F14SheetNCRMPClothingMaskWhiteBalaclava
-  equipment:
-    mask: F14ClothingMaskWhiteBalaclava
+    mask: F14ClothingMaskSkirmisher
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCRMP
@@ -1979,6 +1923,7 @@
   loadouts:
   - F14SheetNCRMPClothingNeckCloakGhillie
   - F14SheetNCRMPClothingNeckCloakNCR
+  - F14SheetNCRMPClothingNeckTownGuardMantle
   - F14SheetNCRMPClothingNeckNCRMPCoat
 
 - type: loadout
@@ -1993,6 +1938,14 @@
   id: F14SheetNCRMPClothingNeckCloakNCR
   equipment:
     neck: F14ClothingNeckCloakNCR
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingNeckTownGuardMantle
+  equipment:
+    neck: F14ClothingNeckTownGuardMantle
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCRMP
@@ -2163,26 +2116,15 @@
   minLimit: 0
   loadouts:
   - F14SheetNCRMPClothingHandsGlovesBlackLeather
-  - F14SheetNCRMPClothingHandsGlovesCloth
   - F14SheetNCRMPClothingHandsGlovesCombat
-  - F14SheetNCRMPClothingHandsGlovesDriver
-  - F14SheetNCRMPClothingHandsGlovesLeather
+  - F14SheetNCRMPClothingHandsGlovesLeatherCombat
   - F14SheetNCRMPClothingHandsGlovesNCR
   - F14SheetNCRMPClothingHandsGlovesPatrol
-  - F14SheetNCRMPClothingHandsMS13Fingerless
 
 - type: loadout
   id: F14SheetNCRMPClothingHandsGlovesBlackLeather
   equipment:
     gloves: F14ClothingHandsGlovesBlackLeather
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCRMP
-
-- type: loadout
-  id: F14SheetNCRMPClothingHandsGlovesCloth
-  equipment:
-    gloves: F14ClothingHandsGlovesCloth
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCRMP
@@ -2196,17 +2138,9 @@
     ladder: F14GearNCRMP
 
 - type: loadout
-  id: F14SheetNCRMPClothingHandsGlovesDriver
+  id: F14SheetNCRMPClothingHandsGlovesLeatherCombat
   equipment:
-    gloves: F14ClothingHandsGlovesDriver
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCRMP
-
-- type: loadout
-  id: F14SheetNCRMPClothingHandsGlovesLeather
-  equipment:
-    gloves: F14ClothingHandsGlovesLeather
+    gloves: F14ClothingHandsGlovesLeatherCombat
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCRMP
@@ -2227,14 +2161,6 @@
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCRMP
 
-- type: loadout
-  id: F14SheetNCRMPClothingHandsMS13Fingerless
-  equipment:
-    gloves: F14ClothingHandsMS13Fingerless
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCRMP
-
 - type: loadoutGroup
   id: F14SheetNCRMPBelt
   name: loadout-group-sheet-belt
@@ -2242,9 +2168,9 @@
   minLimit: 0
   loadouts:
   - F14SheetNCRMPClothingBeltNCR
+  - F14SheetNCRMPClothingBeltNCRShotgunner
   - F14SheetNCRMPClothingBeltMilitary
   - F14SheetNCRMPClothingBeltNCRBandolier
-  - F14SheetNCRMPClothingBeltNCRHarness
   - F14SheetNCRMPClothingBeltNCRPouches
   - F14SheetNCRMPClothingBeltRevolver
 
@@ -2252,6 +2178,14 @@
   id: F14SheetNCRMPClothingBeltNCR
   equipment:
     belt: F14ClothingBeltNCR
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingBeltNCRShotgunner
+  equipment:
+    belt: F14ClothingBeltNCRShotgunner
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCRMP
@@ -2268,14 +2202,6 @@
   id: F14SheetNCRMPClothingBeltNCRBandolier
   equipment:
     belt: F14ClothingBeltNCRBandolier
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCRMP
-
-- type: loadout
-  id: F14SheetNCRMPClothingBeltNCRHarness
-  equipment:
-    belt: F14ClothingBeltNCRHarness
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCRMP
@@ -2303,11 +2229,20 @@
   minLimit: 0
   loadouts:
   - F14SheetNCRMPClothingBootsCombatFilled
+  - F14SheetNCRMPClothingBootsLeatherCombatFilled
 
 - type: loadout
   id: F14SheetNCRMPClothingBootsCombatFilled
   equipment:
     shoes: F14ClothingBootsCombatFilled
+  effects:
+  - !type:GearRankLoadoutEffect
+    ladder: F14GearNCRMP
+
+- type: loadout
+  id: F14SheetNCRMPClothingBootsLeatherCombatFilled
+  equipment:
+    shoes: F14ClothingBootsLeatherCombatFilled
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCRMP
@@ -2319,9 +2254,8 @@
   minLimit: 0
   loadouts:
   - F14SheetNCRMPClothingBackpackNCR
-  - F14SheetNCRMPClothingBackpackDuffel
-  - F14SheetNCRMPClothingBackpackDuffelMilitary
-  - F14SheetNCRMPClothingBackpackDuffelMilitaryMedical
+  - F14SheetNCRMPClothingBackpackRucksackNCR
+  - F14SheetNCRMPClothingBackpackMS13Ncr
   - F14SheetNCRMPClothingBackpackExplorer
   - F14SheetNCRMPClothingBackpackHiking
   - F14SheetNCRMPClothingBackpackMilitary
@@ -2341,25 +2275,17 @@
     ladder: F14GearNCRMP
 
 - type: loadout
-  id: F14SheetNCRMPClothingBackpackDuffel
+  id: F14SheetNCRMPClothingBackpackRucksackNCR
   equipment:
-    back: F14ClothingBackpackDuffel
+    back: F14ClothingBackpackRucksackNCR
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCRMP
 
 - type: loadout
-  id: F14SheetNCRMPClothingBackpackDuffelMilitary
+  id: F14SheetNCRMPClothingBackpackMS13Ncr
   equipment:
-    back: F14ClothingBackpackDuffelMilitary
-  effects:
-  - !type:GearRankLoadoutEffect
-    ladder: F14GearNCRMP
-
-- type: loadout
-  id: F14SheetNCRMPClothingBackpackDuffelMilitaryMedical
-  equipment:
-    back: F14ClothingBackpackDuffelMilitaryMedical
+    back: F14ClothingBackpackMS13Ncr
   effects:
   - !type:GearRankLoadoutEffect
     ladder: F14GearNCRMP
@@ -5594,6 +5520,24 @@
   - F14SheetNCRWeaponSpecialistSidearm
   - F14SheetNCRWeaponSpecialistMelee
   - F14SheetNCRWeaponSpecialistSupplies
+  - F14SheetNCRHead
+  - F14SheetNCREyes
+  - F14SheetNCRMask
+  - F14SheetNCRNeck
+  - F14SheetNCRJumpsuit
+  - F14SheetNCROuterClothing
+  - F14SheetNCRGloves
+  - F14SheetNCRBelt
+  - F14SheetNCRShoes
+  - F14SheetNCRBack
+
+- type: roleLoadout
+  id: JobF14NCRHeavyTrooper
+  groups:
+  - F14SheetNCRHeavyTrooperPrimary
+  - F14SheetNCRHeavyTrooperSidearm
+  - F14SheetNCRHeavyTrooperMelee
+  - F14SheetNCRHeavyTrooperSupplies
   - F14SheetNCRHead
   - F14SheetNCREyes
   - F14SheetNCRMask

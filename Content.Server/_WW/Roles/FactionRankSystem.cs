@@ -61,9 +61,15 @@ public sealed partial class FactionRankSystem : EntitySystem
     private void OnPlayerStatusChanged(object? sender, SessionStatusEventArgs args)
     {
         if (args.NewStatus == SessionStatus.Connected)
+        {
             _ = LoadOverrides(args.Session.UserId);
+            _ = LoadPicks(args.Session.UserId);
+        }
         else if (args.NewStatus == SessionStatus.Disconnected)
+        {
             _overrides.Remove(args.Session.UserId);
+            _picks.Remove(args.Session.UserId);
+        }
     }
 
     private async Task LoadOverrides(NetUserId user)
@@ -100,27 +106,43 @@ public sealed partial class FactionRankSystem : EntitySystem
         }
 
         _ = _db.SetFactionRankOverrideAsync(user.UserId, progression, pin?.Id, isCap, setBy);
+
+        // A promotion moves the player's own picks up with it, or they would spawn back in the lower rank.
+        if (pin is { } granted && !isCap)
+            RaisePicks(user, progression, granted);
     }
 
     /// <summary>
-    /// Which threshold of a progression a player wears: what playtime earned, raised to leadership's grant or lowered
-    /// to its cap, then lowered past any pin that already has its <see cref="RankTitleComponent.Max"/> wearers.
+    /// The highest threshold a player may wear: what playtime earned, raised to leadership's grant or lowered to its cap.
     /// </summary>
     /// <param name="progression">The job's pin progression.</param>
     /// <param name="user">The player.</param>
     /// <param name="earned">Index of the highest threshold their playtime reaches, or -1.</param>
+    public int GetHighest(NCRRankPinProgressionPrototype progression, NetUserId user, int earned)
+    {
+        if (GetOverride(user, progression.ID) is not { } set)
+            return earned;
+
+        var setIndex = progression.Thresholds.FindIndex(t => t.Entity.Id == set.Pin);
+        if (setIndex < 0)
+            return earned;
+
+        return set.IsCap ? Math.Min(earned, setIndex) : Math.Max(earned, setIndex);
+    }
+
+    /// <summary>
+    /// Which threshold of a progression a player wears: their pick for that character, or the highest they may wear
+    /// without one, lowered past any pin that already has its <see cref="RankTitleComponent.Max"/> wearers.
+    /// </summary>
+    /// <param name="progression">The job's pin progression.</param>
+    /// <param name="user">The player.</param>
+    /// <param name="earned">Index of the highest threshold their playtime reaches, or -1.</param>
+    /// <param name="slot">The character slot they spawn with, or null to ignore their pick.</param>
     /// <param name="full">The pin they were held back from because it was full, if any.</param>
-    public int PickThreshold(NCRRankPinProgressionPrototype progression, NetUserId user, int earned, out EntProtoId? full)
+    public int PickThreshold(NCRRankPinProgressionPrototype progression, NetUserId user, int earned, int? slot, out EntProtoId? full)
     {
         full = null;
-        var index = earned;
-        if (GetOverride(user, progression.ID) is { } set)
-        {
-            var setIndex = progression.Thresholds.FindIndex(t => t.Entity.Id == set.Pin);
-            if (setIndex >= 0)
-                index = set.IsCap ? Math.Min(index, setIndex) : Math.Max(index, setIndex);
-        }
-
+        var index = GetHeld(progression, user, slot, GetHighest(progression, user, earned));
         while (index >= 0)
         {
             var pin = progression.Thresholds[index].Entity;

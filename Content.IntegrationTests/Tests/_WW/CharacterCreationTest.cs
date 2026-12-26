@@ -4,6 +4,8 @@ using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.Server.Database;
 using Content.Server.Preferences.Managers;
+using Content.Shared.Humanoid.Markings;
+using Content.Shared.Humanoid;
 using Content.Shared._Forge.Barks;
 using Content.Shared._Misfits.Silicon;
 using Content.Shared._WW.Species;
@@ -60,7 +62,21 @@ public sealed class CharacterCreationTest : GameTest
             .Select(a => a.ID);
 
         Assert.That(roles, Is.EquivalentTo(new[]
-            { "F14Frumentarii", "F14EnclavePatrol", "F14CircleOfSteelAgent", "F14OSIScientist" }));
+            { "F14Frumentarii", "F14EnclavePatrol", "F14OSIScientist" }));
+    }
+
+    [Test]
+    public void HumansAndGhoulsHaveNoHeadMarkings()
+    {
+        var protoMan = Pair.Server.ProtoMan;
+        Assert.That(protoMan.EnumeratePrototypes<MarkingPrototype>().Select(m => m.ID), Does.Not.Contain("CatEars"));
+        foreach (var id in new[] { "Human", "F14Ghoul" })
+        {
+            var limits = protoMan.Index<MarkingsGroupPrototype>(id).Limits;
+            Assert.That(limits[HumanoidVisualLayers.Head].Limit, Is.Zero, id);
+            Assert.That(limits[HumanoidVisualLayers.HeadTop].Limit, Is.Zero, id);
+            Assert.That(limits[HumanoidVisualLayers.Hair].Limit, Is.EqualTo(1), id);
+        }
     }
 
     [Test]

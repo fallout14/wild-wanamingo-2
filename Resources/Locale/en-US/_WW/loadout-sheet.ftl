@@ -30,6 +30,7 @@ loadout-sheet-supplies-n-c-r-garrison-medic = Garrison medic supplies
 loadout-sheet-supplies-n-c-r-field-medic = Field medic's issue supplies
 loadout-sheet-supplies-n-c-r-w-s-marksman = Designated marksman supplies
 loadout-sheet-supplies-n-c-r-w-s-grenadier = Grenadier supplies
+loadout-sheet-supplies-n-c-r-heavy-trooper = Heavy trooper's issue supplies
 loadout-sheet-supplies-n-c-r-squad-leader = Squad leader's issue supplies
 loadout-sheet-supplies-n-c-r-doctor = Doctor's issue supplies
 loadout-sheet-supplies-n-c-r-quartermaster = Quartermaster's issue supplies

@@ -1,5 +1,6 @@
 # WW (2026-11-29): NCR Military Police (team roster). Replaces Misfits' unused MP captain/sergeant/recruit/investigator.
-# Each job has its own job whitelist; the NCO also needs 10 hours as MP Enlisted. Gear is Misfits' MP gear.
+# Enlisted is open to everyone; the NCO and the Administrative Officer are whitelisted, and the NCO also needs
+# 10 hours as MP Enlisted. Gear is Misfits' MP gear.
 
 - type: job
   id: F14NCRMPAdministrativeOfficer
@@ -70,11 +71,6 @@
   - F14NCR
   - F14NCRSGT
   special:
-  # WW Change - faction roster (_WW/Roles/faction_rosters.yml)
-  - !type:AddComponentSpecial
-    components:
-      - type: FactionRoster
-        roster: F14NCR
   - !type:AddComponentSpecial
     components:
       - type: NpcFactionMember
@@ -112,7 +108,6 @@
   startingGear: F14NCRMPEnlistedGear
   icon: F14JobIconNcrSoldier
   supervisors: job-supervisors-ncrmp-enlisted
-  whitelisted: true
   access:
   - F14NCR
   special:

@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/23/2026 03:31:56
-  entityCount: 40975
+  entityCount: 40983
 maps:
 - 1
 grids:
@@ -90500,25 +90500,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 300.2692,-118.24587
-- proto: F14Bullet44
-  entities:
-  - uid: 2017
-    components:
-    - type: Transform
-      parent: 1
-      rot: -0.41154857340699236 rad
-      pos: 241.05002,-237.29312
-    - type: Physics
-      linearDamping: 0
-      bodyStatus: InAir
-      angularDamping: 0
-    - type: Ammo
-    - type: Projectile
-      whenToStopIgnoringShooter: 0
-      weapon: 35956
-      shooter: invalid
-    - type: TargetedProjectile
-      target: 16234
 - proto: F14BurningBarrel
   entities:
   - uid: 2018
@@ -166483,6 +166464,41 @@ entities:
     - type: Transform
       parent: 1
       pos: 546.5,-37.5
+- proto: F14SpawnPointNCRHeavyTrooper
+  entities:
+  - uid: 40979
+    components:
+    - type: Transform
+      parent: 1
+      pos: 540.5,-31.5
+- proto: F14SpawnPointNCRMedic
+  entities:
+  - uid: 40980
+    components:
+    - type: Transform
+      parent: 1
+      pos: 542.5,-31.5
+- proto: F14SpawnPointNCRMPAdministrativeOfficer
+  entities:
+  - uid: 40976
+    components:
+    - type: Transform
+      parent: 1
+      pos: 542.5,-33.5
+- proto: F14SpawnPointNCRMPEnlisted
+  entities:
+  - uid: 40977
+    components:
+    - type: Transform
+      parent: 1
+      pos: 544.5,-33.5
+- proto: F14SpawnPointNCRMPNCO
+  entities:
+  - uid: 40978
+    components:
+    - type: Transform
+      parent: 1
+      pos: 546.5,-33.5
 - proto: F14SpawnPointNCRPlatoonLeader
   entities:
   - uid: 11947
@@ -166490,6 +166506,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 536.5,-31.5
+- proto: F14SpawnPointNCRQuartermaster
+  entities:
+  - uid: 40981
+    components:
+    - type: Transform
+      parent: 1
+      pos: 544.5,-31.5
 - proto: F14SpawnPointNCRRanger
   entities:
   - uid: 11948
@@ -166497,6 +166520,27 @@ entities:
     - type: Transform
       parent: 1
       pos: 536.5,-35.5
+- proto: F14SpawnPointNCRSquadLeader
+  entities:
+  - uid: 40982
+    components:
+    - type: Transform
+      parent: 1
+      pos: 546.5,-31.5
+- proto: F14SpawnPointNCRTrooper
+  entities:
+  - uid: 40983
+    components:
+    - type: Transform
+      parent: 1
+      pos: 548.5,-31.5
+- proto: F14SpawnPointNCRVeteranRanger
+  entities:
+  - uid: 40984
+    components:
+    - type: Transform
+      parent: 1
+      pos: 548.5,-33.5
 - proto: F14SpawnPointNCRWeaponSpecialist
   entities:
   - uid: 11949
@@ -313148,6 +313192,31 @@ entities:
         super cool diner
 - proto: PaperBin
   entities:
+  - uid: 38424
+    components:
+    - type: Transform
+      parent: 1
+      pos: 212.5,-240.5
+    - type: Bin
+      items:
+      - 38425
+      - 38426
+      - 38427
+      - 38428
+      - 38429
+      - 38430
+    - type: ContainerContainer
+      containers:
+        bin-container: !type:Container
+          ents:
+          - 38425
+          - 38426
+          - 38427
+          - 38428
+          - 38429
+          - 38430
+          showEnts: False
+          occludes: True
   - uid: 39615
     components:
     - type: Transform
@@ -313249,31 +313318,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 47.815125,76.55787
-  - uid: 38424
-    components:
-    - type: Transform
-      parent: 1
-      pos: 212.5,-240.5
-    - type: Bin
-      items:
-      - 38425
-      - 38426
-      - 38427
-      - 38428
-      - 38429
-      - 38430
-    - type: ContainerContainer
-      containers:
-        bin-container: !type:Container
-          ents:
-          - 38425
-          - 38426
-          - 38427
-          - 38428
-          - 38429
-          - 38430
-          showEnts: False
-          occludes: True
   - uid: 39356
     components:
     - type: Transform

@@ -61,15 +61,17 @@ public sealed class JobAuditTest : GameTest
     }
 
     [Test]
-    public async Task MilitaryPoliceAreWhitelistedAndTheNCOIsTimelocked()
+    public async Task MilitaryPoliceLeadersAreWhitelistedAndTheNCOIsTimelocked()
     {
         var protoMan = Pair.Server.ProtoMan;
         await Pair.Server.WaitAssertion(() =>
         {
-            foreach (var id in new[] { MPAdministrativeOfficer, MPNCO, MPEnlisted })
+            foreach (var id in new[] { MPAdministrativeOfficer, MPNCO })
             {
                 Assert.That(protoMan.Index(id).Whitelisted, $"{id} isn't whitelisted");
             }
+
+            Assert.That(protoMan.Index(MPEnlisted).Whitelisted, Is.False, "MP Enlisted should be open to everyone");
 
             var roles = Pair.Server.EntMan.System<SharedRoleSystem>();
             var timelock = roles.GetRoleRequirements(MPNCO)!.OfType<RoleTimeRequirement>().Single();

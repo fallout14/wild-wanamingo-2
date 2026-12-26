@@ -2,8 +2,11 @@
   parent: Undergarments
   id: Human
   limits:
+    enum.HumanoidVisualLayers.Head: # WW Change - no head markings
+      limit: 0
+      required: false
     enum.HumanoidVisualLayers.HeadTop:
-      limit: 1
+      limit: 0 # WW Change - no head markings, was 1
       required: false
     enum.HumanoidVisualLayers.Hair:
       limit: 1

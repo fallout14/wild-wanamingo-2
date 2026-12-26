@@ -65,10 +65,15 @@ public sealed class WeaponPassTest : GameTest
                 Assert.That(entMan.GetComponent<RevolverAmmoProviderComponent>(entMan.SpawnEntity("F14WeaponDerringer", map.GridCoords)).FillPrototype,
                     Is.EqualTo(new EntProtoId("F14Cartridge4570")));
 
-                // Butchered rifle: scope yes, suppressor/bayonet no.
-                Assert.That(Takes("F14WeaponRifle556Butchered", "weapon_optic", "F14WeaponScopeAttachment"), Is.True);
-                Assert.That(Takes("F14WeaponRifle556Butchered", "weapon_muzzle", "F14FirearmSuppressor"), Is.False);
-                Assert.That(Takes("F14WeaponRifle556Butchered", "weapon_muzzle", "F14KnifeBayonet"), Is.False);
+                // Butchered rifle: suppressor or bayonet, no scope.
+                Assert.That(Takes("F14WeaponRifle556Butchered", "weapon_optic", "F14WeaponScopeAttachment"), Is.False);
+                Assert.That(Takes("F14WeaponRifle556Butchered", "weapon_muzzle", "F14FirearmSuppressor"), Is.True);
+                Assert.That(Takes("F14WeaponRifle556Butchered", "weapon_muzzle", "F14KnifeBayonet"), Is.True);
+
+                // Survivalist's Rifle: 12.7mm magazines, scope and bayonet.
+                Assert.That(Takes("F14WeaponRifle127Survivalist", "gun_magazine", "F14MagazinePistol12mm"), Is.True);
+                Assert.That(Takes("F14WeaponRifle127Survivalist", "weapon_optic", "F14WeaponScopeAttachment"), Is.True);
+                Assert.That(Takes("F14WeaponRifle127Survivalist", "weapon_muzzle", "F14KnifeBayonet"), Is.True);
 
                 // 12 shots per small energy cell.
                 foreach (var id in new[] { "F14WeaponLaserPistolWattz", "F14WeaponLaserMagnetoPistol" })

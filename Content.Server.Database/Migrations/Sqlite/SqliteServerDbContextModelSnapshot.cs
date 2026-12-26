@@ -904,6 +904,40 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.ToTable("faction_rank_override", (string)null);
                 });
 
+            modelBuilder.Entity("Content.Server.Database.FactionRankPick", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("faction_rank_pick_id");
+
+                    b.Property<string>("Pin")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("pin");
+
+                    b.Property<Guid>("PlayerId")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("player_id");
+
+                    b.Property<string>("Progression")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("progression");
+
+                    b.Property<int>("Slot")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("slot");
+
+                    b.HasKey("Id")
+                        .HasName("PK_faction_rank_pick");
+
+                    b.HasIndex("PlayerId", "Slot", "Progression")
+                        .IsUnique();
+
+                    b.ToTable("faction_rank_pick", (string)null);
+                });
+
             modelBuilder.Entity("Content.Server.Database.HelpTicketEvent", b =>
                 {
                     b.Property<int>("Id")

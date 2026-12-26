@@ -53,3 +53,16 @@
     layers:
     - state: green
     - state: soldier
+
+- type: entity
+  parent: SpawnPointJobBase
+  id: F14SpawnPointNCRHeavyTrooper
+  name: n c r heavy trooper spawn point
+  components:
+  - type: SpawnPoint
+    job_id: F14NCRHeavyTrooper
+  - type: Sprite
+    sprite: Nuclear14/Markers/Jobs/ncr.rsi
+    layers:
+    - state: green
+    - state: ws

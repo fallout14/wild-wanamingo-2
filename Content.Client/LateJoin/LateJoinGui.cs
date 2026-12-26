@@ -45,7 +45,7 @@ namespace Content.Client.LateJoin
 
         public LateJoinGui()
         {
-            MinSize = SetSize = new Vector2(360, 560);
+            MinSize = SetSize = new Vector2(520, 560); // WW Change - was 360, room for the rank picker
             IoCManager.InjectDependencies(this);
             _sprites = _entitySystem.GetEntitySystem<SpriteSystem>();
             _crewManifest = _entitySystem.GetEntitySystem<CrewManifestSystem>();
@@ -263,8 +263,17 @@ namespace Content.Client.LateJoin
                         jobSelector.AddChild(jobLabel);
                         jobButton.AddChild(jobSelector);
                         // WW Change - jobs in a tier go in its collapsible row
+                        // WW Change - rank picker beside jobs with rank pins
+                        jobButton.HorizontalExpand = true;
+                        var jobRow = new BoxContainer { Orientation = LayoutOrientation.Horizontal, Children = { jobButton } };
+                        if (Content.Client._WW.Roles.FactionRankPicker.Create(
+                                _preferencesManager.Preferences?.SelectedCharacterIndex, prototype.ID, _prototypeManager) is { } rankPicker)
+                        {
+                            jobRow.AddChild(rankPicker);
+                        }
+
                         Content.Client._WW.Roles.JobTierRow.ContainerFor(category, tierRows, prototype.ID,
-                            _prototypeManager, _sprites).AddChild(jobButton);
+                            _prototypeManager, _sprites).AddChild(jobRow);
 
                         jobButton.OnPressed += _ => SelectedId.Invoke((id, jobButton.JobId));
 
