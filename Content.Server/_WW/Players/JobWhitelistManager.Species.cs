@@ -1,3 +1,4 @@
+using Content.Shared._WW.Players;
 using Content.Shared.CCVar;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Roles;
@@ -11,7 +12,7 @@ namespace Content.Server.Players.JobWhitelist;
 /// WW: species whitelists. A whitelisted species (<see cref="SpeciesPrototype.Whitelisted"/>) is stored in the job
 /// whitelist table under its species ID, so it loads, syncs to the client and persists exactly like a job whitelist.
 /// </summary>
-public sealed partial class JobWhitelistManager
+public sealed partial class JobWhitelistManager : ISharedJobWhitelistManager
 {
     public bool IsSpeciesAllowed(NetUserId player, ProtoId<SpeciesPrototype> species)
     {

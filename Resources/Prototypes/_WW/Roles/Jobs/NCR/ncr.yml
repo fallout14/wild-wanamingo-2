@@ -45,7 +45,7 @@
     back: F14ClothingBackpackNCR
     jumpsuit: F14ClothingOfficerUniformNCRDesert
     outerClothing: F14NCRCommandArmor
-    shoes: F14ClothingBootsCombatFilled
+    shoes: F14ClothingBootsLeatherCombatFilled
     belt: F14ClothingBeltRevolver
     gloves: F14ClothingHandsGlovesLeatherCombat
     eyes: ClothingEyesGlassesSunglasses
@@ -97,7 +97,7 @@
     back: F14ClothingBackpackNCR
     jumpsuit: F14ClothingOfficerUniformNCRDesert
     outerClothing: F14NCROfficerArmor
-    shoes: F14ClothingBootsCombatFilled
+    shoes: F14ClothingBootsLeatherCombatFilled
     belt: F14ClothingBeltRevolver
     gloves: F14ClothingHandsGlovesLeatherCombat
     eyes: ClothingEyesGlassesSunglasses
@@ -140,7 +140,7 @@
     jumpsuit: F14ClothingOfficerUniformNCRDesert
     outerClothing: F14NCROfficerArmor
     back: F14ClothingBackpackNCR
-    shoes: F14ClothingBootsLeatherFilled
+    shoes: F14ClothingBootsLeatherCombatFilled
     mask: ClothingMaskSterile
     gloves: F14ClothingHandsMS13Nitrile
     belt: F14ClothingBeltNCR
@@ -184,7 +184,7 @@
     back: F14ClothingBackpackNCR
     jumpsuit: F14ClothingUniformNCRUtilityShirt
     outerClothing: F14NCROfficerArmor
-    shoes: F14ClothingBootsCombatFilled
+    shoes: F14ClothingBootsLeatherCombatFilled
     belt: F14ClothingBeltRevolver
     gloves: F14ClothingHandsGlovesLeatherCombat
     eyes: ClothingEyesGlassesSunglasses
@@ -227,7 +227,7 @@
     back: F14ClothingBackpackNCR
     gloves: F14ClothingHandsGlovesLeatherCombat
     jumpsuit: F14ClothingUniformMS13NcrFatiguesNco
-    shoes: F14ClothingBootsCombatFilled
+    shoes: F14ClothingBootsLeatherCombatFilled
     belt: F14ClothingBeltRevolver
     outerClothing: F14NCRHeavyCombatArmor
     pocket2: F14WalkieTalkieNCR # WW Change - leaders carry a walkie-talkie instead of an earpiece (batch 5)
@@ -269,7 +269,7 @@
     outerClothing: F14NCRPouchedCombatArmor
     back: F14ClothingBackpackNCR
     jumpsuit: F14ClothingUniformNCRDesert
-    shoes: F14ClothingBootsLeatherFilled
+    shoes: F14ClothingBootsLeatherCombatFilled
     belt: F14ClothingBeltNCR
     gloves: F14ClothingHandsGlovesLeatherCombat
     id: F14IDNCRDogtagWS
@@ -306,7 +306,7 @@
   id: F14NCRHeavyTrooperGear
   equipment:
     # No helmet or gloves: the power armor's own only deploy onto empty slots.
-    outerClothing: F14NCRHeavyTrooperSalvagedPowerArmorT45
+    outerClothing: F14ClothingOuterPowerArmorT45NCRSalvaged # The Heavy Trooper T-45 unlocks at Specialist
     back: F14ClothingBackpackNCR
     jumpsuit: F14ClothingUniformNCRDesert
     shoes: F14ClothingBootsLeatherCombatFilled
@@ -348,7 +348,7 @@
     jumpsuit: F14ClothingUniformNCRMedicVariant
     outerClothing: F14ClothingOuterNCRPouchedVestDesert
     back: F14ClothingBackpackNCR
-    shoes: F14ClothingBootsLeatherFilled
+    shoes: F14ClothingBootsLeatherCombatFilled
     head: F14ClothingHeadHatNCRHelmetMetalMedic
     mask: ClothingMaskSterile
     gloves: F14ClothingHandsMS13Nitrile
@@ -393,7 +393,7 @@
     outerClothing: F14ClothingOuterNCRVestDesert
     belt: F14ClothingBeltNCR
     gloves: F14ClothingHandsGlovesNCR
-    shoes: F14ClothingBootsLeatherFilled
+    shoes: F14ClothingBootsLeatherCombatFilled
     pocket2: F14KnifeBayonet
     id: F14IDNCRDogtag
   storage:

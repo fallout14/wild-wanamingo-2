@@ -2,6 +2,7 @@
 // Content.Shared/_Misfits/LoadoutKit/LoadoutKitPrototype.cs (entry tier and jobs).
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Shared._WW.Players;
 using Content.Shared.Preferences;
 using Content.Shared.Preferences.Loadouts;
 using Content.Shared.Preferences.Loadouts.Effects;
@@ -37,6 +38,13 @@ public sealed partial class GearRankLoadoutEffect : LoadoutEffect
     [DataField]
     public List<ProtoId<JobPrototype>> Jobs = new();
 
+    /// <summary>
+    /// If set, the ladder's other jobs may also take it, whatever their level, when the player is whitelisted for
+    /// this job (a Ranger in Veteran Ranger armor).
+    /// </summary>
+    [DataField]
+    public ProtoId<JobPrototype>? OrWhitelistedFor;
+
     /// <inheritdoc/>
     public override bool Validate(
         HumanoidCharacterProfile profile,
@@ -48,6 +56,19 @@ public sealed partial class GearRankLoadoutEffect : LoadoutEffect
         var protoMan = collection.Resolve<IPrototypeManager>();
         reason = null;
         var job = JobOf(loadout);
+        protoMan.TryIndex(Ladder, out var ladder);
+
+        if (OrWhitelistedFor is { } other && job is { } own && ladder != null && ladder.Jobs.ContainsKey(own)
+            && job != other)
+        {
+            // No player to check, as in Wizden's JobRequirementLoadoutEffect.
+            if (session == null || collection.Resolve<ISharedJobWhitelistManager>().IsAllowed(session, other))
+                return true;
+
+            var name = protoMan.TryIndex(other, out var whitelisted) ? whitelisted.LocalizedName : other.Id;
+            reason = FormattedMessage.FromMarkupOrThrow(Loc.GetString("loadout-gear-whitelist", ("job", name)));
+            return false;
+        }
 
         if (Jobs.Count > 0 && (job == null || !Jobs.Contains(job.Value)))
         {
@@ -57,7 +78,7 @@ public sealed partial class GearRankLoadoutEffect : LoadoutEffect
             return false;
         }
 
-        if (!protoMan.TryIndex(Ladder, out var ladder))
+        if (ladder == null)
             return true;
 
         var level = job is { } j2 ? ladder.Jobs.GetValueOrDefault(j2) : 0;

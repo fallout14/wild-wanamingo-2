@@ -1,0 +1,272 @@
+# WW: Caesar's Legion clothing drawn by Pinky109 and EnchantedCrocolisk. Older Legion pieces that only got new worn
+# sprites stay in _Corvax/Entities/Clothing.
+
+# Uniforms
+
+- type: entity
+  parent: F14ClothingUniformJumpsuitLegionnaire
+  id: F14ClothingUniformJumpsuitLegionnairePrime
+  name: prime legionary tunic
+  description: A legionary tunic with the wrappings of a Prime.
+  components:
+  - type: Sprite
+    sprite: WildWanamingo/Clothing/Legion/legionary_prime_uniform.rsi
+  - type: Clothing
+    sprite: WildWanamingo/Clothing/Legion/legionary_prime_uniform.rsi
+
+- type: entity
+  parent: F14ClothingUniformJumpsuitLegionnaire
+  id: F14ClothingUniformJumpsuitLegionnaireVeteran
+  name: veteran legionary tunic
+  description: A legionary tunic with the wrappings of a Veteran.
+  components:
+  - type: Sprite
+    sprite: WildWanamingo/Clothing/Legion/legionary_veteran_uniform.rsi
+  - type: Clothing
+    sprite: WildWanamingo/Clothing/Legion/legionary_veteran_uniform.rsi
+
+- type: entity
+  parent: F14ClothingUniformJumpsuitLegionnaire
+  id: F14ClothingUniformJumpsuitDecanusRecruit
+  name: recruit decanus tunic
+  description: The tunic of a Recruit Decanus, worn over leather leg wraps.
+  components:
+  - type: Sprite
+    sprite: WildWanamingo/Clothing/Legion/decanus_recruit_uniform.rsi
+  - type: Clothing
+    sprite: WildWanamingo/Clothing/Legion/decanus_recruit_uniform.rsi
+
+- type: entity
+  parent: F14ClothingUniformJumpsuitLegionnaire
+  id: F14ClothingUniformJumpsuitDecanusPrime
+  name: prime decanus tunic
+  description: The tunic of a Prime Decanus, worn over leather leg wraps.
+  components:
+  - type: Sprite
+    sprite: WildWanamingo/Clothing/Legion/decanus_prime_uniform.rsi
+  - type: Clothing
+    sprite: WildWanamingo/Clothing/Legion/decanus_prime_uniform.rsi
+
+- type: entity
+  parent: F14ClothingUniformJumpsuitLegionnaire
+  id: F14ClothingUniformJumpsuitDecanusVeteran
+  name: veteran decanus tunic
+  description: The tunic of a Veteran Decanus, worn over leather leg wraps.
+  components:
+  - type: Sprite
+    sprite: WildWanamingo/Clothing/Legion/decanus_veteran_uniform.rsi
+  - type: Clothing
+    sprite: WildWanamingo/Clothing/Legion/decanus_veteran_uniform.rsi
+
+- type: entity
+  parent: F14ClothingUniformJumpsuitLegionnaire
+  id: F14ClothingUniformJumpsuitCenturion
+  name: centurion uniform
+  description: The dark uniform a Centurion wears beneath their armor.
+  components:
+  - type: Sprite
+    sprite: WildWanamingo/Clothing/Legion/centurion_uniform.rsi
+  - type: Clothing
+    sprite: WildWanamingo/Clothing/Legion/centurion_uniform.rsi
+
+- type: entity
+  parent: F14ClothingUniformJumpsuitLegionnaire
+  id: F14ClothingUniformJumpsuitForgemaster
+  name: forgemaster uniform
+  description: Scorched work trousers, made for long days at the forge.
+  components:
+  - type: Sprite
+    sprite: WildWanamingo/Clothing/Legion/forgemaster_uniform.rsi
+  - type: Clothing
+    sprite: WildWanamingo/Clothing/Legion/forgemaster_uniform.rsi
+
+# Headwear
+
+- type: entity
+  parent: F14ClothingHeadHatLightBaseballHelmet
+  id: F14ClothingHeadHatLegionRecruitHelmet
+  name: recruit legionary helmet
+  description: A plain leather helmet. It will do until its owner earns a better one.
+  components:
+  - type: Sprite
+    sprite: WildWanamingo/Clothing/Legion/legionary_recruit_helmet.rsi
+  - type: Clothing
+    sprite: WildWanamingo/Clothing/Legion/legionary_recruit_helmet.rsi
+  # Matches the hood recruits used to wear.
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.95
+        Slash: 0.95
+        Piercing: 0.95
+        Heat: 0.9
+
+- type: entity
+  parent: F14ClothingHeadHatDeanRecruitHelmet
+  id: F14ClothingHeadHatDecanusPrimeHelmet
+  name: decanus prime helmet
+  description: A feathered helmet in the red of a Prime Decanus.
+  components:
+  - type: Sprite
+    sprite: WildWanamingo/Clothing/Legion/decanus_prime_helmet.rsi
+  - type: Clothing
+    sprite: WildWanamingo/Clothing/Legion/decanus_prime_helmet.rsi
+
+- type: entity
+  parent: F14ClothingHeadHatDeanRecruitHelmet
+  id: F14ClothingHeadHatDecanusVeteranHelmet
+  name: decanus veteran helmet
+  description: A feathered helmet in the red and white of a Veteran Decanus.
+  components:
+  - type: Sprite
+    sprite: WildWanamingo/Clothing/Legion/decanus_veteran_helmet.rsi
+  - type: Clothing
+    sprite: WildWanamingo/Clothing/Legion/decanus_veteran_helmet.rsi
+
+- type: entity
+  parent: F14ClothingHeadHatTribalOutcastHood
+  id: F14ClothingHeadHatLegionExplorerHood
+  name: explorer hood
+  description: A deep hood that keeps the sun and dust off a Legion explorer.
+  components:
+  - type: Sprite
+    sprite: WildWanamingo/Clothing/Legion/hood_explorer.rsi
+  - type: Clothing
+    sprite: WildWanamingo/Clothing/Legion/hood_explorer.rsi
+
+# Masks and eyewear
+
+- type: entity
+  parent: F14ClothingMaskBrownMask
+  id: F14ClothingMaskLegionBandanaBlack
+  name: veteran legionary bandana
+  description: A black bandana worn over the face. The color marks a Veteran legionary.
+  components:
+  - type: Sprite
+    sprite: WildWanamingo/Clothing/Legion/bandana_black.rsi
+  - type: Clothing
+    sprite: WildWanamingo/Clothing/Legion/bandana_black.rsi
+
+- type: entity
+  parent: F14ClothingMaskBrownMask
+  id: F14ClothingMaskLegionBandanaBlackWhite
+  name: recruit legionary bandana
+  description: A black and white bandana worn over the face. The color marks a Recruit legionary.
+  components:
+  - type: Sprite
+    sprite: WildWanamingo/Clothing/Legion/bandana_blackwhite.rsi
+  - type: Clothing
+    sprite: WildWanamingo/Clothing/Legion/bandana_blackwhite.rsi
+
+- type: entity
+  parent: F14ClothingMaskBrownMask
+  id: F14ClothingMaskLegionBandanaRed
+  name: prime legionary bandana
+  description: A red bandana worn over the face. The color marks a Prime legionary.
+  components:
+  - type: Sprite
+    sprite: WildWanamingo/Clothing/Legion/bandana_red.rsi
+  - type: Clothing
+    sprite: WildWanamingo/Clothing/Legion/bandana_red.rsi
+
+- type: entity
+  parent: F14ClothingEyesGlassesWelding
+  id: F14ClothingEyesGogglesLegion
+  name: legion goggles
+  description: Red-tinted goggles that guard the eyes against dust and welding sparks.
+  components:
+  - type: Sprite
+    sprite: WildWanamingo/Clothing/Legion/goggles_legion.rsi
+  - type: Clothing
+    sprite: WildWanamingo/Clothing/Legion/goggles_legion.rsi
+
+# Armor
+
+- type: entity
+  parent: F14FalloutArmorBase
+  id: F14ClothingOuterCenturionArmor
+  name: centurion armor
+  description: Heavy armor pieced together from the plate of defeated enemies.
+  components:
+  - type: Sprite
+    sprite: WildWanamingo/Clothing/Legion/centurion_armor.rsi
+  - type: Clothing
+    sprite: WildWanamingo/Clothing/Legion/centurion_armor.rsi
+  # One step above the Decanus armor, but heavier.
+  - type: ClothingSpeedModifier
+    walkModifier: 0.95
+    sprintModifier: 0.95
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.50
+        Heat: 0.55
+  - type: ExplosionResistance
+    damageCoefficient: 0.6
+
+- type: entity
+  parent: F14ClothingOuterDeanLegionnairePrimeArmor
+  id: F14ClothingOuterForgemasterApron
+  name: forgemaster apron
+  description: A thick leather apron lined with the Forgemaster's own plate.
+  components:
+  - type: Sprite
+    sprite: WildWanamingo/Clothing/Legion/forgemaster_apron.rsi
+  - type: Clothing
+    sprite: WildWanamingo/Clothing/Legion/forgemaster_apron.rsi
+  # A little lighter than the Decanus armor.
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.70
+        Slash: 0.70
+        Piercing: 0.60
+        Heat: 0.70
+
+# Belts and boots
+
+- type: entity
+  parent: F14ClothingBeltRope
+  id: F14ClothingBeltLegionWide
+  name: wide legion belt
+  description: A broad leather belt with room for the essentials.
+  components:
+  - type: Sprite
+    sprite: WildWanamingo/Clothing/Legion/wide_belt.rsi
+  - type: Clothing
+    sprite: WildWanamingo/Clothing/Legion/wide_belt.rsi
+
+- type: entity
+  parent: F14ClothingBeltRope
+  id: F14ClothingBeltLegionDecorated
+  name: decorated legion belt
+  description: A leather belt dressed with red cloth, worn by the Legion's officers.
+  components:
+  - type: Sprite
+    sprite: WildWanamingo/Clothing/Legion/legion_decorated_belt.rsi
+  - type: Clothing
+    sprite: WildWanamingo/Clothing/Legion/legion_decorated_belt.rsi
+
+- type: entity
+  parent: F14ClothingBootsCombatFilled
+  id: F14ClothingBootsLegion
+  name: legion boots
+  description: Hard-wearing boots with soles cut for grip, issued to the warriors of the Legion.
+  components:
+  - type: Sprite
+    sprite: WildWanamingo/Clothing/Legion/legionary_boots.rsi
+  - type: Clothing
+    sprite: WildWanamingo/Clothing/Legion/legionary_boots.rsi
+
+- type: entity
+  parent: F14ClothingBootsCombatFilled
+  id: F14ClothingBootsDecanusVeteran
+  name: veteran decanus boots
+  description: Plated boots earned over many campaigns.
+  components:
+  - type: Sprite
+    sprite: WildWanamingo/Clothing/Legion/decanus_veteran_boots.rsi
+  - type: Clothing
+    sprite: WildWanamingo/Clothing/Legion/decanus_veteran_boots.rsi

@@ -195,7 +195,7 @@ public sealed partial class FactionRankSystem : EntitySystem
 
     private void OnPlayerSpawnComplete(PlayerSpawnCompleteEvent args)
     {
-        if (args.JobId is not { } job || !_idCard.TryFindIdCard(args.Mob, out var id))
+        if (args.JobId is not { } job)
             return;
 
         foreach (var ranks in _proto.EnumeratePrototypes<FactionJobRanksPrototype>())
@@ -203,11 +203,25 @@ public sealed partial class FactionRankSystem : EntitySystem
             if (!ranks.Ranks.TryGetValue(new ProtoId<JobPrototype>(job), out var rank))
                 continue;
 
-            var stamp = EnsureComp<FactionRankIdComponent>(id);
-            stamp.Name = rank.Name;
-            stamp.Prefix = rank.Prefix;
+            StampRank(args.Mob, rank.Name, rank.Prefix);
             return;
         }
+    }
+
+    /// <summary>
+    /// Puts a rank on the ID a mob carries, replacing any rank already on it. Does nothing without an ID.
+    /// </summary>
+    /// <param name="mob">Who carries the ID.</param>
+    /// <param name="name">The rank's name.</param>
+    /// <param name="prefix">Short form put in front of the carrier's name in chat and radio.</param>
+    public void StampRank(EntityUid mob, string name, string prefix)
+    {
+        if (!_idCard.TryFindIdCard(mob, out var id))
+            return;
+
+        var stamp = EnsureComp<FactionRankIdComponent>(id);
+        stamp.Name = name;
+        stamp.Prefix = prefix;
     }
 
     private void OnTransformSpeakerName(Entity<ActorComponent> ent, ref TransformSpeakerNameEvent args)

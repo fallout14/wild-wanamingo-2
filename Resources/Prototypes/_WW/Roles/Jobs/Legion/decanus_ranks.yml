@@ -1,0 +1,49 @@
+# WW: the ranks a Decanus picks from in the lobby, a step every 20 hours like the NCR's pins. The Legion wears no pins,
+# so the rank goes on the medallion. Each rank also unlocks its helmet and tunic on the loadout sheet (RankUnlockLoadoutEffect).
+
+- type: entity
+  abstract: true
+  id: F14RankDecanusBase
+  categories: [ HideSpawnMenu ]
+  description: Holds a Legion rank's title. It is never spawned.
+
+- type: entity
+  parent: F14RankDecanusBase
+  id: F14RankDecanusRecruit
+  name: recruit decanus rank
+  components:
+  - type: RankTitle
+    rankTitle: Recruit Decanus
+    prefix: Rec. Dec.
+
+- type: entity
+  parent: F14RankDecanusBase
+  id: F14RankDecanusPrime
+  name: prime decanus rank
+  components:
+  - type: RankTitle
+    rankTitle: Prime Decanus
+    prefix: Pr. Dec.
+
+- type: entity
+  parent: F14RankDecanusBase
+  id: F14RankDecanusVeteran
+  name: veteran decanus rank
+  components:
+  - type: RankTitle
+    rankTitle: Veteran Decanus
+    prefix: Vet. Dec.
+
+- type: ncrRankPinProgression
+  id: F14LegionDecanusRanks
+  jobs:
+  - F14CaesarLegionDecanus
+  tracker: F14CaesarLegionDecanus
+  stampOnId: true
+  thresholds:
+  - min: 0 # 0 hours
+    entity: F14RankDecanusRecruit
+  - min: 72000 # 20 hours
+    entity: F14RankDecanusPrime
+  - min: 144000 # 40 hours
+    entity: F14RankDecanusVeteran

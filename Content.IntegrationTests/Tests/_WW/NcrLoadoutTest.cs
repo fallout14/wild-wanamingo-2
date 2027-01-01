@@ -78,7 +78,7 @@ public sealed class NcrLoadoutTest : GameTest
 
             // The suit's helmet and gauntlets only deploy onto a bare head and hands.
             var heavy = spawning.SpawnPlayerMob(map.GridCoords, HeavyTrooper, profile, null);
-            Assert.That(Worn(heavy, "outerClothing"), Is.EqualTo("F14NCRHeavyTrooperSalvagedPowerArmorT45"));
+            Assert.That(Worn(heavy, "outerClothing"), Is.EqualTo("F14ClothingOuterPowerArmorT45NCRSalvaged"));
             Assert.That(Worn(heavy, "head"), Is.Null);
             Assert.That(Worn(heavy, "gloves"), Is.Null);
 

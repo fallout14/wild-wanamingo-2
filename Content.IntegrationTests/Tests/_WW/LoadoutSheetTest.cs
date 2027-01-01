@@ -111,14 +111,19 @@ public sealed class LoadoutSheetTest : GameTest
             // Specialist gear stays with the specialists, whatever the rank.
             foreach (var heavy in new[]
                      {
-                         "F14SheetNCRWeaponLMG", "F14SheetNCRWeaponMinigun", "F14SheetNCRSuperSledgeHammer",
-                         "F14SheetNCRClothingOuterPowerArmorT45NCRSalvaged",
+                         "F14SheetNCRWeaponMinigun", "F14SheetNCRSuperSledgeHammer",
+                         "F14SheetNCRHeavyTrooperSalvagedPowerArmorT45",
                      })
             {
                 Assert.That(Valid("F14NCRHeavyTrooper", heavy), Is.True, heavy);
                 Assert.That(Valid("F14NCRWeaponSpecialist", heavy), Is.False, heavy);
                 Assert.That(Valid("F14NCRBaseCommander", heavy), Is.False, heavy);
             }
+
+            // The light machine gun is for the heavy trooper and the weapon specialist.
+            Assert.That(Valid("F14NCRHeavyTrooper", "F14SheetNCRWeaponLMG"), Is.True);
+            Assert.That(Valid("F14NCRWeaponSpecialist", "F14SheetNCRWeaponLMG"), Is.True);
+            Assert.That(Valid("F14NCRBaseCommander", "F14SheetNCRWeaponLMG"), Is.False);
 
             Assert.That(Valid("F14NCRQuartermaster", "F14SheetNCRClothingHeadHatNCRBeretQM"), Is.True);
             Assert.That(Valid("F14NCRBaseCommander", "F14SheetNCRClothingHeadHatNCRBeretQM"), Is.False);
@@ -140,6 +145,10 @@ public sealed class LoadoutSheetTest : GameTest
                 Assert.That(Valid("F14NCRTrooper", medical), Is.False, medical);
                 Assert.That(Valid("F14NCRBaseCommander", medical), Is.False, medical);
             }
+
+            // The doctor may dress as a medic.
+            Assert.That(Valid("F14NCRDoctor", "F14SheetNCRClothingHeadHatNCRHelmetMetalMedic"), Is.True);
+            Assert.That(Valid("F14NCRDoctor", "F14SheetNCRClothingUniformNCRMedicVariant"), Is.True);
 
             // Leather gloves are open to every NCR job.
             Assert.That(Valid("F14NCRTrooper", "F14SheetNCRClothingHandsGlovesLeatherCombat"), Is.True);

@@ -71,6 +71,7 @@ internal static class ServerContentIoC
         deps.Register<ISharedPlaytimeManager, PlayTimeTrackingManager>();
         deps.Register<ServerApi>();
         deps.Register<JobWhitelistManager>();
+        deps.Register<Content.Shared._WW.Players.ISharedJobWhitelistManager, JobWhitelistManager>(); // WW Change - loadout gear can need a whitelist
         deps.Register<PlayerRateLimitManager>();
         deps.Register<SharedPlayerRateLimitManager, PlayerRateLimitManager>();
         deps.Register<MappingManager>();

@@ -12,6 +12,9 @@
   - !type:SpeciesRequirement
     species:
     - Human
+  - !type:SexRequirement
+    sexes:
+    - Male
   startingGear: F14CaesarLegionCenturionGear
   icon: F14JobIconlegionerCenturion
   supervisors: job-name-caesar-legion
@@ -31,9 +34,11 @@
   id: F14CaesarLegionCenturionGear
   # WW Change - weapons and supplies are picked on the loadout sheet (_WW/Loadouts/loadout_sheet.yml)
   equipment:
-    belt: F14ClothingBeltRope
-    jumpsuit: F14ClothingUniformJumpsuitLegionnaire
-    eyes: F14ClothingEyesGlassesWelding
+    belt: F14ClothingBeltLegionDecorated
+    jumpsuit: F14ClothingUniformJumpsuitCenturion
+    head: F14ClothingHeadHatCenturionHelmet
+    outerClothing: F14ClothingOuterCenturionArmor
+    eyes: F14ClothingEyesGogglesLegion
     back: F14ClothingBackpackMilitary
     shoes: F14ClothingBootsCenturion
     gloves: F14ClothingHandsGlovesCenturion
@@ -41,7 +46,6 @@
     id: F14IDLegionaryMedalGold
   storage:
     back:
-    - F14LegionCenturionArmorloadoutkits
     - F14IFAKLegion
     - F14HealingPowder
 
@@ -54,6 +58,9 @@
   - !type:SpeciesRequirement
     species:
     - Human
+  - !type:SexRequirement
+    sexes:
+    - Male
   startingGear: F14CaesarLegionVexillariusGear
   icon: F14JobIconlegionerVenator
   supervisors: job-name-caesar-legion-other
@@ -72,12 +79,11 @@
   id: F14CaesarLegionVexillariusGear
   # WW Change - weapons and supplies are picked on the loadout sheet (_WW/Loadouts/loadout_sheet.yml)
   equipment:
-    belt: F14ClothingBeltRope
+    belt: F14ClothingBeltLegionDecorated
     jumpsuit: F14ClothingUniformJumpsuitLegionnaire
-    neck: F14ClothingNeckCloakLegionWhite
-    mask: F14ClothingMaskBrownMask
+    mask: F14ClothingMaskLegionBandanaBlack
     back: F14ClothingBackpackMilitary
-    shoes: F14ClothingShoesKaligi
+    shoes: F14ClothingBootsLegion
     head: F14ClothingHeadHatLegionHood
     outerClothing: F14ClothingOuterLegionnaireVexillariusArmor
     gloves: F14ClothingHandsGlovesTribal
@@ -96,6 +102,9 @@
   - !type:SpeciesRequirement
     species:
     - Human
+  - !type:SexRequirement
+    sexes:
+    - Male
   startingGear: F14CaesarLegionExplorerGear
   icon: F14JobIconlegionerVenator
   supervisors: job-name-caesar-legion-supervisors
@@ -114,14 +123,13 @@
   id: F14CaesarLegionExplorerGear
   # WW Change - weapons and supplies are picked on the loadout sheet (_WW/Loadouts/loadout_sheet.yml)
   equipment:
-    belt: F14ClothingBeltRope
+    belt: F14ClothingBeltLegionWide
     jumpsuit: F14ClothingUniformJumpsuitLegionnaire
-    neck: F14ClothingNeckCloakLegionBlack
     eyes: F14ClothingEyesNightVisionGoggles
-    mask: F14ClothingMaskBrownMask
+    mask: F14ClothingMaskLegionBandanaRed
     back: F14ClothingBackpackMilitary
-    shoes: F14ClothingShoesKaligi
-    head: F14ClothingHeadHatTribalOutcastHood
+    shoes: F14ClothingBootsLegion
+    head: F14ClothingHeadHatLegionExplorerHood
     outerClothing: F14ClothingOuterLegionnaireExplorerArmor
     gloves: F14ClothingHandsGlovesTribal
     id: F14IDLegionaryMedalExplorer
@@ -140,6 +148,9 @@
   - !type:SpeciesRequirement
     species:
     - Human
+  - !type:SexRequirement
+    sexes:
+    - Male
   startingGear: F14CaesarLegionHoundmasterGear
   icon: F14JobIconlegionerWarrior
   supervisors: job-name-caesar-legion-other
@@ -158,12 +169,12 @@
   id: F14CaesarLegionHoundmasterGear
   # WW Change - weapons and supplies are picked on the loadout sheet (_WW/Loadouts/loadout_sheet.yml)
   equipment:
-    belt: F14ClothingBeltRope
+    belt: F14ClothingBeltLegionWide
     jumpsuit: F14ClothingUniformJumpsuitLegionnaire
     neck: F14ClothingNeckCoyoteCloak
-    mask: F14ClothingMaskBrownMask
+    mask: F14ClothingMaskLegionBandanaRed
     back: F14ClothingBackpackMilitary
-    shoes: F14ClothingShoesKaligi
+    shoes: F14ClothingBootsLegion
     gloves: F14ClothingHandsGlovesTribal
     outerClothing: F14ClothingLegionReconArmor
     id: F14IDLegionaryMedalHoundmaster
@@ -181,6 +192,9 @@
   - !type:SpeciesRequirement
     species:
     - Human
+  - !type:SexRequirement
+    sexes:
+    - Male
   startingGear: F14CaesarLegionForgemasterGear
   icon: F14JobIconlegionerDean
   supervisors: job-name-caesar-legion-supervisors
@@ -199,14 +213,13 @@
   id: F14CaesarLegionForgemasterGear
   # WW Change - weapons and supplies are picked on the loadout sheet (_WW/Loadouts/loadout_sheet.yml)
   equipment:
-    belt: F14ClothingBeltRope
-    jumpsuit: F14ClothingUniformJumpsuitLegionnaire
-    neck: F14ClothingNeckRedScarf
-    eyes: F14ClothingEyesGlassesWelding
+    belt: F14ClothingBeltLegionWide
+    jumpsuit: F14ClothingUniformJumpsuitForgemaster
+    eyes: F14ClothingEyesGogglesLegion
     back: F14ClothingBackpackMilitary
-    shoes: F14ClothingBootsCombatFilled
+    shoes: F14ClothingBootsLegion
     head: F14ClothingHeadHatDeanRecruitHelmet
-    outerClothing: F14ClothingOuterDeanLegionnairePrimeArmor
+    outerClothing: F14ClothingOuterForgemasterApron
     gloves: F14ClothingHandsGlovesTribal
     id: F14IDLegionaryMedalForgemaster
 
@@ -219,6 +232,9 @@
   - !type:SpeciesRequirement
     species:
     - Human
+  - !type:SexRequirement
+    sexes:
+    - Male
   startingGear: F14CaesarLegionDecanusGear
   icon: F14JobIconlegionerDean
   supervisors: job-name-caesar-legion-supervisors
@@ -238,11 +254,10 @@
   # WW Change - weapons and supplies are picked on the loadout sheet (_WW/Loadouts/loadout_sheet.yml)
   equipment:
     belt: F14ClothingBeltQuiverSpear
-    jumpsuit: F14ClothingUniformJumpsuitLegionnaire
-    neck: F14ClothingNeckRedScarf
-    eyes: F14ClothingEyesGlassesWelding
+    jumpsuit: F14ClothingUniformJumpsuitDecanusRecruit
+    eyes: F14ClothingEyesGogglesLegion
     back: F14ClothingBackpackMilitary
-    shoes: F14ClothingBootsCombatFilled
+    shoes: F14ClothingBootsLegion
     head: F14ClothingHeadHatDeanRecruitHelmet
     outerClothing: F14ClothingOuterDeanLegionnairePrimeArmor
     gloves: F14ClothingHandsGlovesTribal
@@ -262,6 +277,9 @@
   - !type:SpeciesRequirement
     species:
     - Human
+  - !type:SexRequirement
+    sexes:
+    - Male
   startingGear: F14CaesarLegionRecruitLegionaryGear
   icon: F14JobIconlegionerRecruit
   supervisors: job-name-caesar-legion-other
@@ -282,11 +300,11 @@
   equipment:
     belt: F14ClothingBeltQuiverSpear
     jumpsuit: F14ClothingUniformJumpsuitLegionnaire
-    mask: F14ClothingMaskBrownMask
-    eyes: F14ClothingEyesGlassesWelding
+    mask: F14ClothingMaskLegionBandanaBlackWhite
+    eyes: F14ClothingEyesGogglesLegion
     back: F14ClothingBackpackMilitary
-    shoes: F14ClothingShoesKaligi
-    head: F14ClothingHeadHatTribalOutcastHood
+    shoes: F14ClothingBootsLegion
+    head: F14ClothingHeadHatLegionRecruitHelmet
     outerClothing: F14ClothingOuterLegionnaireRecruitArmor
     gloves: F14ClothingHandsGlovesTribal
     id: F14IDLegionaryMedalLegionnaireRecruit
@@ -305,6 +323,9 @@
   - !type:SpeciesRequirement
     species:
     - Human
+  - !type:SexRequirement
+    sexes:
+    - Male
   startingGear: F14CaesarLegionPrimeLegionaryGear
   icon: F14JobIconlegionerWarrior
   supervisors: job-name-caesar-legion-other
@@ -324,13 +345,13 @@
   # WW Change - weapons and supplies are picked on the loadout sheet (_WW/Loadouts/loadout_sheet.yml)
   equipment:
     belt: F14ClothingBeltQuiverSpear
-    jumpsuit: F14ClothingUniformJumpsuitLegionnaire
-    neck: F14ClothingNeckRedScarf
-    eyes: F14ClothingEyesGlassesWelding
+    jumpsuit: F14ClothingUniformJumpsuitLegionnairePrime
+    mask: F14ClothingMaskLegionBandanaRed
+    eyes: F14ClothingEyesGogglesLegion
     back: F14ClothingBackpackMilitary
-    shoes: F14ClothingShoesKaligi
+    shoes: F14ClothingBootsLegion
     head: F14ClothingHeadHatLightBaseballHelmet
-    outerClothing: F14ClothingOuterLegionnaireBaseArmor # WW Change - Misfits warrior armor removed
+    outerClothing: F14ClothingOuterLegionnaireVeteranArmor # WW Change - the Prime shares the Veteran armor
     gloves: F14ClothingHandsGlovesTribal
     id: F14IDLegionaryMedalSilver
   storage:
@@ -347,6 +368,9 @@
   - !type:SpeciesRequirement
     species:
     - Human
+  - !type:SexRequirement
+    sexes:
+    - Male
   startingGear: F14CaesarLegionVeteranLegionaryGear
   icon: F14JobIconlegionerVeteran
   supervisors: job-name-caesar-legion-other
@@ -366,11 +390,11 @@
   # WW Change - weapons and supplies are picked on the loadout sheet (_WW/Loadouts/loadout_sheet.yml)
   equipment:
     belt: F14ClothingBeltQuiverSpear
-    jumpsuit: F14ClothingUniformJumpsuitLegionnaire
-    neck: F14ClothingNeckRedScarf
-    eyes: F14ClothingEyesGlassesWelding
+    jumpsuit: F14ClothingUniformJumpsuitLegionnaireVeteran
+    mask: F14ClothingMaskLegionBandanaBlack
+    eyes: F14ClothingEyesGogglesLegion
     back: F14ClothingBackpackMilitary
-    shoes: F14ClothingBootsBlack
+    shoes: F14ClothingBootsLegion
     head: F14ClothingHeadHatBaseballHelmet
     outerClothing: F14ClothingOuterLegionnaireVeteranArmor
     gloves: F14ClothingHandsGlovesTribal
@@ -407,9 +431,9 @@
   id: F14CaesarLegionAuxiliaGear
   equipment:
     jumpsuit: F14ClothingUniformJumpsuitLegionnaire
-    mask: F14ClothingMaskBrownMask
+    mask: F14ClothingMaskLegionBandanaBlackWhite
     back: F14ClothingBackpackMilitary
-    shoes: F14ClothingBootsLeather
+    shoes: F14ClothingShoesKaligi
     head: F14ClothingHeadHatTribalOutcastHood
     gloves: F14ClothingHandsGlovesTribal
     outerClothing: F14ClothingOuterLegionnaireRecruitArmor

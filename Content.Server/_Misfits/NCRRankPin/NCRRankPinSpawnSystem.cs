@@ -31,7 +31,7 @@ public sealed partial class NCRRankPinSpawnSystem : EntitySystem
     [Dependency] private IServerPreferencesManager _preferences = default!; // WW Change - rank picker
 
     public override void Initialize() =>
-        SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
+        SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete, after: new[] { typeof(FactionRankSystem) }); // WW Change - a picked rank replaces the job rank on the ID
 
     private void OnPlayerSpawnComplete(PlayerSpawnCompleteEvent args)
     {
@@ -83,6 +83,17 @@ public sealed partial class NCRRankPinSpawnSystem : EntitySystem
         if (index < 0)
             return;
 
+        if (progression.StampOnId)
+        {
+            if (_proto.TryIndex(progression.Thresholds[index].Entity, out var rankProto)
+                && rankProto.TryGetComponent<RankTitleComponent>(out var rank, EntityManager.ComponentFactory))
+            {
+                _factionRank.StampRank(args.Mob, rank.RankTitle, rank.Prefix ?? string.Empty);
+            }
+
+            return;
+        }
+
         var pin = Spawn(progression.Thresholds[index].Entity, Transform(args.Mob).Coordinates);
         if (!PlaceRankPin(args.Mob, pin)) // WW Change - the uniform first, so the neck stays free for cloaks
             QueueDel(pin);
@@ -98,18 +109,7 @@ public sealed partial class NCRRankPinSpawnSystem : EntitySystem
         if (!_playTime.TryGetTrackerTimes(player, out var times))
             return -1;
 
-        var totalSeconds = GetTrackerSeconds(times, progression);
-        var earned = -1;
-        for (var i = 0; i < progression.Thresholds.Count; i++)
-        {
-            if (totalSeconds >= progression.Thresholds[i].Min
-                && (earned < 0 || progression.Thresholds[i].Min >= progression.Thresholds[earned].Min))
-            {
-                earned = i;
-            }
-        }
-
-        return earned;
+        return progression.GetEarned(times, _proto);
     }
 
     // WW Change - pins on the uniform
@@ -144,24 +144,5 @@ public sealed partial class NCRRankPinSpawnSystem : EntitySystem
         return false;
     }
 
-    private int GetTrackerSeconds(Dictionary<string, TimeSpan> times, NCRRankPinProgressionPrototype proto)
-    {
-        if (!proto.DepartmentTracker)
-            return times.TryGetValue(proto.Tracker, out var t) ? (int)t.TotalSeconds : 0;
-
-        if (!_proto.TryIndex<DepartmentPrototype>(proto.Tracker, out var dept))
-            return 0;
-
-        var total = TimeSpan.Zero;
-        foreach (var role in dept.Roles)
-        {
-            // Resolve the job's actual playTimeTracker ID so renamed trackers are found correctly.
-            var trackerId = _proto.TryIndex<JobPrototype>(role, out var jobProto)
-                ? jobProto.PlayTimeTracker.Id
-                : role.Id;
-            if (times.TryGetValue(trackerId, out var roleTime))
-                total += roleTime;
-        }
-        return (int)total.TotalSeconds;
-    }
+    // WW Change: GetTrackerSeconds moved to NCRRankPinProgressionPrototype so the loadout sheet can use it.
 }

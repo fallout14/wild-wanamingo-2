@@ -75,8 +75,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: F14ClothingHeadHatBaseballHelmet
-  name: baseball helmet
-  description: "A helmet designed for playing baseball. Strike!"
+  name: veteran legionary helmet # WW Change - new Legion sprite, no longer a baseball helmet
+  description: A reinforced helmet with a red stripe, worn by Veteran legionaries.
   components:
   - type: Sprite
     sprite: Misfits/Legacy/Corvax/Clothing/Head/Helmets/baseballhelmet.rsi
@@ -98,8 +98,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: F14ClothingHeadHatLightBaseballHelmet
-  name: light baseball helmet
-  description: "A helmet designed for playing baseball. Strike!"
+  name: prime legionary helmet # WW Change - new Legion sprite, no longer a baseball helmet
+  description: A dark helmet worn by Prime legionaries.
   components:
   - type: Sprite
     sprite: Misfits/Legacy/Corvax/Clothing/Head/Helmets/lightbaseballhelmet.rsi

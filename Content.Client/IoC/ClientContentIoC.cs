@@ -59,6 +59,7 @@ namespace Content.Client.IoC
             collection.Register<DocumentParsingManager>();
             collection.Register<ContentReplayPlaybackManager>();
             collection.Register<ISharedPlaytimeManager, JobRequirementsManager>();
+            collection.Register<Content.Shared._WW.Players.ISharedJobWhitelistManager, JobRequirementsManager>(); // WW Change - loadout gear can need a whitelist
             collection.Register<MappingManager>();
             collection.Register<DebugMonitorManager>();
             collection.Register<PlayerRateLimitManager>();

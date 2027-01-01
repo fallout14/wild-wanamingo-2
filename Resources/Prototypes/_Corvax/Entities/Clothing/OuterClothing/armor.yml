@@ -31,8 +31,8 @@
 - type: entity
   parent: F14FalloutArmorBase
   id: F14ClothingOuterDeanLegionnairePrimeArmor
-  name: heavy legionary armor
-  description: "Though this heavy plate offers no added mobility, it stands as the Forgemaster's most protective suit of armor."
+  name: decanus armor # WW Change - the one armor every Decanus rank wears
+  description: "Heavy plate worn by every Decanus, whatever their rank."
   components:
   - type: Sprite
     sprite: Misfits/Legacy/Corvax/Clothing/OuterClothing/Armor/deanprimearmor.rsi
@@ -41,10 +41,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.70
-        Slash: 0.70
-        Piercing: 0.60 # prime is slightly above "recruit" so here is 5% extra resist. sprite does literally have more metal on it.
-        Heat: 0.70 # worse on heat
+        Blunt: 0.65 # WW Change - one armor for all ranks, between the old Prime and Veteran ones
+        Slash: 0.65
+        Piercing: 0.60
+        Heat: 0.65
   - type: ExplosionResistance
     damageCoefficient: 0.65
 #  - type: ClothingSpecialModifier
