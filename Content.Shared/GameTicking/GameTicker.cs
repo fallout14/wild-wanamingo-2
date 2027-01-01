@@ -46,9 +46,9 @@ public abstract partial class GameTicker : EntitySystem
     // See ideally these would be pulled from the job definition or something.
     // But this is easier, and at least it isn't hardcoded.
     //TODO: Move these, they really belong in StationJobsSystem or a cvar.
-    public static readonly ProtoId<JobPrototype> FallbackOverflowJob = "Passenger";
+    public static readonly ProtoId<JobPrototype> FallbackOverflowJob = "F14Townie"; // WW Change - was Passenger
 
-    public const string FallbackOverflowJobName = "job-name-passenger";
+    public const string FallbackOverflowJobName = "job-name-townsperson"; // WW Change - was job-name-passenger
 
     // TODO network.
     // Probably most useful for replays, round end info, and probably things like lobby menus.
