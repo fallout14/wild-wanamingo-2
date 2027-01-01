@@ -5,175 +5,13 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/26/2026 00:14:50
-  entityCount: 11784
+  entityCount: 11818
 maps:
 - 1
 grids:
 - 1
 orphans: []
-nullspace:
-- 38556
-- 38557
-- 38558
-- 38559
-- 38560
-- 38561
-- 38562
-- 38563
-- 38564
-- 38565
-- 38566
-- 38567
-- 38568
-- 38569
-- 38570
-- 38571
-- 38572
-- 38573
-- 38574
-- 38575
-- 38576
-- 38577
-- 38578
-- 38579
-- 38580
-- 38581
-- 38582
-- 38583
-- 38584
-- 38585
-- 38586
-- 38587
-- 38588
-- 38589
-- 38590
-- 38591
-- 38592
-- 38593
-- 38594
-- 38595
-- 38596
-- 38597
-- 38598
-- 38599
-- 38600
-- 38601
-- 38602
-- 38603
-- 38604
-- 38605
-- 38606
-- 38607
-- 38608
-- 38609
-- 38610
-- 38611
-- 38612
-- 38613
-- 38614
-- 38615
-- 38616
-- 38617
-- 38618
-- 38619
-- 38620
-- 38621
-- 38622
-- 38623
-- 38624
-- 38625
-- 38626
-- 38627
-- 38628
-- 38629
-- 38630
-- 38631
-- 38632
-- 38633
-- 38634
-- 38635
-- 38636
-- 38637
-- 38638
-- 38639
-- 38640
-- 38641
-- 38642
-- 38643
-- 38644
-- 38645
-- 38646
-- 38647
-- 38648
-- 38649
-- 38650
-- 38651
-- 38652
-- 38653
-- 38654
-- 38655
-- 38656
-- 38657
-- 38658
-- 38659
-- 38660
-- 38661
-- 38662
-- 38663
-- 38664
-- 38665
-- 38666
-- 38667
-- 38668
-- 38669
-- 38670
-- 38671
-- 38672
-- 38673
-- 38674
-- 38675
-- 38676
-- 38677
-- 38678
-- 38679
-- 38680
-- 38681
-- 38682
-- 38683
-- 38684
-- 38685
-- 38686
-- 38687
-- 38688
-- 38689
-- 38690
-- 38691
-- 38692
-- 38693
-- 38694
-- 38695
-- 38696
-- 38697
-- 38698
-- 38699
-- 38700
-- 38701
-- 38702
-- 38703
-- 38985
-- 38986
-- 40197
-- 40198
-- 40199
-- 40200
-- 40201
-- 40202
-- 40203
-- 40204
-- 40205
-- 40632
-- 41488
-- 41489
+nullspace: []
 tilemap:
   0: Space
   10: F14FloorConcrete
@@ -132636,4 +132474,220 @@ entities:
     - type: Transform
       parent: 1
       pos: 230.5,-38.5
+- proto: F14SpawnPointNCRHeavyTrooper
+  entities:
+  - uid: 41490
+    components:
+    - type: Transform
+      pos: 22.5,50.5
+      parent: 1
+- proto: F14SpawnPointNCRMPNCO
+  entities:
+  - uid: 41491
+    components:
+    - type: Transform
+      pos: 22.5,56.5
+      parent: 1
+- proto: SpawnPointLatejoin
+  entities:
+  - uid: 41492
+    components:
+    - type: Transform
+      pos: 4.5,7.5
+      parent: 1
+  - uid: 41493
+    components:
+    - type: Transform
+      pos: 4.5,4.5
+      parent: 1
+  - uid: 41494
+    components:
+    - type: Transform
+      pos: 4.5,1.5
+      parent: 1
+  - uid: 41495
+    components:
+    - type: Transform
+      pos: 87.5,-124.5
+      parent: 1
+  - uid: 41496
+    components:
+    - type: Transform
+      pos: 90.5,-124.5
+      parent: 1
+  - uid: 41497
+    components:
+    - type: Transform
+      pos: 93.5,-124.5
+      parent: 1
+  - uid: 41498
+    components:
+    - type: Transform
+      pos: 204.5,53.5
+      parent: 1
+  - uid: 41499
+    components:
+    - type: Transform
+      pos: 210.5,53.5
+      parent: 1
+  - uid: 41500
+    components:
+    - type: Transform
+      pos: 207.5,53.5
+      parent: 1
+  - uid: 41501
+    components:
+    - type: Transform
+      pos: 87.5,53.5
+      parent: 1
+  - uid: 41502
+    components:
+    - type: Transform
+      pos: 90.5,53.5
+      parent: 1
+  - uid: 41503
+    components:
+    - type: Transform
+      pos: 94.5,53.5
+      parent: 1
+- proto: F14SpawnPointTownMayor
+  entities:
+  - uid: 41504
+    components:
+    - type: Transform
+      pos: 173.5,24.5
+      parent: 1
+- proto: F14SpawnPointTownSheriff
+  entities:
+  - uid: 41505
+    components:
+    - type: Transform
+      pos: 173.5,23.5
+      parent: 1
+- proto: F14SpawnPointTownDeputy
+  entities:
+  - uid: 41506
+    components:
+    - type: Transform
+      pos: 173.5,22.5
+      parent: 1
+- proto: F14SpawnPointTownBarkeep
+  entities:
+  - uid: 41507
+    components:
+    - type: Transform
+      pos: 173.5,21.5
+      parent: 1
+- proto: F14SpawnPointTownFarmer
+  entities:
+  - uid: 41508
+    components:
+    - type: Transform
+      pos: 173.5,20.5
+      parent: 1
+- proto: F14SpawnPointTownArtisan
+  entities:
+  - uid: 41509
+    components:
+    - type: Transform
+      pos: 173.5,19.5
+      parent: 1
+- proto: F14SpawnPointTownMerchant
+  entities:
+  - uid: 41510
+    components:
+    - type: Transform
+      pos: 173.5,18.5
+      parent: 1
+- proto: F14SpawnPointTownie
+  entities:
+  - uid: 41511
+    components:
+    - type: Transform
+      pos: 172.5,18.5
+      parent: 1
+- proto: F14SpawnPointWillowersChieftain
+  entities:
+  - uid: 41512
+    components:
+    - type: Transform
+      pos: 169.5,24.5
+      parent: 1
+- proto: F14SpawnPointWillowersShaman
+  entities:
+  - uid: 41513
+    components:
+    - type: Transform
+      pos: 169.5,23.5
+      parent: 1
+- proto: F14SpawnPointWillowersFarmer
+  entities:
+  - uid: 41514
+    components:
+    - type: Transform
+      pos: 169.5,22.5
+      parent: 1
+- proto: F14SpawnPointWillowersTribal
+  entities:
+  - uid: 41515
+    components:
+    - type: Transform
+      pos: 169.5,21.5
+      parent: 1
+- proto: F14SpawnPointBoSElder
+  entities:
+  - uid: 41516
+    components:
+    - type: Transform
+      pos: 56.5,-116.5
+      parent: 1
+- proto: F14SpawnPointBoSHeadPaladin
+  entities:
+  - uid: 41517
+    components:
+    - type: Transform
+      pos: 58.5,-116.5
+      parent: 1
+- proto: F14SpawnPointBoSHeadKnight
+  entities:
+  - uid: 41518
+    components:
+    - type: Transform
+      pos: 60.5,-116.5
+      parent: 1
+- proto: F14SpawnPointBoSHeadScribe
+  entities:
+  - uid: 41519
+    components:
+    - type: Transform
+      pos: 62.5,-116.5
+      parent: 1
+- proto: F14SpawnPointBoSPaladin
+  entities:
+  - uid: 41520
+    components:
+    - type: Transform
+      pos: 56.5,-117.5
+      parent: 1
+- proto: F14SpawnPointBoSKnight
+  entities:
+  - uid: 41521
+    components:
+    - type: Transform
+      pos: 58.5,-117.5
+      parent: 1
+- proto: F14SpawnPointBoSScribe
+  entities:
+  - uid: 41522
+    components:
+    - type: Transform
+      pos: 60.5,-117.5
+      parent: 1
+- proto: F14SpawnPointBoSInitiate
+  entities:
+  - uid: 41523
+    components:
+    - type: Transform
+      pos: 62.5,-117.5
+      parent: 1
 ...
